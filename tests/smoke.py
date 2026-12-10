@@ -87,6 +87,18 @@ async def main():
             problems.append('the key is missing symbols at the last chapter')
         await page.click('#keyx')
         await page.click('#bSide')
+
+        # the hand-drawn layout loads cleanly, and Reset brings back the default swirl
+        await page.evaluate("()=>localStorage.setItem('tangle-layout','hand')")
+        await page.reload()
+        await page.wait_for_selector('#load', state='detached', timeout=20000)
+        await page.click('#t-view')
+        if not await page.locator('[data-layout="hand"][aria-pressed="true"]').count():
+            problems.append('the hand-drawn layout did not load')
+        await page.click('#bReset')
+        await page.wait_for_selector('#load', state='detached', timeout=20000)
+        if await page.evaluate("()=>localStorage.getItem('tangle-layout')") != 'swirl':
+            problems.append('Reset did not bring back the swirl layout')
         await browser.close()
 
     print('walkthrough routes checked: %s' % ', '.join(modes))

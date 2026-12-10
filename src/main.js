@@ -413,7 +413,53 @@ function label(text,cls,pos,ch,until){const d=document.createElement('div');d.cl
 
 /* nodes */
 const nodePos=id=>{const n=NODES[id];return P(n.n,n.d,n.y);};
+/* ---------- layout: 'swirl' (Carl's spirograph, ch25) or 'hand' (each line drawn on its own) ----------
+   Swirl: every colored line winds in from the rim to the pit on the same curve, half clockwise and half
+   anticlockwise, so lines cross in a regular pattern. Two lines that share a transfer wind opposite ways
+   and are rotated so they cross exactly at that station number. Employee-line stations stay put, and the
+   few lines that must reach them bend gently to do so. */
+let LAYOUT='swirl';try{if(localStorage.getItem('tangle-layout')==='hand')LAYOUT='hand';}catch(e){}
+const SWT=300; // total twist, degrees, from station 11 to 435
+const swf=n=>SWT*Math.pow(Math.max(0,n-11)/424,.85);
+const SW={};
+const wrap=a=>((a+540)%360)-180;
+function swTheta(L,n){const s=SW[L.id];let c=0;const k=s.fix;
+ if(k.length){if(n<=k[0][0])c=k[0][1]*Math.max(0,1-(k[0][0]-n)/60);else if(n>=k[k.length-1][0]){const e=k[k.length-1];c=e[1]*Math.max(0,1-(n-e[0])/60);}
+  else for(let i=0;i<k.length-1;i++)if(n>=k[i][0]&&n<=k[i+1][0]){const t=(n-k[i][0])/(k[i+1][0]-k[i][0]||1),e=(1-Math.cos(Math.PI*t))/2;c=k[i][1]+(k[i+1][1]-k[i][1])*e;break;}}
+ return s.D+s.w*swf(n)+c;}
+if(LAYOUT==='swirl'){
+ const fixed=new Set(['S12E','S24E','S36E','S41E','S48E','S59E','S60']); // employee line and its hub stay where they are
+ const adj={};for(const L of LINES)adj[L.id]=[];
+ const users={};for(const L of LINES)for(const c of L.cps)if(typeof c==='string')(users[c]=users[c]||[]).push(L.id);
+ for(const[id,us]of Object.entries(users))if(!fixed.has(id)&&us.length>1)for(let i=1;i<us.length;i++){adj[us[0]].push([us[i],NODES[id].n]);adj[us[i]].push([us[0],NODES[id].n]);}
+ const comps=[];
+ for(const L of [...LINES].sort((a,b)=>adj[b.id].length-adj[a.id].length)){if(SW[L.id])continue;
+  SW[L.id]={w:1,D:0,fix:[]};const comp=[L.id],st=[L.id];
+  while(st.length){const i=st.pop();for(const[j,n]of adj[i]){if(SW[j])continue;SW[j]={w:-SW[i].w,D:SW[i].D+SW[i].w*swf(n)+SW[i].w*swf(n),fix:[]};comp.push(j);st.push(j);}}
+  comps.push(comp);}
+ // components that must reach a fixed station are turned to fit it best; the rest are spread evenly round the rim
+ const free=[];
+ for(const comp of comps){let sx=0,sy=0,k=0;
+  for(const id of comp)for(const c of LMAP_cps(id))if(fixed.has(c)){const nd=NODES[c],r=nd.d-(SW[id].D+SW[id].w*swf(nd.n));sx+=Math.cos(r*Math.PI/180);sy+=Math.sin(r*Math.PI/180);k++;}
+  if(k){const off=Math.atan2(sy,sx)*180/Math.PI;for(const id of comp)SW[id].D+=off;}else free.push(comp);}
+ free.forEach((comp,i)=>{for(const id of comp)SW[id].D+=12+i*360/free.length;});
+ // bends: zero at shared transfers, exact at fixed stations
+ for(const L of LINES){const s=SW[L.id],f=[];
+  for(const c of L.cps)if(typeof c==='string'){const nd=NODES[c];if(fixed.has(c))f.push([nd.n,wrap(nd.d-(s.D+s.w*swf(nd.n)))]);else if(users[c].length>1)f.push([nd.n,0]);}
+  s.fix=f.sort((a,b)=>a[0]-b[0]);if(!s.fix.some(x=>x[1]!==0))s.fix=[];}
+ // stations on a line move onto it; named trains' hand-placed points turn with the first station they serve
+ const moved={};
+ for(const[id,us]of Object.entries(users)){if(fixed.has(id))continue;const nd=NODES[id],L=LINES.find(x=>x.id===us[0]),d=swTheta(L,nd.n);moved[id]=d-nd.d;nd.d=d;}
+ for(const N of NAMED){const a=N.pts.find(c=>typeof c==='string'&&moved[c]!==undefined);if(!a)continue;const da=moved[a];
+  for(const c of N.pts)if(typeof c==='string'&&NODES[c]&&!users[c]&&!fixed.has(c)&&moved[c]===undefined){NODES[c].d+=da;moved[c]=da;} // the train's own stops turn with it
+  N.pts=N.pts.map(c=>Array.isArray(c)?[c[0],c[1]+da,c[2]]:c);}
+}
+function LMAP_cps(id){return LINES.find(x=>x.id===id).cps.filter(c=>typeof c==='string');}
 function lineFull(L){
+ if(LAYOUT==='swirl'){
+  const cy=L.cps.map(c=>typeof c==='string'?[NODES[c].n,NODES[c].y]:[c[0],c[2]]).sort((a,b)=>a[0]-b[0]);const pts=[];let i=0;
+  for(let n=11;n<=435;n++){while(i<cy.length-2&&n>cy[i+1][0])i++;const a=cy[i],b=cy[Math.min(i+1,cy.length-1)];const t=Math.min(1,Math.max(0,(n-a[0])/(b[0]-a[0]||1))),e=(1-Math.cos(Math.PI*t))/2;pts.push(P(n,swTheta(L,n),a[1]+(b[1]-a[1])*e));}
+  return {pts,endDeg:swTheta(L,435)};}
  const cp=L.cps.map(c=>typeof c==='string'?[NODES[c].n,NODES[c].d,NODES[c].y]:c).sort((a,b)=>a[0]-b[0]);
  const full=[];let k=0;const w=L.wig??3;
  for(let i=0;i<cp.length;i++){full.push(cp[i]);
@@ -506,6 +552,9 @@ const ref=r=>{
  if(r.startsWith('L:')){const s=sel[r];return s?s.pos():V(0,0,0);}
  const[l,n]=r.split('@');return linePt(l,n==='end'?'end':+n);
 };
+/* swirl layout: the Tangle's other, unnamed lines, faint, once Carl sees the shape (ch25) */
+if(LAYOUT==='swirl'){LAY='lines';OWN=null;const gm=new THREE.LineBasicMaterial({color:0xc9ced8,transparent:true,opacity:.09,depthWrite:false});
+ for(let g=0;g<48;g++){const D=g*7.5,w=g%2?1:-1,a=[];for(let n=11;n<=435;n+=3)a.push(P(n,D+w*swf(n),-2.6-1.2*(n-11)/424));root.add(gate(new THREE.Line(new THREE.BufferGeometry().setFromPoints(a),gm),25));}}
 for(const N of NAMED){
  LAY='named';OWN=N.id;
  const c=new THREE.CatmullRomCurve3(N.pts.map(ref),true,'centripetal');
@@ -736,7 +785,7 @@ function render(){
  }else if(tab==='view'){
   const T=(k,l)=>'<label class="tg"><input type="checkbox" data-v="'+k+'"'+(VIEW[k]?' checked':'')+'><span>'+l+'</span></label>';
   const lay=[['lines','Colored lines'],['named','Named trains'],['emp','Employee line'],['stations','Named stations'],['dots','Station dots (every 5th, stairwells, 433/435)'],['rings','Stairwell and terminus circles'],['yards','Trainyards'],['abyss','The Abyss'],['links','Portals and conveyor'],['hub','Station 60 links to every line (ch18)'],['guess','Things whose position is my guess (marked ?)']];
-  pane.innerHTML='<h3 style="margin-top:0">Map style</h3><div class="seg"><button data-flat="0" aria-pressed="'+!VIEW.flat+'">3D</button><button data-flat="1" aria-pressed="'+!!VIEW.flat+'">Flat map</button></div><div class="seg"><button data-scale="0" aria-pressed="'+!VIEW.scaled+'">Schematic</button><button data-scale="1" aria-pressed="'+!!VIEW.scaled+'">Scaled distance</button></div><p class="kind">'+(VIEW.scaled?'Stations are spaced by the book\'s distances on a log scale (teal circles mark 10, 100, 1,000 and 10,000 km from station 11), so stations 11-72 squeeze together and 72-101 becomes a long haul. A true linear scale would shrink 11-101 to under 1% of each line. Named trains and yards are not to scale. See the Rules tab for where the book\'s numbers clash.':'Even spacing for readability. Switch to Scaled distance to see how far apart stations really are.')+'</p>'+T('dim','Fade other lines when one is selected or a route is playing')+T('spin','Slow auto-spin')+
+  pane.innerHTML='<h3 style="margin-top:0">Map style</h3><div class="seg"><button data-layout="swirl" aria-pressed="'+(LAYOUT==='swirl')+'">Swirl</button><button data-layout="hand" aria-pressed="'+(LAYOUT==='hand')+'">Hand-drawn</button></div><p class="kind">'+(LAYOUT==='swirl'?'Every line winds in from the yards at the rim to the pit on the same curve, half one way and half the other, crossing where the book puts its transfers. Positions are schematic.':'Each line drawn on its own, keeping shapes the book gives some lines. Positions are schematic.')+'</p><div class="seg"><button data-flat="0" aria-pressed="'+!VIEW.flat+'">3D</button><button data-flat="1" aria-pressed="'+!!VIEW.flat+'">Flat map</button></div><div class="seg"><button data-scale="0" aria-pressed="'+!VIEW.scaled+'">Schematic</button><button data-scale="1" aria-pressed="'+!!VIEW.scaled+'">Scaled distance</button></div><p class="kind">'+(VIEW.scaled?'Stations are spaced by the book\'s distances on a log scale (teal circles mark 10, 100, 1,000 and 10,000 km from station 11), so stations 11-72 squeeze together and 72-101 becomes a long haul. A true linear scale would shrink 11-101 to under 1% of each line. Named trains and yards are not to scale. See the Rules tab for where the book\'s numbers clash.':'Even spacing for readability. Switch to Scaled distance to see how far apart stations really are.')+'</p>'+T('dim','Fade other lines when one is selected or a route is playing')+T('spin','Slow auto-spin')+
    '<h3>Show on the map</h3>'+lay.map(x=>T(...x)).join('')+(CH>=30?T('reveal','Ch 30 reveal: tubes and mirror tracks'):'')+
    '<h3>Crews</h3>'+T('crew','Crew pins')+T('trails','Crew trails')+CREW.filter(C=>(C.from||C.wps[0][0])<=CH).map(C=>'<label class="tg"><input type="checkbox" data-crew="'+C.id+'"'+(hiddenCrew.has(C.id)?'':' checked')+'><span><i class="dot" style="background:'+C.col+'"></i>'+esc(C.name)+'</span></label>').join('')+
    '<p class="src">The Labels button on the map cycles between all labels, key labels only, and none.</p>';
@@ -765,6 +814,7 @@ pane.addEventListener('change',e=>{const t=e.target;
 pane.addEventListener('click',e=>{const t=e.target;
  if(t.dataset.play!==undefined){openPlayer();return;}
  if(t.dataset.copyn!==undefined){const txt=Object.keys(UNOTES).filter(id=>UNOTES[id]&&sel[id]).map(id=>sel[id].title+': '+UNOTES[id]).join('\n');try{navigator.clipboard.writeText(txt).then(()=>{t.textContent='Copied';},()=>{t.textContent='Copy failed';});}catch(err){t.textContent='Copy failed';}return;}
+ if(t.dataset.layout!==undefined){if(t.dataset.layout!==LAYOUT)setLayout(t.dataset.layout);return;}
  if(t.dataset.flat!==undefined){VIEW.flat=+t.dataset.flat;saveView();apply();return;}
  if(t.dataset.scale!==undefined){VIEW.scaled=+t.dataset.scale;saveView();apply();return;}
  if(t.dataset.all!==undefined){for(const c of pane.querySelectorAll('[data-hl]'))t.dataset.all==='1'?hiddenLines.delete(c.dataset.hl):hiddenLines.add(c.dataset.hl);saveView();apply();return;}
@@ -784,7 +834,8 @@ function fly(p,dist=34){p=W(p);p.y*=root.scale.y;const cur=camera.position.dista
 function select(id){current=id;tab='info';apply();const s=sel[id];if(s)fly(s.pos().clone(),/^(L:|R:)/.test(id)?80:id==='abyss'?45:34);}
 const homePos=()=>{const a=stage.clientWidth/Math.max(1,stage.clientHeight);return a<.9?V(0,118,88):a<1.3?V(0,94,70):V(0,72,98);};
 const home=()=>{anim={t0:performance.now(),a:controls.target.clone(),b:V(0,-3,0),ca:camera.position.clone(),cb:homePos()};};
-document.getElementById('bReset').onclick=()=>{Object.assign(VIEW,VDEF);hiddenLines.clear();hiddenCrew.clear();labMode=VDEF.lab;current='';Q='';saveView();setLab();apply();home();};
+function setLayout(v){try{localStorage.setItem('tangle-layout',v);}catch(e){}location.reload();}
+document.getElementById('bReset').onclick=()=>{if(LAYOUT!=='swirl'){Object.assign(VIEW,VDEF);hiddenLines.clear();hiddenCrew.clear();labMode=VDEF.lab;saveView();setLayout('swirl');return;}Object.assign(VIEW,VDEF);hiddenLines.clear();hiddenCrew.clear();labMode=VDEF.lab;current='';Q='';saveView();setLab();apply();home();};
 document.getElementById('bSide').onclick=()=>{if(VIEW.flat){VIEW.flat=0;saveView();apply();}
  const tg=V(0,-3,0),d=camera.position.clone().sub(controls.target);d.y=0;if(d.lengthSq()<1)d.set(0,0,1);d.normalize();
  const dist=stage.clientWidth/Math.max(1,stage.clientHeight)<.9?135:98;anim={t0:performance.now(),a:controls.target.clone(),b:tg,ca:camera.position.clone(),cb:tg.clone().add(d.multiplyScalar(dist)).add(V(0,13,0))};};
