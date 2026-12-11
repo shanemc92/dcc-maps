@@ -88,7 +88,6 @@ async def main():
         await page.click('#keyx')
         await page.click('#bSide')
 
-        # the hand-drawn layout loads cleanly, and Reset brings back the default swirl
         # the ch30 underside layer must not show its toggle before ch30
         for ch, want in ((29, False), (30, True)):
             await page.fill('#ch', str(ch))
@@ -96,16 +95,14 @@ async def main():
             await page.click('#t-view')
             if bool(await page.locator('[data-v="under"]').count()) != want:
                 problems.append('ch%d: underside toggle %s' % (ch, 'missing' if want else 'shown too early'))
+        # the layout is settled: no layout switch, and an old saved choice is cleared on load
+        if await page.locator('[data-layout]').count():
+            problems.append('a layout switch is still in the View tab')
         await page.evaluate("()=>localStorage.setItem('tangle-layout','hand')")
         await page.reload()
         await page.wait_for_selector('#load', state='detached', timeout=20000)
-        await page.click('#t-view')
-        if not await page.locator('[data-layout="hand"][aria-pressed="true"]').count():
-            problems.append('the hand-drawn layout did not load')
-        await page.click('#bReset')
-        await page.wait_for_selector('#load', state='detached', timeout=20000)
-        if await page.evaluate("()=>localStorage.getItem('tangle-layout')") != 'swirl':
-            problems.append('Reset did not bring back the swirl layout')
+        if await page.evaluate("()=>localStorage.getItem('tangle-layout')") is not None:
+            problems.append('an old saved layout choice was not cleared')
         await browser.close()
 
     print('walkthrough routes checked: %s' % ', '.join(modes))
