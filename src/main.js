@@ -422,7 +422,12 @@ try{localStorage.removeItem('tangle-layout');}catch(e){} // an old Hand-drawn / 
 const SWT=300; // total twist, degrees, from station 11 to 435
 const swf=n=>SWT*Math.pow(Math.max(0,n-11)/424,.85);
 const HOOK=354; // Yellow's shank runs to Chupacabra 354, then the hook curls in
-const swfL=(id,n)=>{if(id!=='yellow')return swf(n);const u=Math.max(0,n-11)/424,uh=(HOOK-11)/424,t=Math.max(0,(u-uh)/(1-uh));return 25*u+230*t*t*(3-2*t);};
+// The book walks the neat spirograph back later ("a chaotic mess", noodles wound by a fork turned a few times), so each line
+// gets its own twist rate and direction and the gaps between lines are uneven. A fixed hash keeps the map the same on every load;
+// the yards on the rim stay evenly spaced and the middle gets looser.
+const hs=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}h^=h>>>13;h=Math.imul(h,1274126177);return((h^h>>>16)>>>0)/4294967296;};
+const KT=id=>.82+.4*hs('k'+id); // twist rate: 82% to 122% of the base
+const swfL=(id,n)=>{if(id!=='yellow')return KT(id)*swf(n);const u=Math.max(0,n-11)/424,uh=(HOOK-11)/424,t=Math.max(0,(u-uh)/(1-uh));return 25*u+230*t*t*(3-2*t);};
 const SW={};
 const wrap=a=>((a+540)%360)-180;
 function swTheta(L,n){const s=SW[L.id];let c=0;const k=s.fix;
@@ -436,15 +441,15 @@ function swTheta(L,n){const s=SW[L.id];let c=0;const k=s.fix;
  for(const[id,us]of Object.entries(users))if(!fixed.has(id)&&us.length>1)for(let i=1;i<us.length;i++){adj[us[0]].push([us[i],NODES[id].n]);adj[us[i]].push([us[0],NODES[id].n]);}
  const comps=[];
  for(const L of [...LINES].sort((a,b)=>adj[b.id].length-adj[a.id].length)){if(SW[L.id])continue;
-  SW[L.id]={w:1,D:0,fix:[]};const comp=[L.id],st=[L.id];
-  while(st.length){const i=st.pop();for(const[j,n]of adj[i]){if(SW[j])continue;SW[j]={w:-SW[i].w,D:SW[i].D+SW[i].w*swfL(i,n)+SW[i].w*swfL(j,n),fix:[]};comp.push(j);st.push(j);}}
+  SW[L.id]={w:hs('w'+L.id)<.35?-1:1,D:0,fix:[]};const comp=[L.id],st=[L.id];
+  while(st.length){const i=st.pop();for(const[j,n]of adj[i]){if(SW[j])continue;const same=hs('s'+j)<.4&&Math.abs(KT(i)-KT(j))>.2,wj=same?SW[i].w:-SW[i].w;SW[j]={w:wj,D:SW[i].D+SW[i].w*swfL(i,n)-wj*swfL(j,n),fix:[]};comp.push(j);st.push(j);}}
   comps.push(comp);}
  // components that must reach a fixed station are turned to fit it best; the rest are spread evenly round the rim
  const free=[];
  for(const comp of comps){let sx=0,sy=0,k=0;
   for(const id of comp)for(const c of LMAP_cps(id))if(fixed.has(c)){const nd=NODES[c],r=nd.d-(SW[id].D+SW[id].w*swfL(id,nd.n));sx+=Math.cos(r*Math.PI/180);sy+=Math.sin(r*Math.PI/180);k++;}
   if(k){const off=Math.atan2(sy,sx)*180/Math.PI;for(const id of comp)SW[id].D+=off;}else free.push(comp);}
- free.forEach((comp,i)=>{for(const id of comp)SW[id].D+=12+i*360/free.length;});
+ free.forEach((comp,i)=>{const gap=360/free.length;for(const id of comp)SW[id].D+=12+i*gap+(hs('j'+comp[0])-.5)*.7*gap;});
  // Zomp runs from Yard H (ch29), so it starts at Yard H's spot on the rim (same formula as yardAng, which is defined further down)
  if(SW.zomp)SW.zomp.D=-60+(7-4)*21.18;
  // The Nightmare runs a figure-8 with 436 at the very top (ch4): its two 83s sit either side of the outer lobe,
@@ -579,7 +584,7 @@ LAY='base';OWN=null;
 /* swirl layout: the Tangle's other, unnamed lines, faint, once Carl sees the shape (ch25) */
 {LAY='lines';OWN=null;const gm=new THREE.LineBasicMaterial({color:0xc9ced8,transparent:true,opacity:.07,depthWrite:false});
  const seg={25:[],26:[]}; // two merged objects (ch25 share, ch26 rest) instead of 168 separate lines
- for(let g=0;g<168;g++){const D=g*360/168,w=g%2?1:-1,o=seg[g%4?26:25];let q=null;for(let n=11;n<=435;n+=3){const p=P(n,D+w*swf(n),-2.6-1.2*(n-11)/424);if(q)o.push(q,p);q=p;}}
+ for(let g=0;g<168;g++){const D=g*360/168+(hs('gd'+g)-.5)*1.6*360/168,w=hs('gw'+g)<.42?-1:1,kg=.82+.4*hs('gk'+g),o=seg[g%4?26:25];let q=null;for(let n=11;n<=435;n+=3){const p=P(n,D+w*kg*swf(n),-2.6-1.2*(n-11)/424);if(q)o.push(q,p);q=p;}}
  for(const ch of [25,26])root.add(gate(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg[ch]),gm),ch));}
 for(const N of NAMED){
  LAY='named';OWN=N.id;
