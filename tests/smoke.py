@@ -89,6 +89,13 @@ async def main():
         await page.click('#bSide')
 
         # the hand-drawn layout loads cleanly, and Reset brings back the default swirl
+        # the ch30 underside layer must not show its toggle before ch30
+        for ch, want in ((29, False), (30, True)):
+            await page.fill('#ch', str(ch))
+            await page.dispatch_event('#ch', 'input')
+            await page.click('#t-view')
+            if bool(await page.locator('[data-v="under"]').count()) != want:
+                problems.append('ch%d: underside toggle %s' % (ch, 'missing' if want else 'shown too early'))
         await page.evaluate("()=>localStorage.setItem('tangle-layout','hand')")
         await page.reload()
         await page.wait_for_selector('#load', state='detached', timeout=20000)

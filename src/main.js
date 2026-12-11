@@ -464,6 +464,9 @@ if(LAYOUT==='swirl'){
   N.pts=N.pts.map(c=>Array.isArray(c)?[c[0],c[1]+da,c[2]]:c);}
  const NM=NAMED.find(x=>x.id==='nightmare');
  NM.pts=['83a',[169,PHI,1],'283mp','switch','436','283gy',[169,PHI,-1],'83c',[44,PHI,0]];
+ // Escape Velocity (a guessed loop): keep its stairwell leg on the employee spoke and arc round to 89 on Tangerine, rather than cutting past the pit
+ {const EV=NAMED.find(x=>x.id==='ev');if(EV){const aS=NODES.S12E.d,mid=aS+wrap(NODES['89t'].d-aS)/2;
+  EV.pts=['89t',[95,mid,-1],'S72E','S48E','S24E','S12E',[30,aS+20,-2],[27,mid,-1]];}}
  // Mordecai's map (ch30): the named loops are overlapping rings of different sizes; loops the book never routes are drawn as rings
  // ring through A (and B if given): centre kept at A's radius, so loops stay clear of the pit; sgn picks the side
  const ring=(ids,rad,sgn)=>{const A=nodePos(ids[0]),B=ids[1]?nodePos(ids[1]):null,ra=Math.hypot(A.x,A.z),a=Math.atan2(A.z,A.x);let C;
@@ -472,13 +475,16 @@ if(LAYOUT==='swirl'){
   const r=Math.hypot(A.x-C.x,A.z-C.z),a0=Math.atan2(A.z-C.z,A.x-C.x),out=[ids[0]];let aB=B?Math.atan2(B.z-C.z,B.x-C.x):null;
   for(let k=1;k<8;k++){const q=a0+k*Math.PI/4;if(aB!==null&&Math.abs(wrap((q-aB)*180/Math.PI))<22.5){out.push(ids[1]);aB=null;continue;}out.push(V(C.x+r*Math.cos(q),A.y+Math.sin(k*Math.PI/4)*.8,C.z+r*Math.sin(q)));}
   if(aB!==null)out.splice(4,0,ids[1]);return out;};
- for(const[id,anchors,rad,sgn]of [['misery',['317'],6,-1],['evisc',['271'],8,-1],['dl',['281','dlx']]]){const N=NAMED.find(x=>x.id===id);if(N)N.pts=ring(anchors,rad,sgn);}
+ for(const[id,anchors,rad,sgn]of [['misery',['317'],6,-1],['evisc',['271'],8,-1],['dl',['281','dlx']]]){const N=NAMED.find(x=>x.id===id);if(N)N.ptsR=ring(anchors,rad,sgn);}
 }
 function LMAP_cps(id){return LINES.find(x=>x.id===id).cps.filter(c=>typeof c==='string');}
 function lineFull(L){
  if(LAYOUT==='swirl'){
   const cy=L.cps.map(c=>typeof c==='string'?[NODES[c].n,NODES[c].y]:[c[0],c[2]]).sort((a,b)=>a[0]-b[0]);const pts=[];let i=0;
-  for(let n=11;n<=435;n++){while(i<cy.length-2&&n>cy[i+1][0])i++;const a=cy[i],b=cy[Math.min(i+1,cy.length-1)];const t=Math.min(1,Math.max(0,(n-a[0])/(b[0]-a[0]||1))),e=(1-Math.cos(Math.PI*t))/2;pts.push(P(n,swTheta(L,n),a[1]+(b[1]-a[1])*e));}
+  for(let n=11;n<=435;n++){while(i<cy.length-2&&n>cy[i+1][0])i++;const a=cy[i],b=cy[Math.min(i+1,cy.length-1)];const t=Math.min(1,Math.max(0,(n-a[0])/(b[0]-a[0]||1))),e=(1-Math.cos(Math.PI*t))/2;const y=a[1]+(b[1]-a[1])*e;
+   // Ochre's squiggle (ch12): a sideways wave, which on a spiral means in and out; zero at its own stations, eased off at the rim and the pit
+   if(L.wig){const st=L.cps.filter(c=>typeof c==='string').map(c=>NODES[c].n),z=st.length?st[0]:11,u=(n-11)/424;pts.push(pol(rn(n)+L.wig*.25*Math.sin((n-z)*Math.PI*2*6/424)*Math.sin(Math.PI*u),swTheta(L,n),y));}
+   else pts.push(P(n,swTheta(L,n),y));}
   return {pts,endDeg:swTheta(L,435)};}
  const cp=L.cps.map(c=>typeof c==='string'?[NODES[c].n,NODES[c].d,NODES[c].y]:c).sort((a,b)=>a[0]-b[0]);
  const full=[];let k=0;const w=L.wig??3;
@@ -579,19 +585,24 @@ for(const L of LINES){LAY='under';OWN=L.id;const c=new THREE.Color(L.col),hsl={}
 LAY='base';OWN=null;
 /* swirl layout: the Tangle's other, unnamed lines, faint, once Carl sees the shape (ch25) */
 if(LAYOUT==='swirl'){LAY='lines';OWN=null;const gm=new THREE.LineBasicMaterial({color:0xc9ced8,transparent:true,opacity:.07,depthWrite:false});
- for(let g=0;g<168;g++){const D=g*360/168,w=g%2?1:-1,a=[];for(let n=11;n<=435;n+=3)a.push(P(n,D+w*swf(n),-2.6-1.2*(n-11)/424));root.add(gate(new THREE.Line(new THREE.BufferGeometry().setFromPoints(a),gm),g%4?26:25));}}
+ const seg={25:[],26:[]}; // two merged objects (ch25 share, ch26 rest) instead of 168 separate lines
+ for(let g=0;g<168;g++){const D=g*360/168,w=g%2?1:-1,o=seg[g%4?26:25];let q=null;for(let n=11;n<=435;n+=3){const p=P(n,D+w*swf(n),-2.6-1.2*(n-11)/424);if(q)o.push(q,p);q=p;}}
+ for(const ch of [25,26])root.add(gate(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg[ch]),gm),ch));}
 for(const N of NAMED){
  LAY='named';OWN=N.id;
- const c=new THREE.CatmullRomCurve3(N.pts.map(ref),true,'centripetal');
- const m=new THREE.Mesh(TG(c,260,.3,8),mat(N.col,.7));m.userData.named=1;root.add(gate(m,N.ch));
- const beads=new THREE.InstancedMesh(new THREE.BoxGeometry(.55,.08,.55),mat('#ffffff',.9),44);
- for(let i=0;i<44;i++){const p=c.getPointAt(i/44);beads.setMatrixAt(i,new THREE.Matrix4().makeTranslation(p.x,p.y+.32,p.z));}beads.userData.bead={pts:c.points.map(p=>p.clone())};root.add(gate(beads,N.ch));
- const h=new THREE.Mesh(TG(c,120,1,5),hitMat);h.userData.sel='L:'+N.id;root.add(gate(h,N.ch));pick.push(h);
- sel['L:'+N.id]={title:N.name,kind:'Named train (loops)',ch:N.ch,notes:N.notes,col:N.col,pos:()=>c.getPointAt(.25)};
- N.curve=c;
- {const gq=GUESS['L:'+N.id];const lp=c.getPointAt(.12);const ll=label(N.name+(gq?' ?':''),'line'+(gq?' gs':''),lp.add(V(0,1.4,0)),N.ch);ll.element.style.color=N.col;LBL['L:'+N.id]=ll;if(gq){m.material.transparent=true;m.material.opacity=.45;}}
+ // in swirl mode some loops change shape at ch30 (ptsR); each shape is built and gated to its chapters
+ const shapes=N.ptsR?[[N.pts,N.ch,29],[N.ptsR,Math.max(N.ch,30),99]]:[[N.pts,N.ch,99]],cs=[];
+ for(const[pts,ch,until]of shapes){
+  const c=new THREE.CatmullRomCurve3(pts.map(ref),true,'centripetal');cs.push(c);
+  const m=new THREE.Mesh(TG(c,260,.3,8),mat(N.col,.7));m.userData.named=1;root.add(gate(m,ch,until));
+  const beads=new THREE.InstancedMesh(new THREE.BoxGeometry(.55,.08,.55),mat('#ffffff',.9),44);
+  for(let i=0;i<44;i++){const p=c.getPointAt(i/44);beads.setMatrixAt(i,new THREE.Matrix4().makeTranslation(p.x,p.y+.32,p.z));}beads.userData.bead={pts:c.points.map(p=>p.clone())};root.add(gate(beads,ch,until));
+  const h=new THREE.Mesh(TG(c,120,1,5),hitMat);h.userData.sel='L:'+N.id;root.add(gate(h,ch,until));pick.push(h);
+  {const gq=GUESS['L:'+N.id];const lp=c.getPointAt(.12);const ll=label(N.name+(gq?' ?':''),'line'+(gq?' gs':''),lp.add(V(0,1.4,0)),ch,until);ll.element.style.color=N.col;LBL['L:'+N.id]=ll;if(gq){m.material.transparent=true;m.material.opacity=.45;}}
+ }
+ Object.defineProperty(N,'curve',{get:()=>cs.length>1&&CH>=30?cs[1]:cs[0]});
+ sel['L:'+N.id]={title:N.name,kind:'Named train (loops)',ch:N.ch,notes:N.notes,col:N.col,pos:()=>N.curve.getPointAt(.25)};
 }
-
 LAY='rings';OWN=null;
 /* stairwell + terminus rings */
 for(const[n,ch,txt,notes]of RINGS){
@@ -1065,13 +1076,19 @@ function scalePins(){const fy=1/root.scale.y;for(const o of crewObjs){if(!o.g.vi
  const s=(o.C.big?1.15:.85)*Math.min(2.4,Math.max(1,camera.position.distanceTo(_wp)/60));o.g.scale.set(s,s*fy,s);}}
 // station labels sit on top of the 3D map, so fade any that would cover a crew pin
 const _sp=new THREE.Vector3();
-function declutter(){const box=stage.getBoundingClientRect(),pins=[];
+function declutter(){const box=stage.getBoundingClientRect(),pins=[],kept=[];
  for(const o of crewObjs){if(!o.g.visible)continue;o.head.getWorldPosition(_sp).project(camera);if(_sp.z>1)continue;
   pins.push([box.left+(_sp.x+1)/2*box.width,box.top+(1-_sp.y)/2*box.height]);}
- for(const el of document.querySelectorAll('#labels .lbl:not(.crew):not(.unote)')){let hit=false;
-  if(pins.length&&el.style.display!=='none'){const b=el.getBoundingClientRect();
-   for(const[x,y]of pins){const dx=x-Math.max(b.left,Math.min(x,b.right)),dy=y-Math.max(b.top,Math.min(y,b.bottom));if(dx*dx+dy*dy<26*26){hit=true;break;}}}
-  if(el.classList.contains('under')!==hit)el.classList.toggle('under',hit);}}
+ // station labels: fade any that cover a crew pin, or that overlap a label already shown (new ones first, then main places)
+ const els=[...document.querySelectorAll('#labels .lbl:not(.crew):not(.unote):not(.line):not(.ring)')].filter(el=>el.style.display!=='none'&&el.offsetParent!==null);
+ const pr=el=>(el.classList.contains('nw')?0:2)+(el.classList.contains('minor')?1:0);
+ els.sort((a,b)=>pr(a)-pr(b));
+ for(const el of els){const b=el.getBoundingClientRect();let hit=false;
+  for(const[x,y]of pins){const dx=x-Math.max(b.left,Math.min(x,b.right)),dy=y-Math.max(b.top,Math.min(y,b.bottom));if(dx*dx+dy*dy<26*26){hit=true;break;}}
+  if(!hit&&b.width)for(const k of kept)if(b.left<k.right-2&&b.right>k.left+2&&b.top<k.bottom-2&&b.bottom>k.top+2){hit=true;break;}
+  if(!hit&&b.width)kept.push(b);
+  if(el.classList.contains('under')!==hit)el.classList.toggle('under',hit);}
+ for(const el of document.querySelectorAll('#labels .lbl.line.under,#labels .lbl.ring.under'))el.classList.remove('under');}
 function tick(t){
  const playing=playTick(t),fading=fadeStep(t);
  if(anim){const k=Math.min(1,(t-anim.t0)/700),e=k<.5?2*k*k:1-(-2*k+2)**2/2;controls.target.lerpVectors(anim.a,anim.b,e);camera.position.lerpVectors(anim.ca,anim.cb,e);if(k>=1)anim=null;needs=true;}
