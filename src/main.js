@@ -746,7 +746,7 @@ function apply(){
  relabel();
  document.getElementById('ptrail').checked=!!VIEW.trails;
  for(const o of crewObjs){if(PL&&PL.on&&ctrlObjs().includes(o)){o.trail.visible=!!VIEW.trails&&o.g.visible;continue;}if(o.C.id==='carl'){o.lo.element.textContent=sel['C:carl'].title=partyName(apartAt(CH));}const w=crewAt(o.C);const on=w.length>0&&!!VIEW.crew&&!hiddenCrew.has(o.C.id);o.g.visible=on;o.lo.visible=on;o.trail.visible=on&&!!VIEW.trails;o.h.userData.off=!on;
-  if(on){const pts=w.map(x=>W(ref(x[1])).add(V(0,.4,0)));o.g.position.copy(pts[pts.length-1]);setTrail(o,pts.length>1?pts:[pts[0],pts[0]]);}}
+  if(on){const pts=w.map(x=>W(ref(x[1])).add(V(0,.4,0)));o.base=pts[pts.length-1].clone();o.g.position.copy(o.base);setTrail(o,pts.length>1?pts:[pts[0],pts[0]]);}}
  syncNotes();refreshHL();if(keyp&&!keyp.hidden)keyp.querySelector('ul').innerHTML=keyHTML();
  render();inval();
 }
@@ -868,7 +868,7 @@ document.getElementById('chp').onclick=()=>setCh(CH+1);
 let anim=null;
 function fly(p,dist=34){p=W(p);p.y*=root.scale.y;const cur=camera.position.distanceTo(controls.target);dist=Math.min(cur,dist);const dir=camera.position.clone().sub(controls.target).normalize();anim={t0:performance.now(),a:controls.target.clone(),b:p.clone(),ca:camera.position.clone(),cb:p.clone().add(dir.multiplyScalar(dist))};}
 function select(id){current=id;tab='info';apply();const s=sel[id];if(s)fly(s.pos().clone(),/^(L:|R:)/.test(id)?80:id==='abyss'?45:34);}
-const homePos=()=>{const a=stage.clientWidth/Math.max(1,stage.clientHeight);return a<.9?V(0,118,88):a<1.3?V(0,94,70):V(0,72,98);};
+const homePos=()=>{const a=stage.clientWidth/Math.max(1,stage.clientHeight),p=a<.9?V(0,118,88):a<1.3?V(0,94,70):V(0,72,98);return stage.clientWidth<600?p.multiplyScalar(1.42):p;};
 const home=()=>{anim={t0:performance.now(),a:controls.target.clone(),b:V(0,-3,0),ca:camera.position.clone(),cb:homePos()};};
 function setLayout(v){try{localStorage.setItem('tangle-layout',v);}catch(e){}location.reload();}
 document.getElementById('bReset').onclick=()=>{if(LAYOUT!=='swirl'){Object.assign(VIEW,VDEF);hiddenLines.clear();hiddenCrew.clear();labMode=VDEF.lab;saveView();setLayout('swirl');return;}Object.assign(VIEW,VDEF);hiddenLines.clear();hiddenCrew.clear();labMode=VDEF.lab;current='';Q='';saveView();setLab();apply();home();};
@@ -925,8 +925,10 @@ function dotSel(line,n){const id='D:'+line+':'+n,L=LMAP[line];
  sel[id]={n,title:'Station '+n+' on '+L.name,kind:'Rule-based station: the book gives no specifics for this one',ch:Math.max(L.ch,ring?ring[1]:2),notes,col:L.col,pos:()=>L.pts[n-11]};return id;}
 
 /* loop */
-function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);css.setSize(w,h);for(const o of crewObjs)o.trail.material.resolution.set(w,h);camera.aspect=w/h;if(w<600)camera.setViewOffset(w,h,0,-22,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix();inval();}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);css.setSize(w,h);for(const o of crewObjs)o.trail.material.resolution.set(w,h);camera.aspect=w/h;if(w<600)camera.setViewOffset(w,h,0,-10,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix();inval();}
 controls.addEventListener('change',inval);
+// label sizes change once the web fonts arrive, so lay the tags out again then
+try{document.fonts.ready.then(inval);document.fonts.addEventListener('loadingdone',inval);}catch(e){}
 new ResizeObserver(size).observe(stage);
 controls.target.set(0,-3,0);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1022,7 +1024,7 @@ function segsFor(n){if(PARTY.has(PL.mode)){const wi=PL.steps[n],wp=PL.steps[n-1]
  const c=PL.steps[n],cp=PL.steps[n-1],out=[];
  for(const o of ctrlObjs()){const r1=refAt(o.C,cp),r2=refAt(o.C,c);if(!r2){hidePin(o);continue;}if(!r1){placePin(o,W(ref(r2)).add(V(0,.4,0)));PL.trails[o.C.id]=[o.g.position.clone()];continue;}if(r1===r2)continue;const pts=pathPts(r1,r2,'');out.push({o,pts,len:polyLen(pts)});}
  return out;}
-function placePin(o,p){o.g.visible=true;o.lo.visible=true;o.h.userData.off=false;o.g.position.copy(p);}
+function placePin(o,p){o.g.visible=true;o.lo.visible=true;o.h.userData.off=false;o.base=p.clone();o.g.position.copy(p);}
 function hidePin(o){o.g.visible=false;o.lo.visible=false;o.trail.visible=false;o.h.userData.off=true;}
 function drawTrail(o,pts){o.trail.visible=!!VIEW.trails&&o.g.visible;setTrail(o,pts&&pts.length>1?pts:[V(0,0,0),V(0,0,0)]);}
 /* the party pins: one pin while together, Carl + Donut & Katia while apart */
@@ -1072,14 +1074,31 @@ function playTick(t){const dt=Math.min(.1,(t-lastT)/1000);lastT=t;if(!PL.on||!PL
  return true;}
 // crew pins keep a readable size when zoomed out, and stay upright on the flat map
 const _wp=new THREE.Vector3();
-function scalePins(){const fy=1/root.scale.y;for(const o of crewObjs){if(!o.g.visible)continue;o.g.getWorldPosition(_wp);
- const s=(o.C.big?1.15:.85)*Math.min(2.4,Math.max(1,camera.position.distanceTo(_wp)/60));o.g.scale.set(s,s*fy,s);}}
+const _rt=new THREE.Vector3();
+function scalePins(){const fy=1/root.scale.y,vis=crewObjs.filter(o=>o.g.visible&&o.base);
+ // crews standing at the same spot are spread side by side across the screen, in crew order
+ _rt.setFromMatrixColumn(camera.matrixWorld,0);_rt.y=0;if(_rt.lengthSq()<1e-6)_rt.set(1,0,0);_rt.normalize();
+ const done=new Set();
+ for(const o of vis){if(done.has(o))continue;const grp=vis.filter(q=>!done.has(q)&&q.base.distanceTo(o.base)<1.2);grp.forEach(q=>done.add(q));
+  o.g.getWorldPosition(_wp);const sp=1.9*Math.min(2.4,Math.max(1,camera.position.distanceTo(_wp)/60));
+  grp.forEach((q,i)=>q.g.position.copy(q.base).addScaledVector(_rt,(i-(grp.length-1)/2)*sp));}
+ for(const o of vis){o.g.getWorldPosition(_wp);
+ const s=(o.C.big?1.15:.85)*Math.min(2.4,Math.max(1,camera.position.distanceTo(_wp)/60));o.g.scale.set(s,s*fy,s);}
+}
+// crew name tags that would overlap are stacked upwards, Carl's party first
+function stackCrewTags(){const placed=[];
+ for(const o of crewObjs){const el=o.lo.element;if(!o.g.visible||el.style.display==='none'){if(el.style.translate)el.style.translate='';el.dataset.off=0;continue;}
+  const off=+(el.dataset.off||0),b=el.getBoundingClientRect();if(!b.width)continue;
+  const top=b.top+off,h=b.height+4;let k=0;
+  while(k<8&&placed.some(r=>b.left<r.right&&b.right>r.left&&top-k*h<r.bottom&&top-k*h+b.height>r.top))k++;
+  placed.push({left:b.left,right:b.right,top:top-k*h,bottom:top-k*h+b.height});
+  if(k*h!==off){el.dataset.off=k*h;el.style.translate=k?'0 '+(-k*h)+'px':'';}}}
 // station labels sit on top of the 3D map, so fade any that would cover a crew pin
 const _sp=new THREE.Vector3();
-function declutter(){const box=stage.getBoundingClientRect(),pins=[],kept=[];
+function declutter(){const box=stage.getBoundingClientRect(),pins=[],kept=[...document.querySelectorAll('.tools button,.mapbtns button')].map(b=>b.getBoundingClientRect()).filter(r=>r.width); // map buttons count as taken space
  for(const o of crewObjs){if(!o.g.visible)continue;o.head.getWorldPosition(_sp).project(camera);if(_sp.z>1)continue;
   pins.push([box.left+(_sp.x+1)/2*box.width,box.top+(1-_sp.y)/2*box.height]);}
- // station labels: fade any that cover a crew pin, or that overlap a label already shown (new ones first, then main places)
+ // station labels: fade any that cover a crew pin or a map button, or that overlap a label already shown (new ones first, then main places)
  const els=[...document.querySelectorAll('#labels .lbl:not(.crew):not(.unote):not(.line):not(.ring)')].filter(el=>el.style.display!=='none'&&el.offsetParent!==null);
  const pr=el=>(el.classList.contains('nw')?0:2)+(el.classList.contains('minor')?1:0);
  els.sort((a,b)=>pr(a)-pr(b));
@@ -1095,7 +1114,7 @@ function tick(t){
  const moved=controls.update();
  const pulsing=pulseStep(t);
  if(playing&&!still)for(const o of ctrlObjs()){{const y=2.6+Math.sin(t/300+o.C.id.length)*.35;o.head.position.y=y;o.rim.position.y=y;}o.ring.scale.setScalar(1+.14*Math.sin(t/260+o.C.id.length));}
- if(moved||needs||playing||pulsing||fading){scalePins();renderer.render(scene,camera);css.render(scene,camera);declutter();needs=false;}
+ if(moved||needs||playing||pulsing||fading){scalePins();renderer.render(scene,camera);css.render(scene,camera);stackCrewTags();declutter();needs=false;}
  requestAnimationFrame(tick);
 }
 document.getElementById('load').remove();
