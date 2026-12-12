@@ -157,6 +157,10 @@ const NAMED=[
  {id:'evisc',name:'The Eviscerator',col:'#c8c8c8',ch:15,pts:['271',[255,165,4],[290,170,5]],notes:[[15,'Named train at 271. Route never given; loop drawn is a placeholder.']]}
 ];
 const YARDS={A:[17,'Widget says the staff are abandoning Yard E for Yard A ("ain\'t no ghouls at yard A"). Madison calls it the headquarters, with executive flats nearby. Carl suspects it doesn\'t exist.'],B:[18,'Substation B fell first. Its manager cut costs by running ghoul disposal on an extra train instead of a conveyor.'],C:[26,'Station 75 has a one-way portal here. Burned out, wrath ghouls roaming.'],D:[19,'Imani\'s crew lands here off the ghoul conveyor. Gate breached; they shelter in the admin building.'],E:[17,'Station and Repair Hub E. Huge yard of engine cars, ghouls bursting out of their pen, gremlin mechanic Widget in his tower, a turntable, and Substation E burning outside the gate.'],H:[21,'The Daughters come out here through the 435 employee portal.'],F:[27,'A group Carl calls "Yard F" dies attacking their 72\'s blister-ghoul generator; the blast is felt at 75.'],M:[28,'A runaway portal cart flips in a holding bay here; locals right it and use it.'],Q:[27,'About 400 crawlers guard this yard\'s station 36.']};
+// Yards the book never names (ch25 puts the yards evenly round the rim, lettered A to Q). Once the map is complete they are assumed to sit
+// between the named ones, so the rim is full. They are drawn fainter, with a "?" on the label, and say plainly they are an assumption.
+const YARDS_ASSUMED='GIJKLNOP';
+const YARD_ASSUMED_NOTE='Never named in the book. Carl sees the yards evenly spaced round the rim (ch25), lettered A to Q, so the ones between those the book names are assumed to be here.';
 const YARDX={A:[[18,'Donut: Rod, the Iron Tangle CFO and Madison\'s ex, works at Station A.'],[21,'Rod is nowhere to be seen at 60; Carl wonders if he\'s real.']],F:[[28,'Elle\'s team, guided by Tizquick, finds that exploded 72: ceiling caved in, stairwells intact, a free way down.']],E:[[17,'Service Bay 32 and a baseball-field-sized turntable. The exit has huge double doors where dozens of tracks converge. Conductors and porters queue outside Substation E, and staff arriving through the 435 portal pop out of its brick wall, only to be eaten.'],[17,'Widget: the Raven Blade Unlimited came through before the Nightmare. The yard is closed and the staff are leaving.'],[32,'The fenced area is half a mile from the tunnel mouth; the gate and the real administrative building still stand. Two mantaurs guard the employee-line entrance, and the mimic\'s minions are car-sized mouths on centipede legs.'],[33,'Boss walls trap Carl inside. The yard\'s portals for named trains to return to their loops are all switched off.'],[28,'The station mimic gets teleported here by accident and turns into a giant mouth-building.'],[33,'Showdown with the mimic.']],H:[[28,'Carl and Bautista\'s group step through the abyss portal into Yard H, an abandoned yard with a stray portal cart wedged against the wall.']]};
 const RINGS=[
  [12,2,'12 stairwells',[[5,'Janitor ghouls board trains at 12.'],[17,'12 is Jikininki Peak: a ghoul hive.'],[22,'Ghoul generators run on soul crystals.']]],
@@ -631,11 +635,11 @@ for(const d of[10,100,1000,10000]){const r=rKm(d),g=new THREE.BufferGeometry().s
 LAY='yards';
 /* yards */
 for(const L of'ABCDEFGHIJKLMNOPQ'){
- if(!YARDS[L])continue;const[ch,note]=YARDS[L],p=yardPos(L);
- const m=new THREE.Mesh(new THREE.BoxGeometry(5,1.2,3.5),mat('#59616e',.25));m.position.copy(p);m.rotation.y=yardAng(L)*Math.PI/180;root.add(gate(m,ch));
+ const asm=YARDS_ASSUMED.includes(L);if(!YARDS[L]&&!asm)continue;const[ch,note]=asm?[35,YARD_ASSUMED_NOTE]:YARDS[L],p=yardPos(L);
+ const m=new THREE.Mesh(new THREE.BoxGeometry(5,1.2,3.5),asm?mat('#59616e',.12,.4):mat('#59616e',.25));m.position.copy(p);m.rotation.y=yardAng(L)*Math.PI/180;root.add(gate(m,ch));
  const h=new THREE.Mesh(sphere,hitMat);h.scale.setScalar(3.2);h.position.copy(p);h.userData.sel='Y:'+L;root.add(gate(h,ch));pick.push(h);
- sel['Y:'+L]={title:L==='A'?'Yard A (headquarters?)':'Trainyard '+L,kind:'Trainyard / substation',ch,notes:[[ch,note],...(YARDX[L]||[])],col:'#59616e',pos:()=>p};
- label('Yard '+L,'yard',p.clone().add(V(0,1.5,0)),ch);
+ sel['Y:'+L]={title:L==='A'?'Yard A (headquarters?)':asm?'Trainyard '+L+' (assumed)':'Trainyard '+L,kind:asm?'Trainyard (assumed, not in the book)':'Trainyard / substation',ch,notes:[[ch,note],...(YARDX[L]||[])],col:'#59616e',pos:()=>p};
+ label(asm?'Yard '+L+'?':'Yard '+L,asm?'yard assumed':'yard',p.clone().add(V(0,1.5,0)),ch);
 }
 
 LAY='hub';
