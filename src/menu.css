@@ -16,6 +16,8 @@ body{display:block;overflow:auto;height:auto;min-height:100%}
 .menu .b3{--c1:#ec2a23;--c2:#ec2a23}
 .menu .b4{--c1:#ff0f9b;--c2:#f4fb1c}
 .menu .b4 strong{color:#f4fb1c}
+.menu .b5{--c1:#17a01f;--c2:#3dfb2a}
+.menu .b5 strong{color:#3dfb2a}
 .menu h2{font:700 16px/1.2 Overpass,sans-serif;color:var(--mute);margin:0 0 12px;letter-spacing:0;text-transform:none}
 .menu .next{display:flex;gap:14px;margin:0 0 30px}
 .menu .next .cover{filter:saturate(.55) brightness(.7)}

@@ -7,11 +7,12 @@
     <li class="b2"><a href="floor-3.html">__COVER_2__<b>3</b><span><strong>The Over City</strong><em>Book 2, all chapters</em><i data-key="floor3-ch"></i></span></a></li>
     <li class="b3"><a href="floor-4.html">__COVER_3__<b>4</b><span><strong>The Iron Tangle</strong><em>Book 3, all chapters, in 3D</em><i data-key="tangle-ch2" data-end="35"></i></span></a></li>
     <li class="b4"><a href="floor-5.html">__COVER_4__<b>5</b><span><strong>The Bubbles</strong><em>Book 4, all chapters</em><i data-key="floor5-ch"></i></span></a></li>
+    <li class="b5"><a href="floor-6.html">__COVER_5__<b>6</b><span><strong>The Hunting Grounds</strong><em>Book 5, all chapters</em><i data-key="floor6-ch"></i></span></a></li>
   </ul>
   <h2>Books still to map</h2>
-  <div class="next">__COVER_5____COVER_6____COVER_7__</div>
+  <div class="next">__COVER_6____COVER_7__</div>
   <p class="src">An unofficial fan project, not affiliated with Matt Dinniman or his publishers. Cover art belongs to its publisher. Your chapters are kept in this browser only.</p>
 </main>
 <script>
-document.querySelectorAll('[data-key]').forEach(e=>{let n=0;try{n=+localStorage.getItem(e.dataset.key);}catch(x){/* storage blocked */}if(n>=1&&n<=47)e.textContent=n===+e.dataset.end?'You are at the epilogue':'You are at chapter '+Math.floor(n);});
+document.querySelectorAll('[data-key]').forEach(e=>{let n=0;try{n=+localStorage.getItem(e.dataset.key);}catch(x){/* storage blocked */}if(n>=1&&n<=75)e.textContent=n===+e.dataset.end?'You are at the epilogue':'You are at chapter '+Math.floor(n);});
 </script>
