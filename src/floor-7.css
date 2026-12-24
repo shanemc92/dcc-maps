@@ -1,0 +1,26 @@
+/* Floor 7 comes from the end of book 5, so it keeps that cover's green, pink and yellow, with glass blue for the rooms. base.css and flat-map.css read these tokens. */
+:root{--red:#e0117f;--yel:#f8f032;--teal:#0f7a1c;--tealb:#4dff3a;--bg2:#05080b;--line:#18303a}
+h1{color:#3dfb2a}
+h1 .the{color:#ff5cc8}
+header::before{background:linear-gradient(100deg,rgba(248,240,50,.1),#f8f032);width:46%;right:0;opacity:.5;clip-path:polygon(100% 74%,0 0,30% 0,100% 58%)}
+.ctrl{border-color:#17661f;background:rgba(0,0,0,.85)}
+#cho{min-width:6.6em;font-size:16px;line-height:1.1;text-align:right}
+#stage{background:#030507 radial-gradient(#0b1a22 1px,transparent 1.4px) 0 0/14px 14px}
+#world path,#world circle{vector-effect:non-scaling-stroke;pointer-events:none}
+#world .pane7,.plan .pane7{fill:#8fe3ff;fill-opacity:.2;stroke:#c8f3ff;stroke-width:1.5}
+#world .pane7.dim{fill-opacity:.07;stroke-opacity:.5}
+#world .pane7.far{fill-opacity:.06;stroke-opacity:.38;stroke-width:1}
+#world .pane7.f1{opacity:.7}#world .pane7.f2{opacity:.42}#world .pane7.f3{opacity:.2}
+#world .glow7,.plan .glow7{fill:#f8f032;fill-opacity:.14}
+#world .port7,.plan .port7{fill:#fff7a0;fill-opacity:.5;stroke:#f8f032;stroke-width:1.6}
+#world .tube7,.plan .tube7{stroke:#8fe3ff;stroke-width:2.2}
+#world .maze7{stroke:#8fe3ff;stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
+#world .node7{fill:#0b2530;stroke:#8fe3ff;stroke-width:1.6}
+#world .void7{stroke:#8fe3ff;stroke-opacity:.35;stroke-width:1.6;stroke-dasharray:4 8}
+#world .gone7{opacity:.28;stroke-dasharray:3 6}
+#world .dust7{fill:#c8f3ff;fill-opacity:.6}
+#world .marble7{fill:#15181c;stroke:#c9d3d8;stroke-width:2}
+#world .globe7,.plan .globe7{fill:#1f6f9a;stroke:#3dfb2a;stroke-width:2}
+.plan .crack7{stroke:#ff5cc8;stroke-width:2.2}.plan .gem{fill:#ff5cc8;stroke:#000}
+.pos b{background:var(--teal)}
+@media(max-width:820px){header::before{width:60%;opacity:.32}#cho{font-size:14px;min-width:5.4em}}

@@ -1,4 +1,4 @@
-"""Smoke test for the flat maps (floors 1, 2, 3, 5 and 6) and the menu.
+"""Smoke test for the flat maps (floors 1, 2, 3, 5, 6 and 7) and the menu.
 
 Steps each map through every chapter and every place on it, and fails on a script error, on any chapter
 tag later than the slider, or on a place that shows before its chapter. Then follows the menu links.
@@ -17,9 +17,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 READ = '''() => {
   const pane = document.getElementById('pane'), tab = t => document.getElementById('t-' + t).click(), out = [];
-  for (const t of ['story', 'rules', 'places']) { tab(t); out.push([t, pane.innerText]); }
+  const tags = () => [...pane.querySelectorAll('[data-c]')].map(e => +e.dataset.c);
+  for (const t of ['story', 'rules', 'places']) { tab(t); out.push([t, pane.innerText, tags()]); }
   for (const id of [...pane.querySelectorAll('[data-id]')].map(e => e.dataset.id)) {
-    tab('places'); pane.querySelector(`[data-id="${id}"]`).click(); out.push([id, pane.innerText]);
+    tab('places'); pane.querySelector(`[data-id="${id}"]`).click(); out.push([id, pane.innerText, tags()]);
   }
   return out;
 }'''
@@ -33,19 +34,21 @@ async def main():
         page = await browser.new_page(viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
         page.on('pageerror', lambda e: problems.append('script error: %s' % e))
         cards = 0
-        for name, first, chapters in (('floor-1.html', 1, 27), ('floor-2.html', 28, 47), ('floor-3.html', 1, 25), ('floor-5.html', 1, 34), ('floor-6.html', 1, 75)):
+        for name, first, chapters in (('floor-1.html', 1, 27), ('floor-2.html', 28, 47), ('floor-3.html', 1, 25), ('floor-5.html', 1, 34), ('floor-6.html', 1, 75), ('floor-7.html', 1, 8)):
             await page.goto((ROOT / name).as_uri())
             for ch in range(first, chapters + 1):
                 await page.fill('#ch', str(ch))
                 # every tab, then every card listed under Places, read in one go because floor 6 has thousands of them
-                for where, text in await page.evaluate(READ):
+                for where, text, tags in await page.evaluate(READ):
                     if where not in ('story', 'rules', 'places'):
                         cards += 1
-                    for n in re.findall(r'\b[Cc]h ?(\d+)', text):
+                    # floor 7 steps through the epilogue instead of chapters, so there only the tags count
+                    named = [] if name == 'floor-7.html' else re.findall(r'\b[Cc]h ?(\d+)', text)
+                    for n in tags + named:
                         if int(n) > ch:
                             problems.append('%s ch%d %s shows Ch %s' % (name, ch, where, n))
         await page.goto((ROOT / 'index.html').as_uri())
-        for name in ('floor-1.html', 'floor-2.html', 'floor-3.html', 'floor-4.html', 'floor-5.html', 'floor-6.html'):
+        for name in ('floor-1.html', 'floor-2.html', 'floor-3.html', 'floor-4.html', 'floor-5.html', 'floor-6.html', 'floor-7.html'):
             await page.click('a[href="%s"]' % name)
             if not page.url.endswith(name):
                 problems.append('menu link to %s is broken' % name)

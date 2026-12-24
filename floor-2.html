@@ -476,7 +476,7 @@ const MAP = {
    MAP (settings, views and any drawing of its own); build.py puts that file in front of this one. Plain SVG, no libraries.
    A place can have a second marker (also: [[x, y, big]]) for a second view, and a list of positions by chapter if it travels (move: [[ch, x, y]], where also can add [x, y, big, from, to]). A hood can have its own outline (shape) instead of a rectangle.
    Every fact is a [chapter, text] pair. conf: b = the book says where, w = worked out, g = a guess in the right area. */
-const KIND = { stairs: 'Way in', sign: 'Landmark', guild: 'Tutorial guild (safe zone)', mob: 'Encounter', safe: 'Safe room', boss: 'Boss room', x: 'Body', gate: 'Barrier', camp: 'Camp', elite: 'Elite\'s home', club: 'Club', down: 'Stairwell down', castle: 'Castle', bub: 'Another bubble' };
+const KIND = { stairs: 'Way in', sign: 'Landmark', guild: 'Tutorial guild (safe zone)', mob: 'Encounter', safe: 'Safe room', boss: 'Boss room', x: 'Body', gate: 'Barrier', camp: 'Camp', elite: 'Elite\'s home', club: 'Club', down: 'Stairwell down', castle: 'Castle', bub: 'Another bubble', room: 'Glass room' };
 const CONF = { b: 'The book says where', w: 'Worked out from the book', g: 'Right area, exact spot is a guess' };
 
 // helpers for the room plans in the data files
@@ -490,6 +490,7 @@ const { max: MAX, U } = MAP;
 { const s = +store.get(MAP.key); if (s >= MIN && s <= MAX) CH = Math.floor(s); }
 const svg = $('map'), world = $('world');
 const upto = a => a.filter(n => n[0] <= CH), last = a => { const u = upto(a); return u.length ? u[u.length - 1][1] : ''; };
+const cn = c => MAP.names ? MAP.names[c - 1] : 'Ch ' + c; // a floor with no chapters of its own names its steps
 const kindOf = p => p.bossCh > CH ? p.pre || 'mob' : p.kind; // a boss room is not marked as one until the book says so
 const alsoOf = p => (p.also || []).filter(a => CH >= (a[3] || 1) && CH <= (a[4] || MAX));
 const nameOf = p => p.name || last(p.lab), byId = {};
@@ -524,6 +525,7 @@ const GL = {
   club: '<circle r="10" fill="#8a4fff" stroke="#000" stroke-width="2"/><path d="M0 -6V6M-4 -2H4" stroke="#fff" stroke-width="2.2"/>',
   castle: '<path d="M-10 9V-8H-5V-4H-2.5V-8H2.5V-4H5V-8H10V9z" fill="#ff2a9d" stroke="#000" stroke-width="2"/><path d="M0 9V3" stroke="#fff" stroke-width="4"/>',
   bub: '<circle r="8" fill="#8fd6e0" stroke="#000" stroke-width="2"/><path d="M-4 -1A4.5 4.5 0 0 1 0 -5" fill="none" stroke="#fff" stroke-width="2"/>',
+  room: '<rect x="-8" y="-7" width="16" height="14" fill="#8fe3ff" fill-opacity=".55" stroke="#000" stroke-width="2"/><path d="M-5 3L1 -4M-1 4L4 -2" stroke="#fff" stroke-width="1.6"/>',
   me: '<circle r="7" fill="#fff"/><circle r="5" fill="#efc443" stroke="#000" stroke-width="1.5"/>',
 };
 
@@ -596,14 +598,14 @@ function select(id, move) {
   if (move) { const H = id[0] === 'h', w = H ? o.w || 1 : 0, h = H ? o.h || 1 : 0, [px, py] = near([[o.x, o.y], ...alsoOf(o)]), x = px + w / 2, y = py + h / 2, f = px === o.x && py === o.y && o.f || F, fx = Math.max(f, w * .75), fy = Math.max(f * .8, h * .75); fly(x - fx, y - fy, x + fx, y + fy); }
 }
 
-const li = ([c, t], go) => `<li${go ? ` class="go" data-id="p:${go}"` : ''}>${c === CH ? '<i class="nwb">New</i>' : ''}<b>Ch ${c}</b>${t}</li>`;
+const li = ([c, t], go) => `<li${go ? ` class="go" data-id="p:${go}"` : ''}>${c === CH ? '<i class="nwb">New</i>' : ''}<b data-c="${c}">${cn(c)}</b>${t}</li>`;
 function panel() {
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.id === 't-' + TAB));
   document.querySelectorAll('[data-view]').forEach(b => { b.hidden = CH < +b.dataset.ch; });
   let h = '';
   if (TAB === 'story') {
     const nw = PLACES.filter(p => p.ch === CH);
-    if (nw.length) h += `<div class="newbox"><b>New in Ch ${CH}</b><div class="chips">${nw.map(p => `<button class="chip" data-id="p:${p.id}">${nameOf(p)}</button>`).join('')}</div></div>`;
+    if (nw.length) h += `<div class="newbox"><b>New ${MAP.names ? 'here' : 'in ' + cn(CH)}</b><div class="chips">${nw.map(p => `<button class="chip" data-id="p:${p.id}">${nameOf(p)}</button>`).join('')}</div></div>`;
     h += '<h3>Carl and Donut so far</h3><ul class="facts">' + upto(STORY).reverse().map(s => li(s, s[2])).join('') + '</ul>';
     h += `<p class="src">${MAP.source}</p>`;
   } else if (TAB === 'info') {
@@ -611,29 +613,29 @@ function panel() {
     if (!o || o.ch > CH) h = '<h2>Tap the map</h2><p>Pick a marker or a neighborhood to see what the book says about it.</p>';
     else {
       const n = upto(o.notes), more = o.notes.length - n.length, isH = SEL[0] === 'h';
-      h = `<h2>${nameOf(o)}</h2><div class="kind">${isH ? MAP.hoodKind(o) : (o.bossCh > CH && !o.pre ? 'Unexplored' : KIND[kindOf(o)])} - first seen Ch ${o.ch}</div>`;
+      h = `<h2>${nameOf(o)}</h2><div class="kind">${isH ? MAP.hoodKind(o) : (o.bossCh > CH && !o.pre ? 'Unexplored' : KIND[kindOf(o)])} - first seen <span data-c="${o.ch}">${cn(o.ch)}</span></div>`;
       if (o.plan && CH >= (o.planCh || o.ch)) { const p = PLANS[o.plan]; h += `<figure class="plan"><svg viewBox="0 0 ${p.w} ${p.h}" role="img" aria-label="Sketch plan">${p.svg()}</svg><figcaption>${p.cap}</figcaption></figure>`; }
       h += `<p class="pos"><b class="c${o.conf}">${CONF[o.conf]}</b>${upto(o.why).map(w => w[1]).join(' ')}</p>`;
-      h += '<ul class="facts">' + n.map(x => li(x)).join('') + '</ul>' + (more ? `<p class="hid">${more} more note${more > 1 ? 's' : ''} unlock${more > 1 ? '' : 's'} in later chapters</p>` : '');
+      h += '<ul class="facts">' + n.map(x => li(x)).join('') + '</ul>' + (more ? `<p class="hid">${more} more note${more > 1 ? 's' : ''} unlock${more > 1 ? '' : 's'} ${MAP.names ? 'later' : 'in later chapters'}</p>` : '');
     }
   } else if (TAB === 'places') {
-    const row = (id, o, c) => `<button class="prow" data-id="${id}"><span class="ic">${c}</span><span>${nameOf(o)}</span><span class="chp">Ch ${o.ch}</span></button>`;
+    const row = (id, o, c) => `<button class="prow" data-id="${id}"><span class="ic">${c}</span><span>${nameOf(o)}</span><span class="chp" data-c="${o.ch}">${cn(o.ch)}</span></button>`;
     const ic = k => `<svg width="24" height="24" viewBox="-12 -12 24 24">${GL[k]}</svg>`;
-    for (const [t, ks] of [['Castles', ['castle']], ['Stairs', ['stairs', 'down']], ['Bosses', ['boss']], ['Safe rooms', ['safe']], ['Tutorial guilds', ['guild']], ['Everything else', ['elite', 'club', 'camp', 'sign', 'gate', 'mob', 'x', 'bub']]]) {
+    for (const [t, ks] of [['Castles', ['castle']], ['Stairs', ['stairs', 'down']], ['Bosses', ['boss']], ['Safe rooms', ['safe']], ['Tutorial guilds', ['guild']], ['Everything else', ['elite', 'club', 'camp', 'sign', 'gate', 'mob', 'x', 'bub', 'room']]]) {
       const l = PLACES.filter(p => p.ch <= CH && ks.includes(kindOf(p))); if (l.length) h += `<h3>${t}</h3>` + l.map(p => row('p:' + p.id, p, ic(kindOf(p)))).join('');
     }
     const l = HOODS.filter(p => p.ch <= CH); if (l.length) h += '<h3>' + MAP.hoodHead + '</h3>' + l.map(p => row('h:' + p.id, p, `<i style="background:${p.col}"></i>`)).join('');
   } else {
     h = '<h2>How the floor works</h2><ul class="facts">' + upto(RULES).map(r => li(r)).join('') + '</ul>';
     const c = upto(CHECKS), nm = { fits: ['Adds up', '#5b2a86'], odd: ['Does not add up', '#a8044f'], sum: ['The sums', '#7a5a00'] };
-    if (c.length) h += '<h3>Do the book\'s numbers fit?</h3><ul class="facts">' + c.map(x => `<li><span class="badge" style="background:${nm[x[1]][1]}">${nm[x[1]][0]}</span><b>Ch ${x[0]}</b>${x[2]}</li>`).join('') + '</ul>';
+    if (c.length) h += '<h3>Do the book\'s numbers fit?</h3><ul class="facts">' + c.map(x => `<li><span class="badge" style="background:${nm[x[1]][1]}">${nm[x[1]][0]}</span><b data-c="${x[0]}">${cn(x[0])}</b>${x[2]}</li>`).join('') + '</ul>';
     h += '<h3>How to read the map</h3><p>' + MAP.legend(CH) + ' A <b class="conf">?</b> marks a guessed spot, and every card says how its position was found.</p>';
   }
   $('pane').innerHTML = h;
 }
 
 function setCh(n, fit) {
-  CH = Math.max(MIN, Math.min(MAX, n)); store.set(MAP.key, CH); $('ch').value = CH; $('cho').textContent = 'Ch ' + CH;
+  CH = Math.max(MIN, Math.min(MAX, n)); store.set(MAP.key, CH); $('ch').value = CH; $('cho').textContent = cn(CH);
   PLACES.forEach(p => { if (p.move && p.ch <= CH) [, p.x, p.y] = upto(p.move).pop(); });
   if (SEL && byId[SEL].ch > CH) SEL = null;
   const r = region() + (MAP.early(CH) || ''); if (r !== REGION || fit) { REGION = r; draw(); panel(); go(region(), fit); } else { draw(); panel(); }
