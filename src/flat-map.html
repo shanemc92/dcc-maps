@@ -1,22 +1,19 @@
 <header>
-  __COVER_1__
-  <h1><span class="the">Floor 1</span>The Maze<small><a href="menu.html">All floors</a> - Dungeon Crawler Carl book 1 - schematic</small></h1>
+  __COVER__
+  <h1><span class="the">__THE__</span>__NAME__<small><a href="index.html">All floors</a> - __SUB__ - schematic</small></h1>
   <div class="ctrl">
     <label for="ch">Read up to</label>
     <button id="chm" aria-label="Previous chapter">-</button>
-    <input id="ch" type="range" min="1" max="27" step="1" value="1">
+    <input id="ch" type="range" min="1" max="__MAX__" step="1" value="1">
     <button id="chp" aria-label="Next chapter">+</button>
     <output id="cho" for="ch">Ch 1</output>
   </div>
 </header>
 <main>
   <div id="stage">
-    <svg id="map" aria-label="Map of floor 1. Every place on it is also listed in the Places tab."><g id="world"></g><g id="marks"></g></svg>
+    <svg id="map" aria-label="__THE__ map. Every place on it is also listed in the Places tab."><g id="world"></g><g id="marks"></g></svg>
     <div class="tools">
       <button id="bCarl" title="Centre on Carl and Donut">Carl</button>
-      <button data-view="start" title="Seattle, where Carl came in" hidden>Seattle</button>
-      <button data-view="spiral" title="The boss maze and the camp" hidden>Spiral</button>
-      <button data-view="all" title="The whole map" hidden>All</button>
       <button id="bReset" title="Reset view">Reset</button>
     </div>
     <div class="mapbtns"><button id="bOut" aria-label="Zoom out">-</button><button id="bIn" aria-label="Zoom in">+</button></div>

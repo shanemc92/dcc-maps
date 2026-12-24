@@ -1,57 +1,7 @@
-/* Floor 1 extras, on top of style.css. Marker colours follow the crawlers' own minimap: safe rooms green, guilds yellow, bodies an X, stairwell a white square. */
-/* Colours from the book 1 cover: worn gold lettering and hot pink on black. Everything in style.css reads these tokens. */
+/* Colours from the book 1 cover: worn gold lettering and hot pink on black. base.css and flat-map.css read these tokens. */
 :root{--red:#d9066e;--yel:#efc443;--teal:#5b2a86;--tealb:#b98be0;--bg2:#0d0a0c;--line:#30242b}
 h1{color:var(--yel)}
 h1 .the{color:#ff4fa3}
 header::before{background:linear-gradient(90deg,#8d0348,#d9066e 60%);width:44%;right:-1%;opacity:.75;clip-path:polygon(0 52%,9% 34%,8% 8%,17% 28%,22% 0,29% 24%,38% 2%,42% 25%,52% 0,57% 26%,68% 4%,72% 24%,83% 0,87% 22%,100% 4%,100% 98%,90% 76%,82% 100%,76% 74%,64% 96%,60% 76%,48% 100%,44% 75%,33% 97%,29% 74%,17% 94%,14% 70%)}
 .ctrl{border-color:#5a0f35;background:rgba(0,0,0,.82)}
 @media(max-width:820px){header::before{width:70%;opacity:.4}}
-#stage{background:#080507 repeating-linear-gradient(45deg,#110b0e 0 2px,transparent 2px 9px)}
-#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-#map:active{cursor:grabbing}
-#world path,#world circle,.plan path,.plan circle,.plan ellipse{fill:none}
-#world .art{stroke:#8a8069;stroke-width:4.4;stroke-linejoin:round}
-#world .fogart{stroke:#2b2e29;stroke-width:3.4}
-#world .edge{stroke:#2f6f8f;stroke-width:3}
-#world .wallx{stroke:#2f6f8f;stroke-width:5}
-#world .brk{stroke:#8a8069;stroke-width:4.4;stroke-dasharray:3 7}
-.hood{cursor:pointer}
-.hood rect{fill-opacity:.34;stroke:#000;stroke-width:1}
-.hood path{stroke:#000;stroke-opacity:.5;stroke-width:2.6;stroke-linecap:round}
-.hood.gs rect{fill-opacity:.2;stroke:#8a8069;stroke-dasharray:4 3}
-.hood:hover rect{fill-opacity:.48}
-.hood.on rect{stroke:var(--yel);stroke-width:2}
-.ringo{stroke:#c9bfa4;stroke-width:4.4;fill:none}
-.ringp{stroke:#7a6f5b;stroke-width:3;stroke-dasharray:26 7;fill:none}
-#world .field{stroke:#ff2f92;stroke-width:2;fill:rgba(255,47,146,.22)}
-#world .gt{fill:#9fc6ff;stroke:#000;stroke-width:.6}
-#world .rt{stroke:#efc443;stroke-opacity:.42;stroke-width:2;stroke-dasharray:5 5;vector-effect:non-scaling-stroke;pointer-events:none}
-#world .rt.now{stroke-opacity:1;stroke-width:3.4}
-.mk[data-id]{cursor:pointer}
-.mk .hit{fill:transparent}
-.mk .tx rect{fill:rgba(6,6,6,.88);stroke:rgba(255,255,255,.16)}
-.mk .tx text{font:700 12.5px Overpass,sans-serif;fill:#eee}
-.mk.hl .tx rect,.mk.area .tx rect{fill:none;stroke:none}
-.mk.hl .tx text{font:400 13px Bowlby,Impact,sans-serif;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:4px;stroke-linejoin:round}
-.mk.area .tx text{fill:#8fb9cc;paint-order:stroke;stroke:#000;stroke-width:3px}
-.mk.me{pointer-events:none}
-.mk.me .tx rect{fill:var(--yel)}
-.mk.me .tx text{font:400 12.5px Bowlby,Impact,sans-serif;fill:#000}
-.mk.nw .tx rect{stroke:var(--yel)}
-.mk.on .tx rect{stroke:var(--yel);stroke-width:2}
-.plan{margin:0 0 12px;background:#000;border:1px solid var(--line);border-radius:8px;padding:10px}
-.plan svg{display:block;width:100%;height:auto}
-.plan figcaption{font-size:13px;line-height:1.35;color:var(--mute);margin-top:8px}
-.plan text{font:700 10.5px Overpass,sans-serif;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:3px;stroke-linejoin:round}
-.plan .room{fill:#1b1916;stroke:#c9bfa4;stroke-width:2}
-.plan .hall{fill:#3b372e}.plan .lich{fill:#2c4a2a}.plan .dark{fill:#16161a;stroke:#45454f}
-.plan .f{fill:#3a342b;stroke:#6b6250}.plan .warm{fill:#a8541c}.plan .door{fill:var(--yel)}.plan .door.x{fill:#ff2f92}
-.plan .dash{fill:none;stroke:#8a8069;stroke-dasharray:3 3}.plan .glass{fill:#8fb9cc}
-.plan .field{fill:rgba(255,47,146,.22);stroke:#ff2f92;stroke-width:2}.plan .down{fill:#fff}.plan .gt{fill:#9fc6ff}
-.pos{font-size:15px;margin:0 0 6px;color:#d8d2c6}
-.pos b{display:table;font:400 12px/1 Bowlby,Impact,sans-serif;padding:5px 7px 3px;border-radius:3px;margin-bottom:5px;color:#fff;background:var(--teal)}
-.pos b.cw{background:#345a86}.pos b.cg{background:#7a5a00}
-.prow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px dashed #2e2a26;border-radius:0;padding:4px 0;line-height:1.2}
-.prow .ic{flex:0 0 24px;display:flex;justify-content:center}.prow .ic i{width:16px;height:16px;border-radius:3px}
-.prow .chp{margin-left:auto;font-weight:400}
-.facts li.go:focus-visible{outline:2px solid var(--yel)}

@@ -1,7 +1,7 @@
 {
-  "name": "dcc-iron-tangle",
+  "name": "dcc-maps",
   "version": "1.0.0",
-  "description": "Spoiler-gated 3D map of the Iron Tangle, floor 4 of Dungeon Crawler Carl book 3",
+  "description": "Spoiler-gated maps for the floors of the World Dungeon in Dungeon Crawler Carl",
   "private": true,
   "license": "MIT",
   "scripts": {

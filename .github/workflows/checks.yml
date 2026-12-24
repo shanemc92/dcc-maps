@@ -16,6 +16,6 @@ jobs:
     #   allow-off-origin: true  the page loads a script or stylesheet from
     #                           another origin
     #
-    # index.html ships a CSP and inlines everything it needs (three.js, fonts,
+    # index.html ships a CSP and inlines everything it needs (covers, fonts,
     # styles), so a failure here means something was added that should not
     # have been.

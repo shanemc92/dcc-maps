@@ -1,4 +1,4 @@
-# Apache. Mirrors the meta CSP in index.html, plus frame-ancestors, which
+# Apache. Mirrors the meta CSP in each page, plus frame-ancestors, which
 # browsers ignore in a meta tag and only honour here. Widen both together
 # (build.py holds the meta copy) or the stricter one wins.
 <IfModule mod_headers.c>

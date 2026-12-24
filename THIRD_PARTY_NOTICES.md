@@ -1,6 +1,6 @@
 # Third-party notices
 
-`index.html` is built with the following third-party code and fonts inlined into it.
+The pages are built with the following third-party code and fonts inlined. Every page has the fonts. Only `floor-4.html` has three.js.
 
 ## three.js
 

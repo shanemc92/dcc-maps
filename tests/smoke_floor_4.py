@@ -1,4 +1,4 @@
-"""Smoke test for index.html.
+"""Smoke test for floor-4.html.
 
 Loads the page in headless Chromium and checks that:
   - it loads without script errors,
@@ -7,7 +7,7 @@ Loads the page in headless Chromium and checks that:
   - while a route plays, the lines it is not riding fade out, and they come back when it closes.
 
     pip install playwright && playwright install chromium
-    python3 tests/smoke.py            # set CHROME=/path/to/chrome to use a system browser
+    python3 tests/smoke_floor_4.py            # set CHROME=/path/to/chrome to use a system browser
 """
 import asyncio
 import os
@@ -17,7 +17,7 @@ import sys
 
 from playwright.async_api import async_playwright
 
-PAGE = (pathlib.Path(__file__).resolve().parent.parent / 'index.html').as_uri()
+PAGE = (pathlib.Path(__file__).resolve().parent.parent / 'floor-4.html').as_uri()
 TABS = ['story', 'info', 'key', 'people', 'view', 'rules']
 TAGS = "()=>[...document.querySelectorAll('#pane b,#pane .chp,#pane h3')].map(e=>e.textContent)"
 # Faded lines show up in the DOM as an inline opacity on their label (a clear label has none)

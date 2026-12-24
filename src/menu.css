@@ -14,6 +14,8 @@ body{display:block;overflow:auto;height:auto;min-height:100%}
 .menu a:hover{background:#17120a}
 .menu a:focus-visible{outline:2px solid var(--yel);outline-offset:-2px}
 .menu .b1{--c1:#d9066e;--c2:#efc443}
+.menu .b2{--c1:#cf00b4;--c2:#ff2be0}
+.menu .b2 strong{color:#ff2be0}
 .menu .b3{--c1:#ec2a23;--c2:#ec2a23}
 .menu .b1 strong{color:#efc443}
 .menu .b3 strong{color:#ec2a23}
