@@ -58,7 +58,8 @@ const PLACES = [
     [33, 'The door looks like a community center\'s, with a cheerful slogan and a poster for a chickenpox party.'],
     [33, 'The first boss who does not wait to be visited.'],
     [34, 'Neighborhood boss, level 10. One octopus arm after another comes through the wall.'],
-    [35, 'Burned out by moonshine. The body is twenty feet tall, with a small still in the corner and half the room taken up by a cage of 750 dead grubs.'],
+    [35, 'Burned out by moonshine. The body is twenty feet tall, with a small still in the corner and half the room taken up by a cage of dead grubs.'],
+    [37, 'There were 750 of them, says Mordecai.'],
     [37, 'It was a trap of sorts: every one of those bodies called more grubs.']] },
   { id: 'swa', kind: 'mob', x: -.55, y: -.12, ch: 37, lab: [[37, 'Grub swarm']], conf: 'w', why: [[37, 'Coming from the south.']], notes: [
     [37, 'The dungeon makes between one and fifteen grubs for each body. They have no attack at level 2, but there are thousands.'],

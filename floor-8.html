@@ -544,7 +544,8 @@ PLACES.push(
   { id: 'sil', min: 14, kind: 'sign', x: io(.4, -.1)[0], y: io(.4, -.1)[1], ch: 41, f: .55, lab: [[41, 'Silo'], [42, 'Where the silo stood']], conf: 'w', why: [[41, 'On the farm to the left, much too close to the edge.']], notes: [[41, 'It goes over as they reach the barn.']] },
   { id: 'brn', min: 14, kind: 'mob', x: io(.2, -.16)[0], y: io(.2, -.16)[1], ch: 41, big: 1, f: .55, lab: [[41, 'Turkey barn'], [42, 'Turkey barn, over the edge']], conf: 'b', why: [[41, 'In the middle of the farm, to the left of the street.']], plan: 'brn', notes: [
     [41, 'As big as an aircraft hangar and much longer, with tens of thousands of white turkeys in it. The heaters are still on.'],
-    [41, 'Two opponents at once. Number eight is Tom, a level 75 turkey who hides in the crowd. Number nine is Sharp-Elbows, a level 80 ogre covered in spikes.'],
+    [41, 'Two opponents at once. Number eight is one of the turkeys and flies up to the rafters. Number nine is an ogre covered in spikes.'],
+    [42, 'The turkey is Tom, level 75. The ogre is Sharp-Elbows, level 80.'],
     [42, 'The heat sets off Carl\'s bombs early. Tom\'s dead flock gets up again. Then the whole barn tips and slides into the sea.'],
     [42, 'Sharp-Elbows whispers that when they are not here they are somewhere else, being kept hungry.']] },
   { id: 'trl', min: 14, kind: 'boss', bossCh: 46, pre: 'sign', x: io(-.2, .1)[0], y: io(-.2, .1)[1], ch: 43, big: 1, f: .5, lab: [[43, 'Trailer and a vending machine'], [46, 'The key fight']], conf: 'w', why: [[43, 'Up the street from the barn, in the trailer park.']], plan: 'trl', planCh: 45, notes: [
@@ -765,7 +766,7 @@ const PLANS = {
   brn: { w: 340, h: 176, cap: 'From above, not to scale. The three corners of the fight are from the book. The far end goes over the cliff first.', svg: () => {
     const q = rnd(616); let t = ''; for (let i = 0; i < 190; i++) t += `<circle class="bird8" cx="${(22 + q() * (CH >= 42 ? 226 : 296)).toFixed(0)}" cy="${(24 + q() * 112).toFixed(0)}" r="1.7"/>`;
     return box(14, 16, 312, 128, 'room') + t + '<path class="warm8" d="M40 34h34M110 34h34M180 34h34M250 34h34"/><path class="dash" d="M20 92H320"/>' + (CH >= 42 ? '<path class="gone8p" d="M256 12L270 40L252 72L272 104L258 148H334V12z"/>' : '') + '<circle class="gt" cx="92" cy="120" r="6"/><circle class="foe8" cx="124" cy="62" r="6"/><circle class="foe8" cx="206" cy="108" r="6"/><rect class="door" x="82" y="140" width="22" height="8"/>'
-      + txt(92, 108, 'Donut') + txt(124, 54, 'Tom, up in the rafters') + txt(206, 98, 'Sharp-Elbows') + txt(93, 164, 'side door') + txt(266, 30, 'heaters', 'end') + (CH >= 42 ? txt(300, 82, 'the|cliff') : ''); } },
+      + txt(92, 108, 'Donut') + txt(124, 54, CH >= 42 ? 'Tom, up in the rafters' : 'a turkey, up in the rafters') + txt(206, 98, CH >= 42 ? 'Sharp-Elbows' : 'an ogre') + txt(93, 164, 'side door') + txt(266, 30, 'heaters', 'end') + (CH >= 42 ? txt(300, 82, 'the|cliff') : ''); } },
   trl: { w: 340, h: 184, cap: 'From above, with south to the left. What is in each room is from the book, and the exact walls are a guess.', svg: () =>
     box(4, 4, 332, 176, 'grass8') + box(56, 48, 238, 76, 'room') + '<path class="ringo" d="M176 48V124M176 94H294M218 48V94M218 64"/>' + box(72, 70, 44, 26, 'f') + box(60, 60, 8, 44, 'hall') + box(124, 52, 46, 14, 'hall') + box(182, 54, 32, 34, 'f') + box(226, 54, 60, 34, 'f') + '<rect class="door" x="126" y="121" width="16" height="7"/>' + [60, 74, 88, 102].map((y, i) => `<circle class="flow8" cx="42" cy="${y}" r="${i ? 4 : 7}"/>`).join('') + box(12, 126, 34, 26, 'f') + box(70, 148, 38, 18, 'hall') + box(222, 146, 26, 14, 'dark') + '<rect class="field" x="150" y="150" width="14" height="18" rx="2"/>'
     + (CH >= 46 ? '<path class="fire8p" d="M60 122q10 -26 22 0q12 -40 26 0q14 -30 28 0q12 -44 28 0q14 -30 26 0q14 -42 28 0q12 -26 24 0q12 -34 22 0q10 -22 20 0"/>' : '')
@@ -853,7 +854,7 @@ const MAP = {
    MAP (settings, views and any drawing of its own); build.py puts that file in front of this one. Plain SVG, no libraries.
    A place can have a second marker (also: [[x, y, big]]) for a second view, and a list of positions by chapter if it travels (move: [[ch, x, y]], where also can add [x, y, big, from, to]). A hood can have its own outline (shape) instead of a rectangle.
    Its marker comes off the map from chapter gone, and the card stays in the list. Every fact is a [chapter, text] pair. conf: b = the book says where, w = worked out, g = a guess in the right area. */
-const KIND = { stairs: 'Way in', sign: 'Landmark', guild: 'Tutorial guild (safe zone)', mob: 'Encounter', safe: 'Safe room', boss: 'Boss room', x: 'Body', gate: 'Barrier', camp: 'Camp', elite: 'Elite\'s home', club: 'Club', down: 'Stairwell down', castle: 'Castle', bub: 'Another bubble', room: 'Glass room', world: 'The rest of the world', home: 'Garage', flag: 'Start or finish line', ring: 'Ring to drive through', shop: 'Bar, shop or guild' };
+const KIND = { stairs: 'Way in', sign: 'Landmark', guild: 'Tutorial guild (safe zone)', mob: 'Encounter', safe: 'Safe room', boss: 'Boss room', x: 'Body', gate: 'Barrier', camp: 'Camp', elite: 'Elite\'s home', club: 'Club', down: 'Stairwell down', castle: 'Castle', bub: 'Another bubble', room: 'Glass room', world: 'The rest of the world', home: 'Garage', flag: 'Start or finish line', ring: 'Ring to drive through', shop: 'Bar, shop or guild', float: 'Parade float', god: 'God' };
 const CONF = { b: 'The book says where', w: 'Worked out from the book', g: 'Right area, exact spot is a guess' };
 
 // helpers for the room plans in the data files
@@ -908,6 +909,8 @@ const GL = {
   flag: '<path d="M-8 -8H8V5H-8z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M-8 -8h4v4h4v-4h4v4h4v4h-4v-4h-4v4h-4v-4h-4zM-8 1h4v4h-4zM0 1h4v4h-4z" fill="#000"/>',
   ring: '<circle r="8" fill="#0008" stroke="#000" stroke-width="6"/><circle r="8" fill="none" stroke="#ff9dff" stroke-width="3"/>',
   shop: '<circle r="9" fill="#ff00d4" stroke="#000" stroke-width="2"/><path d="M-5 -5H5L0 0.5zM0 0V5M-3 5H3" fill="#fff" stroke="#fff" stroke-width="1.4"/>',
+  float: '<g fill="#ff00d4" stroke="#000" stroke-width="1.4"><circle cy="-5.5" r="4.4"/><circle cx="5.2" cy="-1.7" r="4.4"/><circle cx="3.2" cy="4.5" r="4.4"/><circle cx="-3.2" cy="4.5" r="4.4"/><circle cx="-5.2" cy="-1.7" r="4.4"/></g><circle r="3.4" fill="#ffd23a" stroke="#000"/>',
+  god: '<circle r="10" fill="#fff" stroke="#000" stroke-width="2"/><path d="M2 -8L-5 1.5H-.5L-2 8L5 -1.5H.5z" fill="#6a12d8"/>',
   me: '<circle r="7" fill="#fff"/><circle r="5" fill="#efc443" stroke="#000" stroke-width="1.5"/>',
 };
 
@@ -1003,7 +1006,7 @@ function panel() {
   } else if (TAB === 'places') {
     const row = (id, o, c) => `<button class="prow" data-id="${id}"><span class="ic">${c}</span><span>${nameOf(o)}</span><span class="chp" data-c="${o.ch}">${cn(o.ch)}</span></button>`;
     const ic = k => `<svg width="24" height="24" viewBox="-12 -12 24 24">${GL[k]}</svg>`;
-    for (const [t, ks] of [['Castles', ['castle']], ['Stairs', ['stairs', 'down']], ['Bosses', ['boss']], ['Safe rooms', ['safe']], ['Tutorial guilds', ['guild']], ['Garages', ['home']], ['Start and finish lines', ['flag']], ['Rings', ['ring']], ['Bars, shops and guilds', ['shop']], ['Everything else', ['elite', 'club', 'camp', 'sign', 'gate', 'mob', 'x', 'bub', 'room', 'world']]]) {
+    for (const [t, ks] of [['Castles', ['castle']], ['Stairs', ['stairs', 'down']], ['Bosses', ['boss']], ['Safe rooms', ['safe']], ['Tutorial guilds', ['guild']], ['Garages', ['home']], ['Start and finish lines', ['flag']], ['Rings', ['ring']], ['Floats', ['float']], ['Gods', ['god']], ['Bars, shops and guilds', ['shop']], ['Everything else', ['elite', 'club', 'camp', 'sign', 'gate', 'mob', 'x', 'bub', 'room', 'world']]]) {
       const l = PLACES.filter(p => p.ch <= CH && ks.includes(kindOf(p))); if (l.length) h += `<h3>${t}</h3>` + l.map(p => row('p:' + p.id, p, ic(kindOf(p)))).join('');
     }
     const l = HOODS.filter(p => p.ch <= CH); if (l.length) h += '<h3>' + MAP.hoodHead + '</h3>' + l.map(p => row('h:' + p.id, p, `<i style="background:${p.col}"></i>`)).join('');

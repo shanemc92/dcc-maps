@@ -560,7 +560,7 @@ const MAP = {
    MAP (settings, views and any drawing of its own); build.py puts that file in front of this one. Plain SVG, no libraries.
    A place can have a second marker (also: [[x, y, big]]) for a second view, and a list of positions by chapter if it travels (move: [[ch, x, y]], where also can add [x, y, big, from, to]). A hood can have its own outline (shape) instead of a rectangle.
    Its marker comes off the map from chapter gone, and the card stays in the list. Every fact is a [chapter, text] pair. conf: b = the book says where, w = worked out, g = a guess in the right area. */
-const KIND = { stairs: 'Way in', sign: 'Landmark', guild: 'Tutorial guild (safe zone)', mob: 'Encounter', safe: 'Safe room', boss: 'Boss room', x: 'Body', gate: 'Barrier', camp: 'Camp', elite: 'Elite\'s home', club: 'Club', down: 'Stairwell down', castle: 'Castle', bub: 'Another bubble', room: 'Glass room', world: 'The rest of the world', home: 'Garage', flag: 'Start or finish line', ring: 'Ring to drive through', shop: 'Bar, shop or guild' };
+const KIND = { stairs: 'Way in', sign: 'Landmark', guild: 'Tutorial guild (safe zone)', mob: 'Encounter', safe: 'Safe room', boss: 'Boss room', x: 'Body', gate: 'Barrier', camp: 'Camp', elite: 'Elite\'s home', club: 'Club', down: 'Stairwell down', castle: 'Castle', bub: 'Another bubble', room: 'Glass room', world: 'The rest of the world', home: 'Garage', flag: 'Start or finish line', ring: 'Ring to drive through', shop: 'Bar, shop or guild', float: 'Parade float', god: 'God' };
 const CONF = { b: 'The book says where', w: 'Worked out from the book', g: 'Right area, exact spot is a guess' };
 
 // helpers for the room plans in the data files
@@ -615,6 +615,8 @@ const GL = {
   flag: '<path d="M-8 -8H8V5H-8z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M-8 -8h4v4h4v-4h4v4h4v4h-4v-4h-4v4h-4v-4h-4zM-8 1h4v4h-4zM0 1h4v4h-4z" fill="#000"/>',
   ring: '<circle r="8" fill="#0008" stroke="#000" stroke-width="6"/><circle r="8" fill="none" stroke="#ff9dff" stroke-width="3"/>',
   shop: '<circle r="9" fill="#ff00d4" stroke="#000" stroke-width="2"/><path d="M-5 -5H5L0 0.5zM0 0V5M-3 5H3" fill="#fff" stroke="#fff" stroke-width="1.4"/>',
+  float: '<g fill="#ff00d4" stroke="#000" stroke-width="1.4"><circle cy="-5.5" r="4.4"/><circle cx="5.2" cy="-1.7" r="4.4"/><circle cx="3.2" cy="4.5" r="4.4"/><circle cx="-3.2" cy="4.5" r="4.4"/><circle cx="-5.2" cy="-1.7" r="4.4"/></g><circle r="3.4" fill="#ffd23a" stroke="#000"/>',
+  god: '<circle r="10" fill="#fff" stroke="#000" stroke-width="2"/><path d="M2 -8L-5 1.5H-.5L-2 8L5 -1.5H.5z" fill="#6a12d8"/>',
   me: '<circle r="7" fill="#fff"/><circle r="5" fill="#efc443" stroke="#000" stroke-width="1.5"/>',
 };
 
@@ -710,7 +712,7 @@ function panel() {
   } else if (TAB === 'places') {
     const row = (id, o, c) => `<button class="prow" data-id="${id}"><span class="ic">${c}</span><span>${nameOf(o)}</span><span class="chp" data-c="${o.ch}">${cn(o.ch)}</span></button>`;
     const ic = k => `<svg width="24" height="24" viewBox="-12 -12 24 24">${GL[k]}</svg>`;
-    for (const [t, ks] of [['Castles', ['castle']], ['Stairs', ['stairs', 'down']], ['Bosses', ['boss']], ['Safe rooms', ['safe']], ['Tutorial guilds', ['guild']], ['Garages', ['home']], ['Start and finish lines', ['flag']], ['Rings', ['ring']], ['Bars, shops and guilds', ['shop']], ['Everything else', ['elite', 'club', 'camp', 'sign', 'gate', 'mob', 'x', 'bub', 'room', 'world']]]) {
+    for (const [t, ks] of [['Castles', ['castle']], ['Stairs', ['stairs', 'down']], ['Bosses', ['boss']], ['Safe rooms', ['safe']], ['Tutorial guilds', ['guild']], ['Garages', ['home']], ['Start and finish lines', ['flag']], ['Rings', ['ring']], ['Floats', ['float']], ['Gods', ['god']], ['Bars, shops and guilds', ['shop']], ['Everything else', ['elite', 'club', 'camp', 'sign', 'gate', 'mob', 'x', 'bub', 'room', 'world']]]) {
       const l = PLACES.filter(p => p.ch <= CH && ks.includes(kindOf(p))); if (l.length) h += `<h3>${t}</h3>` + l.map(p => row('p:' + p.id, p, ic(kindOf(p)))).join('');
     }
     const l = HOODS.filter(p => p.ch <= CH); if (l.length) h += '<h3>' + MAP.hoodHead + '</h3>' + l.map(p => row('h:' + p.id, p, `<i style="background:${p.col}"></i>`)).join('');
