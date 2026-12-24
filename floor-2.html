@@ -482,7 +482,7 @@ const MAP = {
    MAP (settings, views and any drawing of its own); build.py puts that file in front of this one. Plain SVG, no libraries.
    A place can have a second marker (also: [[x, y, big]]) for a second view, and a list of positions by chapter if it travels (move: [[ch, x, y]], where also can add [x, y, big, from, to]). A hood can have its own outline (shape) instead of a rectangle.
    Every fact is a [chapter, text] pair. conf: b = the book says where, w = worked out, g = a guess in the right area. */
-const KIND = { stairs: 'Way in', sign: 'Landmark', guild: 'Tutorial guild (safe zone)', mob: 'Encounter', safe: 'Safe room', boss: 'Boss room', x: 'Body', gate: 'Barrier', camp: 'Camp', elite: 'Elite\'s home', club: 'Club', down: 'Stairwell down', castle: 'Castle', bub: 'Another bubble', room: 'Glass room' };
+const KIND = { stairs: 'Way in', sign: 'Landmark', guild: 'Tutorial guild (safe zone)', mob: 'Encounter', safe: 'Safe room', boss: 'Boss room', x: 'Body', gate: 'Barrier', camp: 'Camp', elite: 'Elite\'s home', club: 'Club', down: 'Stairwell down', castle: 'Castle', bub: 'Another bubble', room: 'Glass room', world: 'The rest of the world' };
 const CONF = { b: 'The book says where', w: 'Worked out from the book', g: 'Right area, exact spot is a guess' };
 
 // helpers for the room plans in the data files
@@ -532,6 +532,7 @@ const GL = {
   castle: '<path d="M-10 9V-8H-5V-4H-2.5V-8H2.5V-4H5V-8H10V9z" fill="#ff2a9d" stroke="#000" stroke-width="2"/><path d="M0 9V3" stroke="#fff" stroke-width="4"/>',
   bub: '<circle r="8" fill="#8fd6e0" stroke="#000" stroke-width="2"/><path d="M-4 -1A4.5 4.5 0 0 1 0 -5" fill="none" stroke="#fff" stroke-width="2"/>',
   room: '<rect x="-8" y="-7" width="16" height="14" fill="#8fe3ff" fill-opacity=".55" stroke="#000" stroke-width="2"/><path d="M-5 3L1 -4M-1 4L4 -2" stroke="#fff" stroke-width="1.6"/>',
+  world: '<circle r="9" fill="#0b2a33" stroke="#000" stroke-width="2"/><path d="M-8 0H8M0 -8Q-6 0 0 8Q6 0 0 -8M-6 -4.6H6M-6 4.6H6" fill="none" stroke="#19dfe6" stroke-width="1.3"/>',
   me: '<circle r="7" fill="#fff"/><circle r="5" fill="#efc443" stroke="#000" stroke-width="1.5"/>',
 };
 
@@ -569,7 +570,7 @@ function place() { // pan and zoom, then give each label the first free side; la
   for (const el of document.querySelectorAll('.tools,.mapbtns')) { const a = el.getBoundingClientRect(), b = svg.getBoundingClientRect(); used.push([a.left - b.left, a.top - b.top, a.right - b.left, a.bottom - b.top]); }
   const far = view.k < 1.05;
   const tiny = view.k < (MAP.tiny || 0); // zoomed out past the floor itself: keep only the bubbles and Carl
-  for (const o of MARKS) { o.off = tiny && !o.me && o.cls !== 'area' && !(byId[o.id] || {}).out; o.g.style.display = o.off ? 'none' : ''; if (o.off) continue; o.sx = view.x + o.x * view.k; o.sy = view.y + o.y * view.k; 
+  for (const o of MARKS) { const own = byId[o.id] || {}; o.off = !o.me && o.cls !== 'area' && (tiny && !own.out || view.k < (own.min || 0)); o.g.style.display = o.off ? 'none' : ''; if (o.off) continue; o.sx = view.x + o.x * view.k; o.sy = view.y + o.y * view.k; 
     const s = far && o.pr < 7 && o.html && o.id !== SEL ? .62 : far ? .85 : 1; o.g.setAttribute('transform', `translate(${o.sx.toFixed(1)} ${o.sy.toFixed(1)})`);
     const gl = o.g.querySelector('.gl'); if (gl) gl.setAttribute('transform', `scale(${s})`); o.r = o.html ? 11 * s : 0;
     if (o.html && o.sx > -20 && o.sy > -20 && o.sx < W + 20 && o.sy < H + 20) used.push([o.sx - o.r + 2, o.sy - o.r + 2, o.sx + o.r - 2, o.sy + o.r - 2]); }
@@ -579,7 +580,7 @@ function place() { // pan and zoom, then give each label the first free side; la
     let spot = null; const w = o.w, r = o.r + 4;
     const min = o.cls === 'area' ? o.min || .6 : o.cls === 'hl' ? MAP.hoodMin || 1 : o.pr >= 7 ? 0 : MAP.minor;
     if (o.sx > 0 && o.sy > 0 && o.sx < W && o.sy < H && (view.k >= min || (SEL && o.id === SEL))) {
-      const c = o.html ? [[r, 0], [-r - w, 0], [-w / 2, -r - 10], [-w / 2, r + 10], [r - 4, -r - 6], [-r - w + 4, r + 6], [r - 4, r + 6], [-r - w + 4, -r - 6]] : o.side ? [[8, 0]] : o.cls === 'hl' ? [[-w / 2, 0], [-w / 2, .37 * 100 * view.k], [-w / 2, .74 * 100 * view.k]] : [[-w / 2, 0]];
+      const c = o.html ? [[r, 0], [-r - w, 0], [-w / 2, -r - 10], [-w / 2, r + 10], [r - 4, -r - 6], [-r - w + 4, r + 6], [r - 4, r + 6], [-r - w + 4, -r - 6]] : o.side ? [[8, 0]] : o.cls === 'hl' ? [[-w / 2, 0], [-w / 2, (MAP.hoodStep || 37) * view.k], [-w / 2, 2 * (MAP.hoodStep || 37) * view.k]] : [[-w / 2, 0]];
       for (const [dx, dy] of c) { const b = [o.sx + dx, o.sy + dy - 10, o.sx + dx + w, o.sy + dy + 9];
         if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2) continue;
         if (used.some(u => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1])) continue; spot = [dx, dy]; used.push(b); break; }
@@ -627,7 +628,7 @@ function panel() {
   } else if (TAB === 'places') {
     const row = (id, o, c) => `<button class="prow" data-id="${id}"><span class="ic">${c}</span><span>${nameOf(o)}</span><span class="chp" data-c="${o.ch}">${cn(o.ch)}</span></button>`;
     const ic = k => `<svg width="24" height="24" viewBox="-12 -12 24 24">${GL[k]}</svg>`;
-    for (const [t, ks] of [['Castles', ['castle']], ['Stairs', ['stairs', 'down']], ['Bosses', ['boss']], ['Safe rooms', ['safe']], ['Tutorial guilds', ['guild']], ['Everything else', ['elite', 'club', 'camp', 'sign', 'gate', 'mob', 'x', 'bub', 'room']]]) {
+    for (const [t, ks] of [['Castles', ['castle']], ['Stairs', ['stairs', 'down']], ['Bosses', ['boss']], ['Safe rooms', ['safe']], ['Tutorial guilds', ['guild']], ['Everything else', ['elite', 'club', 'camp', 'sign', 'gate', 'mob', 'x', 'bub', 'room', 'world']]]) {
       const l = PLACES.filter(p => p.ch <= CH && ks.includes(kindOf(p))); if (l.length) h += `<h3>${t}</h3>` + l.map(p => row('p:' + p.id, p, ic(kindOf(p)))).join('');
     }
     const l = HOODS.filter(p => p.ch <= CH); if (l.length) h += '<h3>' + MAP.hoodHead + '</h3>' + l.map(p => row('h:' + p.id, p, `<i style="background:${p.col}"></i>`)).join('');

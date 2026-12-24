@@ -1,6 +1,6 @@
 /* Floor 7, the Great Race: the data. src/flat-map.js is the app that draws it.
    The floor only exists in the epilogue of book 5, and it is over in minutes. So the slider steps through the clues in the
-   book and then through the epilogue in three parts (MAP.names), and every fact is a [step, text] pair.
+   book and then through the epilogue in three parts (MAP.names), with one last step for what book 6 adds, and every fact is a [step, text] pair.
    Units are metres. x runs east, y runs north, and 0,0 is the string of portals in the middle. The side view is drawn off to the
    east: side(x, height above the lowest room). The book gives the size of one room, the four-foot step between rooms and the
    order of things. How wide the corkscrew is and how many rooms are in a turn are guesses.
@@ -85,6 +85,9 @@ const RULES = [
   [7, 'A path closes for a while once ten crawlers or one party have been through. A zero tube closes for good.'],
   [7, 'Some paths have sums or puzzles in them.'],
   [7, 'The portals do the pulling. It drags everyone through the tubes.'],
+  [9, 'The engineers get some of the blame. They copied the tale so closely that the same trick broke it. The boy in the story needed thousands of years to find it.'],
+  [9, 'Donut\'s new class for the race was Viper Queen, which she had for a few minutes. She keeps the poison spit.'],
+  [9, 'Mordecai was a slime while the floor was open, all ten minutes of it.'],
 ];
 
 const CHECKS = [
@@ -110,7 +113,7 @@ const PLANS = {
 };
 
 const MAP = {
-  key: 'floor7-ch', max: 8, names: ['Ch 37', 'Ch 56', 'Ch 62', 'Ch 67', 'Ch 75', 'Epilogue', 'Epilogue, the rules', 'Epilogue, the end'], U: UU, focus: 16, minor: 1.6, cap: 140, min: 1.2, tiny: 0, hoodHead: '', source: 'Paraphrased from the epilogue of The Butcher\'s Masquerade, book 5. An unofficial fan project.',
+  key: 'floor7-ch', max: 9, names: ['Ch 37', 'Ch 56', 'Ch 62', 'Ch 67', 'Ch 75', 'Epilogue', 'Epilogue, the rules', 'Epilogue, the end', 'Told in book 6'], U: UU, focus: 16, minor: 1.6, cap: 140, min: 1.2, tiny: 0, hoodHead: '', source: 'Paraphrased from the epilogue of The Butcher\'s Masquerade, book 5. An unofficial fan project.',
   note: 'Above looks down, Side looks north. Drag, pinch, tap anything.',
   views: [{ id: 'side', label: 'Side', ch: 6, box: [SX - 48, -44, SX + 48, 82] }, { id: 'top', label: 'Above', ch: 6, box: [-62, -62, 62, 40] }, { id: 'room', label: 'Room', ch: 6, box: [-12, -42, 12, -14] }],
   region: () => 'side',

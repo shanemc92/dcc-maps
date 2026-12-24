@@ -1,6 +1,6 @@
 # Third-party notices
 
-The pages are built with the following third-party code and fonts inlined. Every page has the fonts. Only `floor-4.html` has three.js.
+The pages are built with the following third-party code, data and fonts inlined. Every page has the fonts. Only `floor-4.html` has three.js, and only `floor-8.html` has the coastline.
 
 ## three.js
 
@@ -29,6 +29,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
+
+## Natural Earth
+
+The coastlines of Cuba, Florida and the small world map on floor 8 are simplified from Natural Earth 1:10m and 1:110m land (https://www.naturalearthdata.com), which is in the public domain. They were taken from the `world-atlas` npm package (Copyright 2013-2019 Michael Bostock, ISC licence), which only repackages that data. The seafront of Havana and one of the Florida Keys were redrawn by hand.
 
 ## Bowlby One
 
