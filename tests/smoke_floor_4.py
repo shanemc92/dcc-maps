@@ -84,6 +84,18 @@ async def main():
                 await page.click('#pplay')
             if not await page.evaluate(TO_END):
                 problems.append('walkthrough %s did not reach the end' % mode)
+        # the slider moves the end of the route while it plays, and is kept when it closes
+        await page.click('#ppast')
+        await page.select_option('#pcrew', 'carl')
+        before = int((await page.inner_text('#pstep')).split('/')[1])
+        await page.fill('#ch', '10')
+        if int((await page.inner_text('#pstep')).split('/')[1]) >= before or await page.inner_text('#cho') != 'Ch 10':
+            problems.append('the slider did not shorten the route')
+        await page.click('#pclose')
+        if await page.inner_text('#cho') != 'Ch 10' or await page.evaluate("()=>localStorage.getItem('tangle-ch2')") != '10':
+            problems.append('closing the walkthrough lost the chapter picked during it')
+        await page.fill('#ch', '35')
+        await page.click('#bPlay')
         # Carl's third stop rides Yellow: Red's label must fade out, Yellow's stay clear, and closing restores both
         await page.select_option('#pcrew', 'carl')
         for _ in range(2):

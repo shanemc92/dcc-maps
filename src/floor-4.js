@@ -767,7 +767,7 @@ let needs=true;const inval=()=>{needs=true;};
 const crewAt=C=>{if(C.party){const k=lastIdx(CH);if(!apartI(k))return [];let a=k;while(a>0&&apartI(a-1))a--;return C.wps.slice(Math.max(0,a-1),k+1);}
  const w=C.wps.filter(w=>w[0]<=CH);return (C.end&&CH>C.end)?[]:w;};
 function apply(){
- chI.value=CH;chO.textContent=chName(CH);chI.setAttribute('aria-valuetext',chName(CH));
+ {const c=PL&&PL.on?PL.userCh:CH;chI.value=c;chO.textContent=chName(c);chI.setAttribute('aria-valuetext',chName(c));}
  try{if(!(PL&&PL.on))localStorage.setItem('tangle-ch2',CH);}catch(e){}
  for(const g of gated){const isG=g.gid||(g.own&&GUESS['L:'+g.own]);const v=CH>=g.ch&&CH<=g.until&&VIEW[g.lay]!==0&&(g.lay!=='km'||!!VIEW.scaled)&&!(g.own&&hiddenLines.has(g.own))&&!(isG&&!VIEW.guess);
   if(g.vis!==v){g.obj.visible=v;g.vis=v;}}
@@ -915,10 +915,12 @@ pane.addEventListener('click',e=>{const t=e.target;
 pane.addEventListener('click',e=>{const t=e.target.closest('[data-f]');if(!t)return;const f=t.dataset.f;if(sel[f]){select(f);}else{fly(ref(f));}});
 pane.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[tabindex]'))e.target.click();});
 for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>{tab=b.id.slice(2);render();});
-const setCh=v=>{v=Math.max(1,Math.min(35,v));if(v===CH)return;NEWFROM=v>CH?CH:v-1;CH=v;apply();startPulse();};
+// during a route the slider is still the chapter you have read up to, and CH is where the route has got to
+const reading=()=>PL.on?PL.userCh:CH;
+const setCh=v=>{v=Math.max(1,Math.min(35,v));if(PL.on){PL.userCh=v;try{localStorage.setItem('tangle-ch2',v);}catch(e){}relimit();apply();return;}if(v===CH)return;NEWFROM=v>CH?CH:v-1;CH=v;apply();startPulse();};
 chI.addEventListener('input',()=>setCh(+chI.value));
-document.getElementById('chm').onclick=()=>setCh(CH-1);
-document.getElementById('chp').onclick=()=>setCh(CH+1);
+document.getElementById('chm').onclick=()=>setCh(reading()-1);
+document.getElementById('chp').onclick=()=>setCh(reading()+1);
 
 /* camera moves */
 let anim=null;
@@ -1128,7 +1130,8 @@ document.getElementById('pclose').onclick=closePlayer;
 document.getElementById('pspeed').onchange=e=>{PL.speed=+e.target.value;};
 document.getElementById('pfollow').onchange=e=>{PL.follow=e.target.checked;};
 document.getElementById('ptrail').onchange=e=>{VIEW.trails=e.target.checked?1:0;saveView();apply();};
-document.getElementById('ppast').onchange=e=>{PL.past=e.target.checked;fillCrew();buildSteps();if(PL.i>=PL.steps.length)jumpTo(Math.max(0,PL.steps.length-1));else pstep.textContent=(PL.i+1)+' / '+PL.steps.length;};
+function relimit(){fillCrew();buildSteps();if(PL.i>=PL.steps.length)jumpTo(Math.max(0,PL.steps.length-1));else pstep.textContent=(PL.i+1)+' / '+PL.steps.length;}
+document.getElementById('ppast').onchange=e=>{PL.past=e.target.checked;relimit();};
 pcrew.onchange=e=>{PL.mode=e.target.value;restart(PL.playing);};
 let lastT=0;
 function playTick(t){const dt=Math.min(.1,(t-lastT)/1000);lastT=t;if(!PL.on||!PL.playing)return false;

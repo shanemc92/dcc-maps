@@ -30,6 +30,7 @@ An unofficial fan project. See [Disclaimer](#disclaimer).
 ![The floor 3 map at chapter 8](docs/floor-3.jpg)
 
 - **Chapter slider.** Every place, note and rule is tagged with the chapter that first reveals it. Your chapter is remembered for each floor.
+- **Play.** Plays the story back chapter by chapter: Carl walks his route while the map changes round him, with a line of story for each step. It stops at your chapter unless you tick Past my chapter, and your place on the slider is left alone.
 - **Tabs.** Story lists what has happened and where. Info is the card for whatever you tapped. Places lists everything on the map. Rules explains how the floor works, and checks the book's own distances and timings against each other.
 - **How sure each position is.** Every card says whether the book states where a place is, whether it was worked out from directions and distances, or whether it is a guess. Guesses are marked with a **?**.
 - **Room plans.** Cards for the main rooms and buildings include a sketch plan, with anything guessed said in the caption.
@@ -70,6 +71,7 @@ python3 build.py
 |---|---|
 | `src/floor-1.js`, `-2`, `-3`, `-5` to `-11` | The data for each flat map. Every fact is a `[chapter, text]` pair, and the chapter is what gates it. |
 | `src/flat-map.js`, `.html`, `.css` | The app those ten share. |
+| `src/replay.js` | Their Play button. |
 | `src/floor-1.css`, `-2`, `-3`, `-5` to `-11` | Colours for each floor, taken from the book's cover. |
 | `src/kinds.js` | The markers and what they mean, for every map. |
 | `src/draw.js` | Drawing helpers the flat maps' data files share. |
@@ -89,7 +91,7 @@ python3 tests/smoke_flat.py       # floors 1, 2, 3 and 5 to 11, and the menu
 python3 tests/smoke_floor_4.py    # floor 4
 ```
 
-Both step through every chapter, tap the maps, and fail on a script error or on anything shown before its chapter.
+Both step through every chapter, tap the maps, play the routes to the end, and fail on a script error or on anything shown before its chapter.
 
 The CI workflow runs the shared static checks: a gitleaks scan, no off-origin scripts or stylesheets, and a CSP meta tag in `index.html`.
 

@@ -114,10 +114,10 @@ def write_page(name, title, description, body, css, js=''):
 
 
 def flat_page(floor, book, name, description):
-    """A flat map: the markers, the drawing helpers and src/floor-N.js (data) in front of src/flat-map.js (the app), with its cover's colours on top."""
+    """A flat map: the markers, the drawing helpers and src/floor-N.js (data) in front of src/flat-map.js (the app) and src/replay.js (its Play button), with its cover's colours on top."""
     body = (read('src', 'flat-map.html').replace('__COVER__', f'__COVER_{book}__').replace('__THE__', f'Floor {floor}')
             .replace('__NAME__', name).replace('__SUB__', f'Dungeon Crawler Carl book {book}'))
-    js = "(function(){'use strict';\n" + ''.join(read('src', f) for f in ('kinds.js', 'draw.js', f'floor-{floor}.js', 'flat-map.js')) + '})();'
+    js = "(function(){'use strict';\n" + ''.join(read('src', f) for f in ('kinds.js', 'draw.js', f'floor-{floor}.js', 'flat-map.js', 'replay.js')) + '})();'
     write_page(f'floor-{floor}.html', f'{name} - floor {floor} map', description, body,
                styles('flat-map.css', f'floor-{floor}.css'), js)
 

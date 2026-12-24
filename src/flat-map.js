@@ -12,6 +12,8 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { ret
 const MIN = MAP.first || 1; // floor 2 starts partway through its book
 let CH = MIN, TAB = 'story', SEL = null, REGION = '', view = { k: 1, x: 0, y: 0 }, anim = 0;
 const { max: MAX, U } = MAP;
+const PL = { on: false, legs: null, trail: true, g: document.createElementNS(NS, 'g') }; // the replay (src/replay.js); g is the bit of path he is on
+const reading = () => PL.on ? PL.user : CH; // the chapter you have read up to: a replay moves CH, never this
 { const s = +store.get(MAP.key); if (s >= MIN && s <= MAX) CH = Math.floor(s); }
 const svg = $('map'), world = $('world');
 const upto = a => a.filter(n => n[0] <= CH), last = a => { const u = upto(a); return u.length ? u[u.length - 1][1] : ''; };
@@ -42,9 +44,10 @@ function draw() {
   HOODS.forEach(n => { if (n.ch > CH) return; const id = 'h:' + n.id;
     if (n.shape) { h += `<g class="hood" data-id="${id}"><path class="sh" style="fill:${n.col}" d="${n.shape}"/></g>`; return; }
     h += `<g class="hood${n.conf === 'g' ? ' gs' : ''}" data-id="${id}" transform="translate(${n.x * U} ${-(n.y + (n.h || 1)) * U})"><rect x="3.5" y="3.5" width="${(n.w || 1) * U - 7}" height="${(n.h || 1) * U - 7}" fill="${n.col}"/>${n.tex === undefined ? `<path d="${MAZE[n.id]}"/>` : n.tex}</g>`; });
-  let r = ''; const segs = ROUTE.filter(s => s[0] <= CH), now = segs.length ? segs[segs.length - 1][0] : 0;
-  segs.forEach(s => s.slice(1).forEach(a => { if (a.length > 1) r += `<path class="rt${s[0] === now ? ' now' : ''}" d="${line(a)}"/>`; }));
+  let r = ''; const segs = ROUTE.filter(s => s[0] <= CH && !(PL.legs && s[0] === CH)), now = segs.length && !PL.legs ? segs[segs.length - 1][0] : 0;
+  if (!PL.on || PL.trail) segs.forEach(s => s.slice(1).forEach(a => { if (a.length > 1) r += `<path class="rt${s[0] === now ? ' now' : ''}" d="${line(a)}"/>`; }));
   const all = MAP.under(CH, geo) + h + over + r; if (all !== drawn) world.innerHTML = drawn = all;
+  if (PL.legs) world.append(PL.g); else PL.g.remove();
   world.querySelectorAll('.hood').forEach(g => g.classList.toggle('on', g.dataset.id === SEL));
   // markers and labels keep their size on screen
   const m = [], add = (id, x, y, html, label, o = {}) => m.push({ id, x: x * U, y: -y * U, html, label, ...o });
@@ -52,8 +55,8 @@ function draw() {
   HOODS.forEach(n => { if (n.ch <= CH) for (const [x, y] of n.at || [[n.x + (n.w || 1) / 2, n.y + (n.h || 1) - .13 * 100 / U]]) add('h:' + n.id, x, y, '', nameOf(n) + (n.conf === 'g' ? ' ?' : ''), { cls: 'hl', pr: 6 }); });
   PLACES.forEach(p => { if (p.ch <= CH && !(CH >= p.gone)) for (const [x, y, big] of [[p.x, p.y, p.big], ...alsoOf(p)]) add('p:' + p.id, x, y, GL[kindOf(p)], nameOf(p) + (p.conf === 'g' ? ' ?' : ''), { pr: big ? 7 : 3, nw: p.ch === CH }); });
   const me = MAP.me ? MAP.me(CH) : 'Carl & Donut';
-  if (segs.length) { for (const e2 of segs[segs.length - 1].slice(1)) { const q = e2[e2.length - 1]; add('', q[0], q[1], GL.me, me, { cls: 'me', pr: 8, me: 1 }); } }
-  else if (CH === 1) add('', PLACES[0].x + .02, PLACES[0].y - .02, GL.me, me, { cls: 'me', pr: 8, me: 1 });
+  const here = PL.legs ? PL.at : segs.length ? segs[segs.length - 1].slice(1).map(p => p[p.length - 1]) : CH === 1 ? [[PLACES[0].x + .02, PLACES[0].y - .02]] : []; // more than one if he is on more than one view
+  here.forEach(([x, y]) => add('', x, y, GL.me, me, { cls: 'me', pr: 8, me: 1 }));
   const L = $('marks'); L.innerHTML = '';
   MARKS = m.map(o => {
     const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'mk ' + (o.cls || '') + (o.nw ? ' nw' : '') + (SEL && o.id === SEL ? ' on' : '')); if (o.id) g.dataset.id = o.id;
@@ -70,7 +73,7 @@ function place() { // pan and zoom, then give each label the first free side; la
   world.setAttribute('transform', `translate(${view.x} ${view.y}) scale(${view.k})`);
   const W = svg.clientWidth, H = svg.clientHeight, used = [];
   // corners taken by buttons
-  for (const el of document.querySelectorAll('.tools,.mapbtns')) { const a = el.getBoundingClientRect(), b = svg.getBoundingClientRect(); used.push([a.left - b.left, a.top - b.top, a.right - b.left, a.bottom - b.top]); }
+  for (const el of document.querySelectorAll('.tools,.mapbtns,#playbar')) { const a = el.getBoundingClientRect(), b = svg.getBoundingClientRect(); used.push([a.left - b.left, a.top - b.top, a.right - b.left, a.bottom - b.top]); }
   const far = view.k < 1.05;
   const tiny = view.k < (MAP.tiny || 0); // zoomed out past the floor itself: keep only the bubbles and Carl
   for (const o of MARKS) { const own = byId[o.id] || {}; o.off = !o.me && o.cls !== 'area' && (tiny && !own.out || view.k < (own.min || 0)); o.g.style.display = o.off ? 'none' : ''; if (o.off) continue; o.sx = view.x + o.x * view.k; o.sy = view.y + o.y * view.k; 
@@ -81,8 +84,9 @@ function place() { // pan and zoom, then give each label the first free side; la
   for (const o of order) {
     if (o.off) continue;
     let spot = null; const w = o.w, r = o.r + 4;
+    if (o.me && PL.legs) { spot = [r, 0]; used.push([o.sx + r, o.sy - 10, o.sx + r + w, o.sy + 9]); } // on the move his name stays on one side
     const min = o.cls === 'area' ? o.min || .6 : o.cls === 'hl' ? MAP.hoodMin || 1 : o.pr >= 7 ? 0 : MAP.minor;
-    if (o.sx > 0 && o.sy > 0 && o.sx < W && o.sy < H && (view.k >= min || (SEL && o.id === SEL))) {
+    if (!spot && o.sx > 0 && o.sy > 0 && o.sx < W && o.sy < H && (view.k >= min || (SEL && o.id === SEL))) {
       const c = o.html ? [[r, 0], [-r - w, 0], [-w / 2, -r - 10], [-w / 2, r + 10], [r - 4, -r - 6], [-r - w + 4, r + 6], [r - 4, r + 6], [-r - w + 4, -r - 6]] : o.side ? [[8, 0]] : o.cls === 'hl' ? [[-w / 2, 0], [-w / 2, (MAP.hoodStep || 37) * view.k], [-w / 2, 2 * (MAP.hoodStep || 37) * view.k]] : [[-w / 2, 0]];
       for (const [dx, dy] of c) { const b = [o.sx + dx, o.sy + dy - 10, o.sx + dx + w, o.sy + dy + 9];
         if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2) continue;
@@ -96,7 +100,8 @@ let frame = 0; const soon = () => { frame = frame || requestAnimationFrame(() =>
 let fitted = true, shown = ''; // false once you have moved the map yourself, and the view it is fitted to
 
 function fly(x0, y0, x1, y1, now) { // bounds in map units
-  const W = svg.clientWidth, H = svg.clientHeight, pad = W < 600 ? 14 : 36, k = Math.min((W - 2 * pad) / ((x1 - x0) * U), (H - 2 * pad - 30) / ((y1 - y0) * U), (MAP.cap || 600) / U); fitted = false;
+  const bar = $('playbar').hidden ? 0 : Math.max(0, svg.getBoundingClientRect().bottom - $('playbar').getBoundingClientRect().top); // on a wide screen the replay controls cover the bottom of the map
+  const W = svg.clientWidth, H = svg.clientHeight - bar, pad = W < 600 ? 14 : 36, k = Math.min((W - 2 * pad) / ((x1 - x0) * U), (H - 2 * pad - 30) / ((y1 - y0) * U), (MAP.cap || 600) / U); fitted = false;
   const to = { k, x: W / 2 - (x0 + x1) / 2 * U * k, y: H / 2 + 12 + (y0 + y1) / 2 * U * k }, from = { ...view }, t0 = performance.now(); cancelAnimationFrame(anim);
   if (now || matchMedia('(prefers-reduced-motion:reduce)').matches) { view = to; place(); return; }
   const step = t => { const u = Math.min(1, (t - t0) / 450), e = 1 - (1 - u) ** 3; view = { k: from.k + (to.k - from.k) * e, x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e }; place(); if (u < 1) anim = requestAnimationFrame(step); };
@@ -107,7 +112,7 @@ const region = () => MAP.region(CH);
 const near = a => { const x = (svg.clientWidth / 2 - view.x) / view.k / U, y = (view.y - svg.clientHeight / 2) / view.k / U; return a.reduce((m, p) => Math.hypot(p[0] - x, p[1] - y) < Math.hypot(m[0] - x, m[1] - y) ? p : m); }; // of a place's markers, the one closest to what is on screen
 
 function select(id, move) {
-  const o = byId[id]; if (!o || o.ch > CH) return; SEL = id; TAB = 'info'; draw(); panel(); $('pane').scrollTop = 0;
+  const o = byId[id]; if (!o || o.ch > CH) return; if (PL.on) { PL.play(false); if (move) manual(); } SEL = id; TAB = 'info'; draw(); panel(); $('pane').scrollTop = 0;
   if (move) { const H = id[0] === 'h', w = H ? o.w || 1 : 0, h = H ? o.h || 1 : 0, [px, py] = near([[o.x, o.y], ...alsoOf(o)]), x = px + w / 2, y = py + h / 2, f = px === o.x && py === o.y && o.f || F, fx = Math.max(f, w * .75), fy = Math.max(f * .8, h * .75); fly(x - fx, y - fy, x + fx, y + fy); }
 }
 
@@ -119,6 +124,7 @@ function panel() {
   if (TAB === 'story') {
     const nw = PLACES.filter(p => p.ch === CH);
     if (nw.length) h += `<div class="newbox"><b>New ${MAP.names ? 'here' : 'in ' + cn(CH)}</b><div class="chips">${nw.map(p => `<button class="chip" data-id="p:${p.id}">${nameOf(p)}</button>`).join('')}</div></div>`;
+    if (!PL.on) h += '<p style="margin:12px 0 0"><button data-play class="playbtn">Play it on the map</button></p>';
     h += '<h3>Carl and Donut so far</h3><ul class="facts">' + upto(STORY).reverse().map(s => li(s, s[2])).join('') + '</ul>';
     h += `<p class="src">${MAP.source}</p>`;
   } else if (TAB === 'info') {
@@ -148,36 +154,41 @@ function panel() {
 }
 
 function setCh(n, fit) {
-  CH = Math.max(MIN, Math.min(MAX, n)); store.set(MAP.key, CH); $('ch').value = CH; $('ch').setAttribute('aria-valuetext', cn(CH)); $('cho').textContent = cn(CH);
+  n = Math.max(MIN, Math.min(MAX, n)); store.set(MAP.key, n); $('ch').value = n; $('ch').setAttribute('aria-valuetext', cn(n)); $('cho').textContent = cn(n);
+  if (PL.on) { PL.user = n; PL.relimit(); return; }
+  CH = n; refresh(); const r = region() + (MAP.early(CH) || ''); if (r !== REGION || fit) { REGION = r; go(region(), fit); }
+}
+function refresh() { // everything that depends on CH, except the camera
   PLACES.forEach(p => { if (p.move && p.ch <= CH) [, p.x, p.y] = upto(p.move).pop(); });
   if (SEL && byId[SEL].ch > CH) SEL = null;
-  const r = region() + (MAP.early(CH) || ''); if (r !== REGION || fit) { REGION = r; draw(); panel(); go(region(), fit); } else { draw(); panel(); }
+  draw(); panel();
 }
 $('ch').min = MIN; $('ch').max = MAX; if (MAP.note) document.querySelector('.note').textContent = MAP.note;
 document.querySelector('.tools').insertBefore(MAP.views.reduce((f, v) => { const b = document.createElement('button'); b.textContent = v.label; b.dataset.view = v.id; b.dataset.ch = v.ch; b.hidden = true; f.append(b); return f; }, document.createDocumentFragment()), $('bReset'));
-$('ch').oninput = e => setCh(+e.target.value); $('chm').onclick = () => setCh(CH - 1); $('chp').onclick = () => setCh(CH + 1);
+$('ch').oninput = e => setCh(+e.target.value); $('chm').onclick = () => setCh(reading() - 1); $('chp').onclick = () => setCh(reading() + 1);
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { TAB = b.id.slice(2); panel(); $('pane').scrollTop = 0; });
-document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => go(b.dataset.view));
+document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { manual(); go(b.dataset.view); });
 $('bCarl').onclick = () => { const [x, y] = near(MARKS.filter(m => m.me).map(m => [m.x / U, -m.y / U])); fly(x - F, y - F * .8, x + F, y + F * .8); };
 $('bReset').onclick = () => { SEL = null; draw(); panel(); go(region()); };
-$('pane').onclick = e => { const t = e.target.closest('[data-id]'); if (t) select(t.dataset.id, true); };
+$('pane').onclick = e => { const t = e.target.closest('[data-id]'); if (t) select(t.dataset.id, true); else if (e.target.dataset.play !== undefined) PL.replay(true); };
+const manual = () => { if (PL.on) PL.follow = $('pfollow').checked = false; }; // you have taken the camera, so the replay lets go of it
 $('pane').onkeydown = e => { if (e.key === 'Enter' && e.target.matches('li[data-id]')) select(e.target.dataset.id, true); };
-const zoom = (f, cx = svg.clientWidth / 2, cy = svg.clientHeight / 2) => { cancelAnimationFrame(anim); const k = Math.max((MAP.min || 12) / U, Math.min((MAP.cap || 600) * 2.4 / U, view.k * f)), g = k / view.k; view = { k, x: cx - (cx - view.x) * g, y: cy - (cy - view.y) * g }; fitted = false; soon(); };
+const zoom = (f, cx = svg.clientWidth / 2, cy = svg.clientHeight / 2) => { cancelAnimationFrame(anim); const k = Math.max((MAP.min || 12) / U, Math.min((MAP.cap || 600) * 2.4 / U, view.k * f)), g = k / view.k; view = { k, x: cx - (cx - view.x) * g, y: cy - (cy - view.y) * g }; fitted = false; manual(); soon(); };
 $('bIn').onclick = () => zoom(1.5); $('bOut').onclick = () => zoom(1 / 1.5);
 svg.addEventListener('wheel', e => { e.preventDefault(); const b = svg.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * .0015), e.clientX - b.left, e.clientY - b.top); }, { passive: false });
 const P = new Map(); let moved = 0;
 svg.addEventListener('pointerdown', e => { if (!P.size) moved = 0; P.set(e.pointerId, [e.clientX, e.clientY]); svg.setPointerCapture(e.pointerId); cancelAnimationFrame(anim); });
 svg.addEventListener('pointermove', e => {
   const p = P.get(e.pointerId); if (!p) return; const q = [e.clientX, e.clientY], b = svg.getBoundingClientRect();
-  if (P.size === 1) { view.x += q[0] - p[0]; view.y += q[1] - p[1]; moved += Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]); P.set(e.pointerId, q); if (moved > 4) { fitted = false; soon(); } }
+  if (P.size === 1) { view.x += q[0] - p[0]; view.y += q[1] - p[1]; moved += Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]); P.set(e.pointerId, q); if (moved > 4) { fitted = false; manual(); soon(); } }
   else { const o = [...P].find(([i]) => i !== e.pointerId)[1], d = Math.hypot(p[0] - o[0], p[1] - o[1]) || 1; P.set(e.pointerId, q); moved = 99; zoom(Math.hypot(q[0] - o[0], q[1] - o[1]) / d, (q[0] + o[0]) / 2 - b.left, (q[1] + o[1]) / 2 - b.top); }
 });
 const up = e => { const had = P.delete(e.pointerId); if (had && !P.size && moved <= 6 && e.type === 'pointerup') { const el = document.elementFromPoint(e.clientX, e.clientY), t = el && el.closest('[data-id]'); if (t) select(t.dataset.id); } };
 svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
 // a new window size fits the view again, unless you have moved the map: then the middle stays in the middle
-let size = [svg.clientWidth, svg.clientHeight], rs = 0;
+let size = [], rs = 0; const resized = () => { size = [svg.clientWidth, svg.clientHeight]; }; resized();
 addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => {
-  const [w, h] = size; size = [svg.clientWidth, svg.clientHeight];
+  const [w, h] = size; resized();
   if (fitted) go(shown, true); else { cancelAnimationFrame(anim); view = { ...view, x: view.x + (size[0] - w) / 2, y: view.y + (size[1] - h) / 2 }; place(); }
 }, 120); });
 setCh(CH, true);

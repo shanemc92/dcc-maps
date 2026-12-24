@@ -14,11 +14,13 @@
     <svg id="map" role="img" aria-label="__THE__ map. Every place on it is also listed in the Places tab."><g id="world"></g><g id="marks"></g></svg>
     <div class="tools">
       <button id="bCarl" title="Centre on Carl and Donut">Carl</button>
+      <button id="bPlay" title="Play the story so far on the map">Play</button>
       <button id="bReset" title="Reset view">Reset</button>
     </div>
     <div class="mapbtns"><button id="bOut" aria-label="Zoom out">-</button><button id="bIn" aria-label="Zoom in">+</button></div>
     <div class="note">North is up. Drag, scroll or pinch, and tap anything.</div>
   </div>
+  <div id="playbar" hidden><div class="pcapw"><b id="pch">Ch 1</b><span id="pcap" aria-live="polite"></span></div><div class="pctl"><button id="pprev">Back</button><button id="pplay" class="pmain">Play</button><button id="pnext">Next</button><select id="pspeed" aria-label="Playback speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select><label><input type="checkbox" id="pfollow" checked> Follow</label><label><input type="checkbox" id="ptrail" checked> Trail</label><label><input type="checkbox" id="ppast"> Past my chapter</label><span id="pstep"></span><button id="pclose">Close</button></div></div>
   <aside>
     <div class="tabs" role="tablist" aria-label="About the floor">
       <button role="tab" id="t-story" aria-controls="pane" aria-selected="true">Story</button>
