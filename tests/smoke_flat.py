@@ -1,4 +1,4 @@
-"""Smoke test for the flat maps (floors 1, 2, 3 and 5 to 8) and the menu.
+"""Smoke test for the flat maps (floors 1, 2, 3 and 5 to 9) and the menu.
 
 Steps each map through every chapter and every place on it, and fails on a script error, on any chapter
 tag later than the slider, or on a place that shows before its chapter. Then follows the menu links.
@@ -34,7 +34,7 @@ async def main():
         page = await browser.new_page(viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
         page.on('pageerror', lambda e: problems.append('script error: %s' % e))
         cards = 0
-        for name, first, chapters in (('floor-1.html', 1, 27), ('floor-2.html', 28, 47), ('floor-3.html', 1, 26), ('floor-5.html', 1, 34), ('floor-6.html', 1, 75), ('floor-7.html', 1, 9), ('floor-8.html', 1, 73)):
+        for name, first, chapters in (('floor-1.html', 1, 27), ('floor-2.html', 28, 47), ('floor-3.html', 1, 26), ('floor-5.html', 1, 34), ('floor-6.html', 1, 75), ('floor-7.html', 1, 9), ('floor-8.html', 1, 73), ('floor-9.html', 1, 88)):
             await page.goto((ROOT / name).as_uri())
             for ch in range(first, chapters + 1):
                 await page.fill('#ch', str(ch))
@@ -48,7 +48,7 @@ async def main():
                         if int(n) > ch:
                             problems.append('%s ch%d %s shows Ch %s' % (name, ch, where, n))
         await page.goto((ROOT / 'index.html').as_uri())
-        for name in ('floor-1.html', 'floor-2.html', 'floor-3.html', 'floor-4.html', 'floor-5.html', 'floor-6.html', 'floor-7.html', 'floor-8.html'):
+        for name in ('floor-1.html', 'floor-2.html', 'floor-3.html', 'floor-4.html', 'floor-5.html', 'floor-6.html', 'floor-7.html', 'floor-8.html', 'floor-9.html'):
             await page.click('a[href="%s"]' % name)
             if not page.url.endswith(name):
                 problems.append('menu link to %s is broken' % name)

@@ -452,7 +452,7 @@ const MAP = {
 /* The app behind the flat maps. Each src/floor-N.js defines HOODS, PLACES, STORY, RULES, CHECKS, ROUTE, PLANS and
    MAP (settings, views and any drawing of its own); build.py puts that file in front of this one. Plain SVG, no libraries.
    A place can have a second marker (also: [[x, y, big]]) for a second view, and a list of positions by chapter if it travels (move: [[ch, x, y]], where also can add [x, y, big, from, to]). A hood can have its own outline (shape) instead of a rectangle.
-   Every fact is a [chapter, text] pair. conf: b = the book says where, w = worked out, g = a guess in the right area. */
+   Its marker comes off the map from chapter gone, and the card stays in the list. Every fact is a [chapter, text] pair. conf: b = the book says where, w = worked out, g = a guess in the right area. */
 const KIND = { stairs: 'Way in', sign: 'Landmark', guild: 'Tutorial guild (safe zone)', mob: 'Encounter', safe: 'Safe room', boss: 'Boss room', x: 'Body', gate: 'Barrier', camp: 'Camp', elite: 'Elite\'s home', club: 'Club', down: 'Stairwell down', castle: 'Castle', bub: 'Another bubble', room: 'Glass room', world: 'The rest of the world' };
 const CONF = { b: 'The book says where', w: 'Worked out from the book', g: 'Right area, exact spot is a guess' };
 
@@ -472,7 +472,7 @@ const kindOf = p => p.bossCh > CH ? p.pre || 'mob' : p.kind; // a boss room is n
 const alsoOf = p => (p.also || []).filter(a => CH >= (a[3] || 1) && CH <= (a[4] || MAX));
 const nameOf = p => p.name || last(p.lab), byId = {};
 PLACES.forEach(p => byId['p:' + p.id] = p); HOODS.forEach(h => byId['h:' + h.id] = h);
-const pt = ([x, y]) => (x * U).toFixed(1) + ' ' + (-y * U).toFixed(1), line = a => 'M' + a.map(pt).join('L'), geo = { line, U, maze };
+const pt = ([x, y]) => (x * U).toFixed(2) + ' ' + (-y * U).toFixed(2), line = a => 'M' + a.map(pt).join('L'), geo = { line, U, maze };
 
 // A made-up maze for texture inside a neighborhood (depth-first, fixed seed, so it never changes)
 function maze(seed, n = 9, U = 100) {
@@ -520,7 +520,7 @@ function draw() {
   const m = [], add = (id, x, y, html, label, o = {}) => m.push({ id, x: x * U, y: -y * U, html, label, ...o });
   MAP.labels(CH).forEach(([x, y, t, side, min]) => add('', x, y, '', t, { cls: 'area', pr: 5, side, min }));
   HOODS.forEach(n => { if (n.ch <= CH) for (const [x, y] of n.at || [[n.x + (n.w || 1) / 2, n.y + (n.h || 1) - .13 * 100 / U]]) add('h:' + n.id, x, y, '', nameOf(n) + (n.conf === 'g' ? ' ?' : ''), { cls: 'hl', pr: 6 }); });
-  PLACES.forEach(p => { if (p.ch <= CH) for (const [x, y, big] of [[p.x, p.y, p.big], ...alsoOf(p)]) add('p:' + p.id, x, y, GL[kindOf(p)], nameOf(p) + (p.conf === 'g' ? ' ?' : ''), { pr: big ? 7 : 3, nw: p.ch === CH }); });
+  PLACES.forEach(p => { if (p.ch <= CH && !(CH >= p.gone)) for (const [x, y, big] of [[p.x, p.y, p.big], ...alsoOf(p)]) add('p:' + p.id, x, y, GL[kindOf(p)], nameOf(p) + (p.conf === 'g' ? ' ?' : ''), { pr: big ? 7 : 3, nw: p.ch === CH }); });
   if (segs.length) { for (const e2 of segs[segs.length - 1].slice(1)) { const q = e2[e2.length - 1]; add('', q[0], q[1], GL.me, 'Carl & Donut', { cls: 'me', pr: 8, me: 1 }); } }
   else if (CH === 1) add('', PLACES[0].x + .02, PLACES[0].y - .02, GL.me, 'Carl & Donut', { cls: 'me', pr: 8, me: 1 });
   const L = $('marks'); L.innerHTML = '';

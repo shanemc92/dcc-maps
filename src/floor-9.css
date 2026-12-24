@@ -1,0 +1,84 @@
+/* Colours from the book 7 cover: mint lettering and a hot pink castle on black, with yellow lasers. base.css and flat-map.css read these tokens. */
+:root{--red:#ff2a9d;--yel:#32ffcf;--teal:#0f6f5c;--tealb:#f7f200;--bg2:#060a0a;--line:#143a33}
+h1{color:#32ffcf}
+h1 .the{color:#ff2a9d}
+header::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 90' preserveAspectRatio='xMidYMid slice'%3E%3Cg stroke='%23f7f200' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 78L150 52M20 14L176 40M418 8L262 38M410 84L286 58M90 90L190 60M330 0L250 30'/%3E%3C/g%3E%3Cpath d='M176 90V44H184V34H190V44H198V22H204V12H209V22H215V4H221V22H227V12H232V22H238V44H246V34H252V44H260V90z' fill='%23ff2a9d'/%3E%3Cpath d='M212 90V74Q218 64 224 74V90zM203 34h5v8h-5zM228 34h5v8h-5z' fill='%23000'/%3E%3C/svg%3E") center/cover;width:46%;right:0;opacity:.62;clip-path:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.ctrl{border-color:#127a63;background:rgba(0,0,0,.88)}
+#stage{background:#020404}
+#world path{vector-effect:non-scaling-stroke;pointer-events:none}
+#world .hood .sh{pointer-events:auto;fill-rule:evenodd;fill-opacity:.2;stroke:none}
+#world .hood:hover .sh{fill-opacity:.3}
+#world .hood.on .sh{stroke:#fff;stroke-width:2;fill-opacity:.34}
+.mk.area .tx text{fill:#bfeee2}
+#world .field9{fill:#0a100e}
+#world .rim9{stroke:#32ffcf;stroke-opacity:.35;stroke-width:1.4}
+#world .bord9{stroke:#32ffcf;stroke-opacity:.8;stroke-width:1.8;stroke-dasharray:9 6}
+#world .grass9{stroke:#cfe8da;stroke-opacity:.16;stroke-width:1}
+#world .hill9{stroke:#cfe8da;stroke-opacity:.3;stroke-width:1.3}
+#world .peak9{fill:#1d1f22;stroke:#d9d2bd;stroke-opacity:.6;stroke-width:1.4;stroke-linejoin:round}
+#world .snow9{stroke:#d9d2bd;stroke-opacity:.45;stroke-width:1}
+#world .wood9{fill:#0e2a1c;fill-opacity:.8}
+#world .tree9{fill:#1f6b46;stroke:#04100a;stroke-width:.8}
+#world .river9{stroke:#3aa7ff;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+#world .river9.dry9{stroke:#27465c;stroke-width:4}
+#world .lake9{fill:#1d6fb8;stroke:#7cc8ff;stroke-width:1}
+#world .lava9{stroke:#ff6a13;stroke-width:3.6;stroke-linejoin:round;stroke-linecap:round}
+#world .lava9.cold9{stroke:#7a3a22}
+#world .crater9{fill:#ff6a13;fill-opacity:.55;stroke:#ffd23a;stroke-width:1.4}
+#world .ash9{fill:#9a9a9a;fill-opacity:.07}
+#world .heat9{fill:#ff3a10;fill-opacity:.12}
+#world .burn9{fill:#ff3a10;fill-opacity:.3}
+#world .hillc9{stroke:#cfe8da;stroke-opacity:.28;stroke-width:1.2;stroke-dasharray:3 4}
+#world .chan9{stroke:#7cc8ff;stroke-opacity:.6;stroke-width:1.4}
+#world .pal9{stroke:#c98a4a;stroke-width:3;stroke-dasharray:4 2}
+#world .wall9{stroke:#aab4ba;stroke-width:3}
+#world .watch9{fill:#f7f200;stroke:#000;stroke-width:1}
+#world .keep9{fill:#8f9aa0;stroke:#000;stroke-width:1.4}
+#world .keep9.pink9{fill:#ff2a9d}
+#world .road9{stroke:#cbb48a;stroke-opacity:.7;stroke-width:3;stroke-linejoin:round}
+#world .camp9{fill:#ffb02e}
+#world .scar9{fill:#000;fill-opacity:.6;stroke:#ff6a13;stroke-opacity:.7;stroke-width:1.2;stroke-dasharray:3 4}
+#world .mud9{fill:#5a4128;fill-opacity:.4}
+#world .our9{stroke:#ff2a9d;stroke-width:3;stroke-linejoin:round}
+#world .foe9{stroke:#e0303a;stroke-width:4}
+#world .acid9{stroke:#b6ff2e;stroke-width:5}
+#world .crat9{fill:#000;fill-opacity:.6;stroke:#a07a4a;stroke-width:1}
+#world .gate9{stroke:#f7f200;stroke-width:4}
+#world .trap9m{fill:#f7f200;fill-opacity:.85}
+#world .dead9{stroke:#c9ccd0;stroke-opacity:.75;stroke-width:1.3}
+#world .beam9{fill:#fff;fill-opacity:.16;stroke:#f7a0ff;stroke-opacity:.6;stroke-width:1}
+#world .pile9{fill:#e8a890;stroke:#000;stroke-width:1}
+#world .track9{stroke:#e8a890;stroke-opacity:.9;stroke-width:3;stroke-dasharray:1 7;stroke-linecap:round}
+#world .hole9{fill:#07090b;fill-opacity:.7}
+#world .rings9{stroke:#32ffcf;stroke-opacity:.17;stroke-width:1}
+#world .ringp9{stroke:#8a7a80;stroke-opacity:.35;stroke-width:1}
+#world .ringb9{stroke:#32ffcf;stroke-opacity:.8;stroke-width:2}
+#world .bare9{stroke:#8a7a80;stroke-opacity:.6;stroke-width:1.2;stroke-dasharray:4 5}
+#world .lamps9{fill:#ffe9a8;fill-opacity:.7}
+#world .wet9{fill:#15588f;fill-opacity:.85;stroke:#7cc8ff;stroke-width:1.2}
+#world .fall9{stroke:#7cc8ff;stroke-width:3.4;stroke-linejoin:round}
+#world .coll9{fill:#e9e2d0;fill-opacity:.2;stroke:#e9e2d0;stroke-width:1.2}
+#world .tow9{stroke:#000;stroke-width:.8}
+#world .tow9.t0{fill:#fff}#world .tow9.t1{fill:#a78bff}#world .tow9.t2{fill:#32ffcf}
+#world .huts9{fill:#b98a5a;fill-opacity:.75}
+#world .huts9.flat9{fill:none;stroke:#8a6a4a;stroke-opacity:.45;stroke-width:.8}
+#world .lavac9{fill:#ff6a13;fill-opacity:.75;stroke:#ffd23a;stroke-width:1.2}
+#world .lavac9.cold9{fill:#4a2a1c;stroke:#ff6a13}
+#world .guns9{fill:#ff3a3a;stroke:#000;stroke-width:.6}
+#world .glow9{fill:#ffd23a;fill-opacity:.35}
+#world .blood9m{fill:#b0101a;fill-opacity:.3;fill-rule:evenodd}
+#world .void9m{fill:#000;fill-opacity:.85}
+#world .root9{stroke:#7a5a3a;stroke-width:5;stroke-linecap:round}
+.plan .ground9{fill:#2a201a}.plan .ring9p{stroke:#32ffcf;stroke-opacity:.35}.plan .tick9{stroke:#cfe8da;stroke-opacity:.6}
+.plan .wet9{fill:#15588f;stroke:#7cc8ff}.plan .cas9{fill:#ff2a9d;stroke:#000}.plan .fall9{stroke:#7cc8ff;stroke-width:3}
+.plan .lava9p{fill:#ff6a13;fill-opacity:.7;stroke:#ffd23a}.plan .nest9,.plan .gran9{fill:#8f9aa0;stroke:#000}.plan .root9{stroke:#7a5a3a;stroke-width:5;stroke-linecap:round}
+.plan .hill9p{fill:#13211b;stroke:#cfe8da;stroke-opacity:.3}.plan .warm9{fill:#7a1450;stroke:#ff2a9d}.plan .gone9p{fill:#000;stroke:#ff6a13;stroke-dasharray:3 3}
+.plan .trap9{stroke:#f7f200;stroke-width:2}.plan .mud9{fill:#33261a;stroke:none}.plan .our9{stroke:#ff2a9d;stroke-width:3;stroke-linejoin:round}
+.plan .foe9{stroke:#ff5a5a;stroke-width:4}.plan .acid9{stroke:#b6ff2e;stroke-width:5}.plan .crat9{fill:#000;fill-opacity:.6;stroke:#a07a4a}
+.plan .blood9{fill:#b0101a;stroke:#ff7a7a}.plan .tile9{fill:#dfe6ea;fill-opacity:.12;stroke:#dfe6ea}.plan .tile9.in{fill:#dfe6ea;fill-opacity:.22}.plan .crane9{fill:#a3b0ba;stroke:#000}
+.plan .hex9{fill:#2c343a;stroke:#a3b0ba}.plan .hexs9{fill:#000;stroke:#a3b0ba}.plan .hexy9{fill:#f7f200;stroke:#000}.plan .hexb9{fill:#0b0f12;stroke:#fff}
+.plan .pot9{fill:#c9762a;stroke:#000;stroke-width:2}.plan .port9{fill:#32ffcf;fill-opacity:.6;stroke:#fff}.plan .sign9{stroke:#ff5a5a;stroke-width:4}
+.plan .ramp9{stroke:#f7f200;stroke-width:3}.plan .barrel9{fill:#b0642a;stroke:#000}.plan .shot9{stroke:#f7f200;stroke-width:2.4}.plan .foe9c{fill:#ff3a3a;stroke:#000}
+.plan .up9{stroke:#32ffcf;stroke-width:2.4}.plan .void9{fill:#000;stroke:#a78bff}
+.pos b{background:var(--teal)}
+@media(max-width:820px){header::before{width:70%;opacity:.2}#cho{font-size:16px}}

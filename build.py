@@ -1,6 +1,6 @@
 """Build every page from src/.
 
-index.html is the menu. floor-1, 2, 3 and 5 to 8 are flat maps that share one small app. floor-4.html is the 3D Iron Tangle, bundled with three.js by esbuild.
+index.html is the menu. floor-1, 2, 3 and 5 to 9 are flat maps that share one small app. floor-4.html is the 3D Iron Tangle, bundled with three.js by esbuild.
 Each page gets its script, styles, fonts, covers and favicon inlined.
 
     npm install
@@ -125,6 +125,8 @@ def main():
               'Spoiler-gated map of the Great Race, floor 7 of the World Dungeon, from the epilogue of Dungeon Crawler Carl book 5.')
     flat_page(8, 6, 'The Ghosts of Earth', 73,
               'Spoiler-gated map of the Ghosts of Earth, floor 8 of the World Dungeon, from Dungeon Crawler Carl book 6.')
+    flat_page(9, 7, 'Faction Wars', 88,
+              'Spoiler-gated map of Faction Wars, floor 9 of the World Dungeon, from Dungeon Crawler Carl book 7.')
     write_page('floor-4.html', 'Iron Tangle 3D Map',
                'Spoiler-gated 3D map of the Iron Tangle, floor 4 of Dungeon Crawler Carl book 3.',
                read('src', 'floor-4.html'), styles(), bundle())
