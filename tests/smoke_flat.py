@@ -1,4 +1,4 @@
-"""Smoke test for the flat maps (floors 1 and 3) and the menu.
+"""Smoke test for the flat maps (floors 1, 3 and 5) and the menu.
 
 Steps each map through every chapter and every place on it, and fails on a script error, on any chapter
 tag later than the slider, or on a place that shows before its chapter. Then follows the menu links.
@@ -24,7 +24,7 @@ async def main():
         page = await browser.new_page(viewport={'width': 1280, 'height': 800})
         page.on('pageerror', lambda e: problems.append('script error: %s' % e))
         cards = 0
-        for name, chapters in (('floor-1.html', 27), ('floor-3.html', 25)):
+        for name, chapters in (('floor-1.html', 27), ('floor-3.html', 25), ('floor-5.html', 34)):
             await page.goto((ROOT / name).as_uri())
             for ch in range(1, chapters + 1):
                 await page.fill('#ch', str(ch))
@@ -42,7 +42,7 @@ async def main():
                     await check(ident)
                     cards += 1
         await page.goto((ROOT / 'index.html').as_uri())
-        for name in ('floor-1.html', 'floor-3.html', 'floor-4.html'):
+        for name in ('floor-1.html', 'floor-3.html', 'floor-4.html', 'floor-5.html'):
             await page.click('a[href="%s"]' % name)
             if not page.url.endswith(name):
                 problems.append('menu link to %s is broken' % name)

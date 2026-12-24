@@ -1,7 +1,7 @@
 """Build every page from src/.
 
-index.html is the menu. floor-1.html and floor-3.html are flat maps that share one
-small app. floor-4.html is the 3D Iron Tangle, bundled with three.js by esbuild.
+index.html is the menu. floor-1.html, floor-3.html and floor-5.html are flat maps that
+share one small app. floor-4.html is the 3D Iron Tangle, bundled with three.js by esbuild.
 Each page gets its script, styles, fonts, covers and favicon inlined.
 
     npm install
@@ -60,10 +60,16 @@ def cover(book, title):
     return f'<img class="cover" src="data:image/webp;base64,{b64(path)}" alt="Cover of {title}">'
 
 
+# Every book with a floor in it. The menu and the pages ask for a cover as __COVER_n__.
+BOOKS = {1: 'Dungeon Crawler Carl', 2: "Carl's Doomsday Scenario", 3: "The Dungeon Anarchist's Cookbook",
+         4: 'The Gate of the Feral Gods', 5: "The Butcher's Masquerade", 6: 'The Eye of the Bedlam Bride',
+         7: 'This Inevitable Ruin'}
+
+
 def write_page(name, title, description, body, css, js=''):
-    body = (body.replace('__COVER_1__', cover(1, 'Dungeon Crawler Carl'))
-            .replace('__COVER_2__', cover(2, "Carl's Doomsday Scenario"))
-            .replace('__COVER_3__', cover(3, "The Dungeon Anarchist's Cookbook")))
+    for n, book in BOOKS.items():
+        if f'__COVER_{n}__' in body:
+            body = body.replace(f'__COVER_{n}__', cover(n, book))
     if '</script' in js.lower():
         sys.exit(name + ': script contains "</script", which would break the inline script tag')
     script = f'<script>{js}</script>\n' if js else ''
@@ -110,6 +116,8 @@ def main():
               'Spoiler-gated map of floor 1 of the World Dungeon, from Dungeon Crawler Carl book 1.')
     flat_page(3, 2, 'The Over City', 25,
               'Spoiler-gated map of the Over City, floor 3 of the World Dungeon, from Dungeon Crawler Carl book 2.')
+    flat_page(5, 4, 'The Bubbles', 34,
+              'Spoiler-gated map of bubble 543, floor 5 of the World Dungeon, from Dungeon Crawler Carl book 4.')
     write_page('floor-4.html', 'Iron Tangle 3D Map',
                'Spoiler-gated 3D map of the Iron Tangle, floor 4 of Dungeon Crawler Carl book 3.',
                read('src', 'floor-4.html'), styles(), bundle())

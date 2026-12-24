@@ -17,6 +17,11 @@ body{display:block;overflow:auto;height:auto;min-height:100%}
 .menu .b2{--c1:#cf00b4;--c2:#ff2be0}
 .menu .b2 strong{color:#ff2be0}
 .menu .b3{--c1:#ec2a23;--c2:#ec2a23}
+.menu .b4{--c1:#ff0f9b;--c2:#f4fb1c}
+.menu .b4 strong{color:#f4fb1c}
+.menu h2{font:700 16px/1.2 Overpass,sans-serif;color:var(--mute);margin:0 0 12px;letter-spacing:0;text-transform:none}
+.menu .next{display:flex;gap:14px;margin:0 0 30px}
+.menu .next .cover{filter:saturate(.55) brightness(.7)}
 .menu .b1 strong{color:#efc443}
 .menu .b3 strong{color:#ec2a23}
 .menu .cover{flex:none;width:92px;height:auto;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
