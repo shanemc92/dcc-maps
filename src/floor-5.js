@@ -8,7 +8,7 @@ const R = { sea: 7.5, land: 6.13, tomb: 4.32, air: 2.31 }, BOWL = 8.93, TOP = BO
 const TOWN = [-1.59, 1.59]; // Hump Town's middle, where it backs onto the north-west wall of the bowl
 
 // path helpers, in world pixels
-const P2 = (x, y) => `${(x * UU).toFixed(2)} ${(-y * UU).toFixed(2)}`, disc = (r, x = 0, y = 0) => `M${P2(x - r, y)}a${r * UU} ${r * UU} 0 1 0 ${2 * r * UU} 0a${r * UU} ${r * UU} 0 1 0 ${-2 * r * UU} 0z`;
+const { P2, disc: circle } = pen(UU, 2), disc = (r, x = 0, y = 0) => circle(x, y, r);
 const S2 = (x, h) => P2(x, SY + h), annulus = (a, b) => disc(a) + disc(b);
 const mirror = (a, close = true) => 'M' + [...a, ...a.slice().reverse().map(([x, h]) => [-x, h])].map(p => S2(...p)).join('L') + (close ? 'z' : ''); // half an outline, mirrored left to right
 const DOME = `M${S2(-R.sea, 0)}A${R.sea * UU} ${TOP * UU} 0 0 1 ${S2(R.sea, 0)}`;
@@ -187,7 +187,7 @@ const PLACES = [
     [23, 'Concierge sharks turn up for the bodies. Carl gets away in a plastic kayak from the house\'s garage.']] },
   { id: 'cut', kind: 'camp', x: -1.58, y: 4.95, ch: 20, lab: [[20, 'The first village']], conf: 'w', why: [[20, 'Somewhere on the land ring.'], [24, 'About a mile less of a walk than Pandinus. Which way round the island is a guess.']], notes: [
     [20, 'One of the three land villages. The flying house was in Katia\'s inventory until a rule change threw it out, on top of a pub called Cuttlefish Point. They are all banned.']] },
-  { id: 'pan', kind: 'camp', x: .02, y: 5.2, ch: 23, big: 1, lab: [[23, 'Pandinus']], conf: 'g', why: [[23, 'A quarter turn round the island from the castle. North or south is not said. North is drawn, because the far side of the island is the one that later loses its cliff.']], notes: [
+  { id: 'pan', kind: 'camp', x: .02, y: 5.2, ch: 23, big: 1, lab: [[23, 'Pandinus']], conf: 'g', why: [[23, 'A quarter turn round the island from the castle. North or south is not said, so north is a guess.'], [29, 'The side of the island facing away from here is the one that loses its cliff, which fits Pandinus being to the north.']], notes: [
     [23, 'A village of pazuzu, half human and half scorpion, dressed for the end of the world.'],
     [25, 'Smaller than Hump Town. Several inns and taverns and a Club Vanquisher, but no Desperado Club.'],
     [27, 'They come out of the Gate just outside, with a wall of sea water that knocks over the town\'s metal wall and a guard tower.'],
@@ -240,11 +240,13 @@ const PLACES = [
   { id: 'b18', kind: 'bub', out: 1, x: 66.9, y: 7.7, ch: 30, big: 1, lab: [[30, 'Bubble 18']], conf: 'w', why: [[30, 'Due east by the heat. How many bubbles away is a guess.']], f: 16, notes: [
     [30, 'Emberus the fire god stands outside it, pounding on the wall. The world inside is turning to lava.'],
     [30, 'Nobody in it has died yet, which the dungeon calls ridiculous.'],
-    [31, 'He leaves the moment he sees the puppy.']] },
+    [31, 'He leaves the moment he finds the puppy.'],
+    [32, 'Too hot to walk in. One crawler who can fly takes the last crystal to its slot in the wall, which is what pops this bubble.']] },
   { id: 'for', kind: 'bub', out: 1, x: 53.5, y: 15.4, ch: 31, lab: [[31, 'Forest world']], conf: 'g', why: [[31, 'On the way to bubble 18. No direction given.']], f: 14, notes: [[31, 'Popped and heavily wooded. The puppy hides against it after Quan Ch, another crawler, attacks him for a prize.']] },
   { id: 'sou', kind: 'bub', out: 1, x: 53.5, y: 0, ch: 31, big: 1, lab: [[31, 'The Soulless Prophet']], conf: 'w', why: [[31, 'Just a few miles short of the fire god.'], [33, 'Under an hour from bubble 543 by chariot.']], f: 14, notes: [
     [31, 'A dark, rocky, popped world. Carl and Donut fall out of the sky into a flat valley in its land quadrant, a quarter of a mile from a stairwell standing in the open.'],
     [32, 'The stairwell is a hole in a loose metal tray about ten feet square. They push it to the safe room, a hatch in the ground a quarter of a mile further on, and run the start of the rescue from there.'],
+    [32, 'The safe room is a pub called the All-Seeing Spleen, kept by a cyclops. The nearest Desperado Club is a crater over, a long walk.'],
     [33, 'They climb out over the rim and drop into the fog.']] },
 ];
 
@@ -275,7 +277,7 @@ const STORY = [
   [28, 'Something enormous has come through behind them, and outside a fire god is wrecking every bubble that has popped.', 'pan'],
   [29, 'The Gate has let in a giant puppy. In a lightning storm the last tomb crawlers finish the quadrant, and bubble 543 pops.', 'dog'],
   [30, 'They lead the puppy out between the bubbles, towards the fire god.', 'b18'],
-  [31, 'Shot down, Carl summons the god by worshipping him. Grandfather and puppy are reunited.', 'sou'],
+  [31, 'With the plane falling out of the sky, Carl swears himself to the fire god and calls him down. Grandfather and puppy are reunited.', 'sou'],
   [32, 'They pass the Gate from bubble to bubble to get trapped crawlers out.', 'des'],
   [33, 'About 1,500 crawlers are saved. Carl and Donut drive home across the floor between the bubbles.', 'exi'],
   [33, 'The Twister and the changelings go through a gate to the sixth floor.', 'hou'],
@@ -294,6 +296,7 @@ const RULES = [
   [4, 'Lucia Mar has a bubble with a huge stepped pyramid in the middle. Prepotente and Miriam Dom are on a ledge round the inside of a hollow sphere.'],
   [5, 'Elle and Imani are in a sea full of lashed-together boats. The sea castle is an oil rig, the land castle an oil refinery, and the air castle a cloud that rains acid.'],
   [6, 'Day and night belong to each bubble. The sky is only a picture on its wall.'],
+  [7, 'Bautista is underground in his bubble, in a giant ant colony.'],
   [10, 'The order matters. Taking one castle can change another quadrant completely.'],
   [15, 'The Gate of the Feral Gods comes in three parts, two watches and a winding box. Together they open a door between two places, and when it shuts something terrible comes through.'],
   [20, 'You can carry a stairwell about, but not out of its quadrant.'],
@@ -301,9 +304,12 @@ const RULES = [
   [23, 'Set a watch to a time and it stands for a place. The Gate only goes one way, and stays open about twenty minutes or until all three parts have gone through. Then the end it was opened from leads into the Nothing until something comes out.'],
   [23, 'The box on its own, with a jolt of electricity, opens a door straight into the Nothing, where the banished gods are.'],
   [28, 'A god cannot see or get into a bubble that has not popped.'],
+  [28, 'Elle and Imani\'s bubble has only just popped when the fire god walks straight through it, flattening an elf village and setting two oil rigs on fire.'],
   [29, 'Each castle has a cheat, a quick way to kill everything in it: the bombs under the Wasteland, the drain behind the sandcastle, a lightning cable for the tomb.'],
   [30, 'Outside is the Lacuna: flat, dark ground a few hundred feet below the water line, with each bubble sunk into its own dip like an egg in a carton. At their widest, bubbles are about a quarter of a mile apart.'],
+  [30, 'On his way across, the puppy soaks bubble 331 and topples the Sounder Tower, which is 298.'],
   [32, 'To rescue a trapped group, someone opens the Gate inside their bubble and they step out in Hump Town. The feral god stays shut in behind them, so nobody else may be left there. They need a way into the Desperado Club, and everyone has to be in one quadrant.'],
+  [33, 'Li Jun and Li Na\'s bubble started almost dry and slowly filled to the top. When it popped, the water drowned crawlers walking about outside.'],
   [33, 'Two feral gods got loose: a giant turkey, and a cloud of insects around bubble 801 on the far side.'],
   [34, 'Safe rooms shut for good with an hour to go.'],
 ];
@@ -381,7 +387,6 @@ const BUBS = []; for (let c = -1; c <= 6; c++) for (let r = -2; r <= 2; r++) { c
 // How high the water stands inside the tomb. The start and the halfway line are from the book, the steps between are a guess.
 const FLOOD = [[10, 1.4], [11, 3], [12, 5.2], [13, 7], [14, 8.25], [22, 4.5], [30, 2.2], [33, null]];
 const across = h => { for (let i = 3; i < TOMB.length; i++) { const [a, b] = [TOMB[i - 1], TOMB[i]]; if (h <= a[1] && h >= b[1]) return a[0] + (b[0] - a[0]) * (a[1] - h) / (a[1] - b[1]); } return 0; };
-const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 
 const MAP = {
   key: 'floor5-ch', max: 34, U: UU, focus: 1.1, minor: 3, hoodMin: .7, cap: 1300, min: 6, tiny: .42, hoodHead: 'Quadrants', source: 'Paraphrased from The Gate of the Feral Gods, book 4. An unofficial fan project.',
@@ -389,6 +394,7 @@ const MAP = {
   views: [{ id: 'top', label: 'Above', ch: 1, box: [-7.9, -7.7, 7.9, 7.7] }, { id: 'bowl', label: 'Bowl', ch: 1, box: [-2.7, -2.5, 2.7, 2.5] }, { id: 'town', label: 'Town', ch: 1, box: [-2.15, 1.02, -1.05, 1.98] }, { id: 'side', label: 'Side', ch: 1, box: [-7.9, SY - 1.9, 7.9, SY + 14.3] }, { id: 'lac', label: 'Outside', ch: 30, box: [-10, -20, 86, 20] }],
   region: CH => CH < 2 ? 'top' : CH < 20 || CH === 34 ? 'bowl' : CH < 25 || (CH > 26 && CH < 30) ? 'top' : CH < 27 ? 'side' : 'lac',
   early: () => null,
+  me: CH => [[26, 27], [29, 29]].some(([a, b]) => CH >= a && CH <= b) ? 'Carl' : 'Carl & Donut',
   hoodKind: () => 'Quadrant',
   legend: CH => 'Drawn to scale in kilometres, from the diagram the book opens with. Above is the view looking down, Side is a slice from west to east. Dunes, waves, carvings and tomb passages are decoration, and so is the exact slope of the mountain.' + (CH >= 10 ? ' The blue inside the tomb is the flood. The book gives it a start, a high point and a halfway line, and the steps between are a guess.' : '') + (CH >= 30 ? ' Outside, only the size and spacing of the bubbles are from the book. The pattern they sit in is a guess.' : ''),
   labels: CH => [...(CH >= 8 ? [[...side(4.3, 9.5).slice(0, 2), '8.9 km up'], [...side(-7.1, .4).slice(0, 2), 'sea level']] : []), ...(CH >= 15 ? [[...side(3, TOP).slice(0, 2), 'ceiling, 13.9 km']] : []), ...(CH >= 26 ? [[...side(3.6, FLOOR - .3).slice(0, 2), 'sea floor, 1.5 km down']] : []), ...(CH >= 2 ? [[.9, -2.48, 'The bowl, 3 miles across']] : []), ...(CH >= 30 ? [[0, 8.9, 'Bubble 543', 0, .1], [40, -33, 'The Lacuna', 0, .1]] : [])],

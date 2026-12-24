@@ -3,11 +3,7 @@
    One unit is 10 m there. Two panels sit in the empty corners at scales of their own: the order of the floats, and the resort inside the centipede.
    The road runs from bottom left to top right only because that fits a screen. The book gives no compass direction.
    conf: b = the book says where, w = worked out from the book's directions, g = a guess in the right area. */
-const UU = 10, P2 = (x, y) => `${(x * UU).toFixed(1)} ${(-y * UU).toFixed(1)}`, poly = (a, z) => 'M' + a.map(p => P2(...p)).join('L') + (z ? 'z' : '');
-const disc = (x, y, r) => `M${P2(x - r, y)}a${r * UU} ${r * UU} 0 1 0 ${2 * r * UU} 0a${r * UU} ${r * UU} 0 1 0 ${-2 * r * UU} 0z`, bx = (x0, y0, x1, y1) => poly([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], true);
-const curve = a => { let d = 'M' + P2(...a[0]); for (let i = 0; i < a.length - 1; i++) { const p = a[i - 1] || a[i], q = a[i], r = a[i + 1], s = a[i + 2] || r; d += `C${P2(q[0] + (r[0] - p[0]) / 6, q[1] + (r[1] - p[1]) / 6)} ${P2(r[0] - (s[0] - q[0]) / 6, r[1] - (s[1] - q[1]) / 6)} ${P2(...r)}`; } return d; };
-const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647, D = Math.PI / 180, at = (deg, r, o = [0, 0]) => [o[0] + r * Math.sin(deg * D), o[1] + r * Math.cos(deg * D)]; // a compass bearing and a distance
-const blob = (x, y, rx, ry, s, n = 30) => { const q = rnd(s * 977), o = q() * 6; return Array.from({ length: n }, (_, i) => { const a = i / n * 2 * Math.PI, k = .93 + .07 * Math.sin(3 * a + o) + (q() - .5) * .08; return [x + k * rx * Math.cos(a), y + k * ry * Math.sin(a)]; }); };
+const UU = 10, { P2, poly, disc, bx, curve } = pen(UU);
 
 // The road. d is the distance walked, 0 to 300, and o is to the walker's left. "Mostly straight", so it bends a little
 const TILT = 35 * D, RX = Math.cos(TILT), RY = Math.sin(TILT), LEN = 300;
@@ -128,7 +124,7 @@ const PLACES = [
     [96, 'Emberus bursts out through her middle and leaves a hole there. It hardly hurts her.'],
     [97, 'With less than ten seconds to go before the third attack her mouth opens, and Carl throws in a metal ball with a pet biscuit on it. She drops to the ground as a lump of jelly no bigger than a small elephant.'],
     [98, 'She gets up as big as a person, level 1, with a human face, large lips and a red bow.'],
-    [98, 'She was meant to be a pet in a box. Donut grabbed the other kind of biscuit, the kind Penny had, so she is a crawler and she has joined the party.']] },
+    [98, 'She was meant to be a pet in a box. Prepotente once had three special biscuits, and Donut grabbed the wrong one: by the look of her, the one that makes an animal stand upright and fall in love with whoever fed it. So she is a crawler, and she has joined the party.']] },
   { id: 'tar', kind: 'god', name: 'Taranis', x: ar(192, 7.8)[0], y: ar(192, 7.8)[1], ch: 95, gone: 98, min: .5, f: 9, conf: 'w', why: [[95, 'Standing over the centipede, as near to the pig as he can get.']], notes: [
     [95, 'The god of lightning. He is the reason for the pig: he will do anything for her, and he is also the backup, since lightning is what hurts a centipede like this.'],
     [96, 'The pig lands at his feet, and a moment later she takes the fire that was meant for Carl. He looks up and sees who threw it.'],
@@ -262,7 +258,7 @@ const RULES = [
   [88, 'Vehicles no longer mend themselves, and what is in them no longer fills up again.'],
   [88, 'No leaderboard with fewer than thirty crawlers alive, and no bounties.'],
   [90, 'Garage gremlins can leave the garage now.'],
-  [93, 'Carl may put two names of his own choosing into the arena, and he has not used either yet.'],
+  [93, 'Carl may put two names of his own choosing into the arena, but only once he is inside it.'],
   [94, 'Scolopendra is a dungeon boss, a kind that nobody has ever got as far as. If she dies, or a floor collapses on her, all her attacks that are left go off together.'],
   [94, 'If she is beaten, later floors stop collapsing by the clock and the contest of the gods starts at once. Twelve hours after somebody wins that, the whole dungeon closes.'],
   [94, 'The only way out is through the door on floor 18, and floors cannot be skipped. Floor 15 may be the exception. It has cut itself off.'],
@@ -356,6 +352,7 @@ const MAP = {
     { id: 'go', label: '', ch: 999, box: [-14, -12, 38, 30] }],
   region: CH => CH < 90 ? (CH < 89 ? 'all' : 'bay') : CH < 91 ? 'line' : CH < 92 ? 'go' : CH < 93 ? 'jud' : CH < 95 ? 'are' : CH < 96 ? 'clu' : CH < 99 ? 'are' : 'all',
   early: () => null,
+  me: CH => CH === 94 || CH === 95 ? 'Carl' : 'Carl & Donut',
   hoodKind: o => ({ bays: 'Where it starts', road: 'The route', lines: 'Panel, own scale', arena: 'Where it ends', club: 'Panel, own scale' })[o.id],
   legend: CH => 'The road and the arena are drawn to one scale, 3 km from the garages to the arena door. The line-up' + (CH >= 95 ? ' and the inside of the centipede are panels at scales' : ' is a panel at a scale') + ' of their own. The road only slants because that fits a screen: no compass direction is given.' + (CH >= 91 ? ' The dots along the road are the crowd.' : '') + ' The dashed line is Carl. Grass, monsters and masks are only texture.',
   labels: CH => [[...road(150, -7), '3 km', 0, .1], ...TRAIN.flatMap((r, i) => { let x = 109; return r.map(([n, l, , k]) => { const c = x - l / 2; x -= l + 1.6; return n && CH >= k ? [c, ROW(i) - 6.2, n, 0, .5] : null; }).filter(Boolean); }),

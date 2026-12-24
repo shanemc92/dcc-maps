@@ -28,5 +28,5 @@ body{display:block;overflow:auto;height:auto;min-height:100%}
 .menu .next{color:var(--mute);margin:0 0 24px}
 .menu .b1 strong{color:#efc443}
 .menu .b3 strong{color:#ec2a23}
-.menu .cover{flex:none;width:92px;height:auto;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.menu .cover{flex:none;display:none;width:92px;aspect-ratio:200/302;background-size:cover;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
 @media(max-width:480px){.menu li a{gap:12px}.menu .cover{width:76px}.menu li b{font-size:40px}.menu strong{font-size:20px}}

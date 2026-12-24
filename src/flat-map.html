@@ -4,14 +4,14 @@
   <div class="ctrl">
     <label for="ch">Read up to</label>
     <button id="chm" aria-label="Previous chapter">-</button>
-    <input id="ch" type="range" min="1" max="__MAX__" step="1" value="1">
+    <input id="ch" type="range" min="1" max="1" step="1" value="1">
     <button id="chp" aria-label="Next chapter">+</button>
     <output id="cho" for="ch">Ch 1</output>
   </div>
 </header>
 <main>
   <div id="stage">
-    <svg id="map" aria-label="__THE__ map. Every place on it is also listed in the Places tab."><g id="world"></g><g id="marks"></g></svg>
+    <svg id="map" role="img" aria-label="__THE__ map. Every place on it is also listed in the Places tab."><g id="world"></g><g id="marks"></g></svg>
     <div class="tools">
       <button id="bCarl" title="Centre on Carl and Donut">Carl</button>
       <button id="bReset" title="Reset view">Reset</button>
@@ -20,12 +20,12 @@
     <div class="note">North is up. Drag, scroll or pinch, and tap anything.</div>
   </div>
   <aside>
-    <div class="tabs" role="tablist">
-      <button role="tab" id="t-story" aria-selected="true">Story</button>
-      <button role="tab" id="t-info" aria-selected="false">Info</button>
-      <button role="tab" id="t-places" aria-selected="false">Places</button>
-      <button role="tab" id="t-rules" aria-selected="false">Rules</button>
+    <div class="tabs" role="tablist" aria-label="About the floor">
+      <button role="tab" id="t-story" aria-controls="pane" aria-selected="true">Story</button>
+      <button role="tab" id="t-info" aria-controls="pane" aria-selected="false">Info</button>
+      <button role="tab" id="t-places" aria-controls="pane" aria-selected="false">Places</button>
+      <button role="tab" id="t-rules" aria-controls="pane" aria-selected="false">Rules</button>
     </div>
-    <div class="pane" id="pane"></div>
+    <div class="pane" id="pane" role="tabpanel"></div>
   </aside>
 </main>

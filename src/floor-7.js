@@ -5,9 +5,8 @@
    east: side(x, height above the lowest room). The book gives the size of one room, the four-foot step between rooms and the
    order of things. How wide the corkscrew is and how many rooms are in a turn are guesses.
    conf: b = the book says where, w = worked out from the book's directions, g = a guess. */
-const UU = 6, SX = 230, RAD = 24, TURN = 24, STEP = 1.22, CLUE = 1, SEEN = 6, RULED = 7, GONE = 8;
-const P2 = (x, y) => `${(x * UU).toFixed(1)} ${(-y * UU).toFixed(1)}`, side = (x, h, big) => [SX + x, h, big];
-const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const UU = 6, SX = 230, RAD = 24, TURN = 24, STEP = 1.22, SEEN = 6, RULED = 7, GONE = 8;
+const { P2 } = pen(UU), side = (x, h, big) => [SX + x, h, big];
 const ang = i => (-90 - i * 360 / TURN) * Math.PI / 180, ring = (i, r = RAD) => [r * Math.cos(ang(i)), r * Math.sin(ang(i))]; // room 0 is at the south, and the next is to its right as you face out
 const spot = i => { const [x] = ring(i); return side(x, i * STEP + 1.3); };
 
@@ -42,7 +41,7 @@ const PLACES = [
   { id: 'chu', kind: 'sign', x: ring(0, RAD + 12)[0], y: ring(0, RAD + 12)[1], ch: 6, big: 1, also: [side(3, -9)], lab: [[6, 'The first tunnel'], [7, 'Starting chute']], conf: 'b', why: [[6, 'Just past the bars, round, and curving down into the dark like a waterslide.']], f: 16, notes: [
     [7, 'Each room was going to slide to the chute in turn and tip its crawlers in, lowest first.']] },
   { id: 'por', kind: 'down', x: 0, y: 5, ch: 6, big: 1, also: [side(0, 16, 1)], lab: [[6, 'Portals to floor 8']], conf: 'b', why: [[6, 'Straight up and down the middle of the corkscrew, right behind the back wall.']], f: 16, notes: [
-    [6, 'Hundreds of stairwells with no stairs: glowing balls on a line, like beads, too bright to look at. You can walk into one from any side.'],
+    [6, 'Stairwells with no stairs: glowing balls on a line, one above another like beads, too bright to look at. You can walk into one from any side.'],
     [7, 'Getting to them was supposed to mean going all the way round through the maze.'],
     [8, 'Every crawler on the floor is sucked in at once.']] },
   { id: 'maz', kind: 'sign', x: NODES[19][0], y: NODES[19][1], ch: 7, big: 1, also: [[...NODES[33], 1]], lab: [[7, 'The maze']], conf: 'g', why: [[7, 'Somewhere past the chute. Nobody ever saw it, so its shape here is invented.']], f: 26, notes: [
@@ -75,16 +74,17 @@ const RULES = [
   [1, 'Going down in the last six hours of floor 6 gives no head start, but does give a good starting place. Go too early and you start at the back.'],
   [2, 'The Great Race was thrown together in a hurry with the Valtay\'s money. There will be no more hints.'],
   [3, 'Two sponsor gifts meant for Donut, a little hammer and a metal stick, are each marked with a seven. They are enchanted, and do nothing.'],
-  [3, 'The stick is named after someone called Cascadia. The only one with any link to the crawl works for the showrunners.'],
+  [3, 'The stick is named after someone called Cascadia. Mordecai knows of several, and just one has any link to the crawl.'],
   [4, 'The masquerade\'s prize counter had one seventh floor boon, Pole Position, for thirty hunter hands. Prepotente bought it at once.'],
   [6, 'The floor is due to last twenty days.'],
-  [6, 'Cascadia is the voice of the daily announcements, and this floor is her work.'],
+  [6, 'Cascadia is the voice of the daily announcements.'],
   [6, 'It is all built like one of those glass drops that survives a hammer but explodes if you snap its tail.'],
   [6, 'It is based on a fairy tale about a boy in a maze whose tunnels seal behind him. He dies, a god revives him, and he starts again.'],
   [6, 'Prepotente read the tale in the description of his mother\'s boots. It was five times longer than it needed to be.'],
   [7, 'A path closes for a while once ten crawlers or one party have been through. A zero tube closes for good.'],
   [7, 'Some paths have sums or puzzles in them.'],
   [7, 'The portals do the pulling. It drags everyone through the tubes.'],
+  [8, 'Cascadia breaks into the rules to beg him to stop. This floor was her own work.'],
   [9, 'The engineers get some of the blame. They copied the tale so closely that the same trick broke it. The boy in the story needed thousands of years to find it.'],
   [9, 'Donut\'s new class for the race was Viper Queen, which she had for a few minutes. She keeps the poison spit.'],
   [9, 'Mordecai was a slime while the floor was open, all ten minutes of it.'],

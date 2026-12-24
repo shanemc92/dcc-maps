@@ -53,7 +53,7 @@ The data comes from a close read of the books. Facts are paraphrased and tagged 
 
 ## Where the data goes
 
-Nowhere. Your chapters and settings stay in this browser's `localStorage`, under keys starting `tangle-` for floor 4 and `floor1-ch`, `floor2-ch`, `floor3-ch`, `floor5-ch`, `floor6-ch`, `floor7-ch`, `floor8-ch`, `floor9-ch`, `floor10-ch` and `floor11-ch` for the others. There are no external scripts, fonts or analytics, and the Content Security Policy blocks every request except to the page's own site, which the service worker needs.
+Nowhere. Your chapters and settings stay in this browser's `localStorage`, under keys starting `tangle-` for floor 4 and `floor1-ch`, `floor2-ch`, `floor3-ch`, `floor5-ch`, `floor6-ch`, `floor7-ch`, `floor8-ch`, `floor9-ch`, `floor10-ch` and `floor11-ch` for the others. There are no external scripts, fonts or analytics, and the Content Security Policy blocks every request except to the page's own site, which the service worker needs. It also lists the hash of each script in the page, so the browser runs those and nothing else.
 
 Served over HTTPS, the site installs as an app and opens offline.
 
@@ -72,6 +72,7 @@ python3 build.py
 | `src/flat-map.js`, `.html`, `.css` | The app those ten share. |
 | `src/floor-1.css`, `-2`, `-3`, `-5` to `-11` | Colours for each floor, taken from the book's cover. |
 | `src/kinds.js` | The markers and what they mean, for every map. |
+| `src/draw.js` | Drawing helpers the flat maps' data files share. |
 | `src/floor-4.js`, `src/floor-4.html` | The Iron Tangle: data, app and markup. |
 | `src/base.css`, `src/fonts/` | Styles and fonts every page uses. |
 | `src/menu.html`, `src/menu.css` | The menu. |
@@ -88,13 +89,13 @@ python3 tests/smoke_flat.py       # floors 1, 2, 3 and 5 to 11, and the menu
 python3 tests/smoke_floor_4.py    # floor 4
 ```
 
-Both step through every chapter and fail on a script error or on anything shown before its chapter.
+Both step through every chapter, tap the maps, and fail on a script error or on anything shown before its chapter.
 
 The CI workflow runs the shared static checks: a gitleaks scan, no off-origin scripts or stylesheets, and a CSP meta tag in `index.html`.
 
 ## Deployment
 
-Copy the HTML files, `manifest.webmanifest`, `sw.js` and `assets/` to any static host. `_headers` (Netlify, Cloudflare Pages) and `.htaccess` (Apache) send the same CSP as the meta tag in each page, plus `frame-ancestors` and the usual hardening headers. If you change the policy, change it in `build.py` and both files, or the stricter one wins. For GitHub Pages, serve the `main` branch from the root (`.nojekyll` is included).
+Copy the HTML files, `manifest.webmanifest`, `sw.js` and `assets/` to any static host. `_headers` (Netlify, Cloudflare Pages) and `.htaccess` (Apache) send the same CSP as the meta tag in each page, plus `frame-ancestors` and the usual hardening headers. The one difference is that the script hashes are only in the meta tag, because they differ per page. If you change the policy, change it in `build.py` and both files, or the stricter one wins. For GitHub Pages, serve the `main` branch from the root (`.nojekyll` is included).
 
 ## Disclaimer
 

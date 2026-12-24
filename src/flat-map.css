@@ -41,7 +41,6 @@
 .plan .f{fill:#3a342b;stroke:#6b6250}.plan .warm{fill:#a8541c}.plan .door{fill:var(--yel)}.plan .door.x{fill:#ff2f92}
 .plan .dash{fill:none;stroke:#8a8069;stroke-dasharray:3 3}.plan .glass{fill:#8fb9cc}
 .plan .field{fill:rgba(255,47,146,.22);stroke:#ff2f92;stroke-width:2}.plan .down{fill:#fff}.plan .gt{fill:#9fc6ff}
-.facts li.go:focus-visible{outline:2px solid var(--yel)}
 .plan .patch,.plan .patch2{fill:#1b1916;stroke:none}.plan .patch2{fill:#3a2148}.plan .ringo{stroke-width:2}
 .plan .vine{fill:#2f6b34;stroke:#8fd07a;stroke-width:1.5}.plan .vine2{stroke:#4f9a4a;stroke-width:3}
 .plan .stair{stroke:var(--yel);stroke-width:3}.plan .beam{stroke:#e8a020;stroke-width:1.5}.plan .gem{fill:#ffb52e;stroke:#fff}

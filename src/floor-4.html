@@ -26,14 +26,14 @@
   </div>
   <div id="playbar" hidden><div class="pcapw"><b id="pch">Ch 1</b><span id="pcap"></span></div><div class="pctl"><select id="pcrew" aria-label="Whose route"></select><button id="pprev">Back</button><button id="pplay" class="pmain">Play</button><button id="pnext">Next</button><select id="pspeed" aria-label="Playback speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select><label><input type="checkbox" id="pfollow" checked> Follow</label><label><input type="checkbox" id="ptrail" checked> Trail</label><label><input type="checkbox" id="ppast"> Past my chapter</label><span id="pstep"></span><button id="pclose">Close</button></div></div>
   <aside>
-    <div class="tabs six" role="tablist">
-      <button role="tab" id="t-story" aria-selected="true">Story</button>
-      <button role="tab" id="t-info" aria-selected="false">Info</button>
-      <button role="tab" id="t-places" aria-selected="false">Places</button>
-      <button role="tab" id="t-rules" aria-selected="false">Rules</button>
-      <button role="tab" id="t-people" aria-selected="false">People</button>
-      <button role="tab" id="t-view" aria-selected="false">View</button>
+    <div class="tabs six" role="tablist" aria-label="About the floor">
+      <button role="tab" id="t-story" aria-controls="pane" aria-selected="true">Story</button>
+      <button role="tab" id="t-info" aria-controls="pane" aria-selected="false">Info</button>
+      <button role="tab" id="t-places" aria-controls="pane" aria-selected="false">Places</button>
+      <button role="tab" id="t-rules" aria-controls="pane" aria-selected="false">Rules</button>
+      <button role="tab" id="t-people" aria-controls="pane" aria-selected="false">People</button>
+      <button role="tab" id="t-view" aria-controls="pane" aria-selected="false">View</button>
     </div>
-    <div class="pane" id="pane"></div>
+    <div class="pane" id="pane" role="tabpanel"></div>
   </aside>
 </main>

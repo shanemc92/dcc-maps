@@ -59,11 +59,11 @@ const NODES={
   [12,'Katia\'s shortcut: two line changes to reach the Dismemberment Limited. The book doesn\'t give this station\'s number, so its spot here is a guess.']]},
  '281':{n:281,d:111,y:1,ch:13,lab:[[13,'281 Mauve']],title:'Mauve 281',notes:[
   [12,'Katia: the Nightmare stops two stations past the Dismemberment Limited stop on Mauve.'],
-  [13,'The party rests here after surviving the Dismemberment Limited.']]},
+  [13,'The party rests here after surviving the Dismemberment Limited. The saferoom is a doughnut and coffee shop behind a glass front.']]},
  '283mp':{n:283,d:126,y:1,ch:4,lab:[[4,'283 Mauve/Purple']],title:'Transfer 283 (Mauve, Purple, Nightmare Express)',notes:[
   [4,'Second Nightmare stop.'],
   [14,'Nightmare landing. Carl runs up the track toward the oncoming train, gets clipped, and ends up on the engine. He takes control.'],
-  [15,'Purple trains stop coming; Mauve still runs. Katia clears debris and Donut snipes into Mauve train doors.'],
+  [15,'Purple trains stop coming; Mauve still runs. Katia clears debris and Donut snipes into Mauve train doors. The saferoom is a whole mall food court with only the corndog stand open.'],
   [16,'Withdrawal-crazed mobs from the stalled Purple line flood the transfer station.']]},
  '283gy':{n:283,d:-100,y:0,ch:4,lab:[[4,'283 Green/Yellow']],title:'Transfer 283 (Green, Yellow, Nightmare Express)',notes:[[4,'Fourth Nightmare stop: a second 283, this time on Green and Yellow.']]},
  '317':{n:317,d:-126,y:-1,ch:3,lab:[[3,'317']],title:'Transfer 317 (Yellow, Emerald, the Misery)',notes:[[1,'Mordecai\'s first look: a bigger station where three routes meet. One train is a subway, another is more like a transcontinental railway train.'],[3,'Where Mordecai arrived. Two smaller trains, Yellow and Emerald, plus a big named train called the Misery.']]},
@@ -89,7 +89,7 @@ const NODES={
   [27,'Dozens of lines feed into it. Imani and Li Jun disable a Vermillion train in front of it as a barricade.'],
   [31,'Carl hangs a portal cart upside down over the hole in the middle of the stairwell ring. Monsters pour into it. The room has four chokepoint entrances plus the hidden employee hatch.'],
   [34,'The group finally goes down the stairs here.']]},
- 'S41E':{n:41,d:-63,y:-3,ch:18,lab:[[18,'41']],title:'Transfer 41 (near Yard E)',notes:[[18,'Closest Desperado Club to the employee line.'],[19,'One restaurant, one store, the Desperado Club. The Nightmare idles on the employee line below.']]},
+ 'S41E':{n:41,d:-63,y:-3,ch:18,lab:[[18,'41']],title:'Transfer 41 (near Yard E)',notes:[[18,'Closest Desperado Club to the employee line.'],[19,'One restaurant (a Greek café, the saferoom), one store, the Desperado Club. The Nightmare idles on the employee line below.']]},
  'S48E':{n:48,d:-58,y:-3,ch:18,lab:[[18,'48']],title:'Stairwell station 48 (near Yard E)',notes:[[18,'Same layout as 24.'],[22,'Imani finds festering ghouls fusing into a province boss that fills the room.']]},
  'S59E':{n:59,d:-67,y:-3,ch:18,lab:[[18,'59']],title:'Transfer 59 (near Yard E)',notes:[[18,'Prime, so a real transfer: restaurant, store, Club Vanquisher. A whopping 27 platforms, where most have 3.']]},
  'S60':{n:60,d:-53,y:-3,ch:17,lab:[[17,'60'],[21,'60 Employee hub']],title:[[17,'Station 60'],[21,'Station 60 (employee hub)']],notes:[
@@ -116,9 +116,9 @@ const NODES={
 };
 const STOPS=[
  ['red',81,1,'81 Sirin','Packed with Drek babies.'],['red',82,1,'82 Mora','Home to the Psycho Stickers, hedgehog-like ogres.'],['red',84,1,'84 Rusalka','Next Red stop after 83.'],
- ['yellow',84,5,'84 Phantom Kangaroo',''],['yellow',85,5,'85 cavern stop','Exit-only cavern stop: monsters leave every fifth station.'],['yellow',88,5,'88 Mothman','Skinned Mollies board here.'],['yellow',127,6,'127','Transfer before 131.'],['yellow',212,5,'212','Home of the Goateo that stayed aboard past 435 and came back as a bare skeleton.'],
- ['ochre',151,12,'151','Next Ochre transfer after 149.'],
- ['camel',272,15,'272',[[15,'The Krakaren den\'s portal drops Elle and Imani back here.'],[16,'A robot room hides a tunnel down. The book doesn\'t say exactly which station it is in.']]],['camel',277,15,'277','Transfer they can\'t reach without a train.'],
+ ['yellow',84,5,'84 Phantom Kangaroo','Pollyslogs, big acid-fingered fish folk, wait on the platform.'],['yellow',85,5,'85 cavern stop','Exit-only cavern stop: monsters leave every fifth station.'],['yellow',86,5,'86','Snakeheads, who fight the ones from 87 (Vernon).'],['yellow',87,5,'87','More Snakeheads, at war with the ones from 86 (Vernon).'],['yellow',88,5,'88 Mothman','Skinned Mollies board here: scary to look at, but slow.'],['yellow',127,6,'127','Transfer before 131.'],['yellow',212,5,'212','Home of the Goateo that stayed aboard past 435 and came back as a bare skeleton.'],
+ ['ochre',151,12,'151','Next Ochre transfer after 149.'],['ochre',152,12,'152','Its monsters give up on the stopped trains and walk the track toward 155. One dies on the live rail.'],
+ ['camel',272,15,'272',[[15,'The Krakaren den\'s portal drops Elle and Imani back here. Home of the Gross Atomizers, floating gas bags with a poison cloud.'],[16,'A robot room hides a tunnel down. The book doesn\'t say exactly which station it is in.']]],['camel',277,15,'277','Transfer they can\'t reach without a train.'],
  ['azure',433,16,'433 Terminus',[[16,'Bautista arrives here. The book doesn\'t say on which line, so Azure is my assumption.'],[18,'The whole station is a mimic, and a city boss.']]],
  ['azure',435,18,'435 Kravyad',[[18,'The employee portal, guarded by a Kravyad.'],[20,'She dies and the portal closes.']]],
  ['mindaro',433,28,'433 (Mindaro)','A station mimic sits here; Carl\'s cart accidentally teleports it to Trainyard E.']
@@ -161,14 +161,14 @@ const YARDS={A:[17,'Widget says the staff are abandoning Yard E for Yard A ("ain
 // between the named ones, so the rim is full. They are drawn fainter, with a "?" on the label, and say plainly they are an assumption.
 const YARDS_ASSUMED='GIJKLNOP';
 const YARD_ASSUMED_NOTE='Never named in the book. Carl sees the yards evenly spaced round the rim (ch25), lettered A to Q, so the ones between those the book names are assumed to be here.';
-const YARDX={A:[[18,'Donut: Rod, the Iron Tangle CFO and Madison\'s ex, works at Station A.'],[21,'Rod is nowhere to be seen at 60; Carl wonders if he\'s real.']],F:[[28,'Elle\'s team, guided by Tizquick, finds that exploded 72: ceiling caved in, stairwells intact, a free way down.']],E:[[17,'Service Bay 32 and a baseball-field-sized turntable. The exit has huge double doors where dozens of tracks converge. Conductors and porters queue outside Substation E, and staff arriving through the 435 portal pop out of its brick wall, only to be eaten.'],[17,'Widget: the Raven Blade Unlimited came through before the Nightmare. The yard is closed and the staff are leaving.'],[32,'The fenced area is half a mile from the tunnel mouth; the gate and the real administrative building still stand. Two mantaurs guard the employee-line entrance, and the mimic\'s minions are car-sized mouths on centipede legs.'],[33,'Boss walls trap Carl inside. The yard\'s portals for named trains to return to their loops are all switched off.'],[28,'The station mimic gets teleported here by accident and turns into a giant mouth-building.'],[33,'Showdown with the mimic.']],H:[[28,'Carl and Bautista\'s group step through the abyss portal into Yard H, an abandoned yard with a stray portal cart wedged against the wall.']]};
+const YARDX={A:[[18,'Donut: Rod, the Iron Tangle CFO and Madison\'s ex, works at Station A.'],[21,'Rod is nowhere to be seen at 60; Carl wonders if he\'s real.']],F:[[28,'Elle\'s team, guided by Tizquick, finds that exploded 72: ceiling caved in, stairwells intact, a free way down.']],E:[[17,'Service Bay 32 and a baseball-field-sized turntable. The exit has huge double doors where dozens of tracks converge. Conductors and porters queue outside Substation E, and staff arriving through the 435 portal pop out of its brick wall, only to be eaten.'],[17,'Widget: the Raven Blade Unlimited came through before the Nightmare. The yard is closed and the staff are leaving.'],[32,'The fenced area is half a mile from the tunnel mouth; the gate and the real administrative building still stand. Two mantaurs guard the employee-line entrance, and the mimic\'s minions are car-sized mouths on centipede legs.'],[33,'Boss walls trap Carl inside. The yard\'s portals for named trains to return to their loops are all switched off.'],[28,'The station mimic gets teleported here by accident and turns into a giant mouth-building.'],[33,'Showdown with the mimic.'],[34,'The dead mimic leaves a Map of the Stars, which marks the bosses over a wide area.']],H:[[28,'Carl and Bautista\'s group step through the abyss portal into Yard H, an abandoned yard with a stray portal cart wedged against the wall.']]};
 const RINGS=[
  [12,2,'12 stairwells',[[5,'Janitor ghouls board trains at 12.'],[17,'12 is Jikininki Peak: a ghoul hive.'],[22,'Ghoul generators run on soul crystals.']]],
  [24,2,'24 stairwells',[[18,'Five stairwells in a ring, ten platform exits.'],[24,'Carl guesses the stage-three monsters will end up at 24.'],[27,'Stage-three monsters camp outside the 24s. Donita Grace: millions of Krakaren babies inside.'],[29,'The babies stay near the 24s, growing by the hour.']]],
  [36,2,'36 stairwells',[[22,'Wrath ghouls gather at 36.'],[25,'Crawler groups dig in at many different 36s.'],[28,'Wrath ghouls that gather form a province boss too, like the one at 48.'],[32,'Bosses from the far side of the tube seep into the opposite room, filling both.']]],
  [48,2,'48 stairwells',[[22,'Each 48 fills with a ghoul province boss.']]],
  [72,2,'72 stairwells',[[22,'Ghoul generators make blister ghouls.'],[28,'A blown 72 becomes a free way down.'],[29,'Two 72s now have blown generators, and a 12 may have blown too.']]],
- [433,5,'433 last transfer',[[5,'Vernon: get off at 433, a big transit hub. 434 is out of service.'],[11,'Gore-Gore: 433 is the last safe stop; 434 is barren.'],[16,'Called Terminus Station.'],[17,'Six station mimics live here (Madison is their benefits manager).'],[18,'Bautista: the whole station is a city boss. It swallows the first 20 of his 400 people, and walking mouths pour out of it.'],[28,'At Mindaro 433 the mimic disguises itself as a railroad crossing.'],[29,'Carl suspects a stairwell is hidden under the mimic; a boss sitting on a stairwell hides it from the map.'],[30,'Mordecai: the six mimics echo the H\'lene, who set up six trap waystations near the galaxy\'s centre.'],[31,'Confirmed: 433 gets stairwell portals too.'],[30,'Katia: only six mimics because each one fills two stations at once.']]],
+ [433,5,'433 last transfer',[[5,'Vernon: get off at 433, a big transit hub. 434 is out of service.'],[11,'Gore-Gore: 433 is the last safe stop; 434 is barren.'],[16,'Called Terminus Station.'],[17,'Six station mimics live here (Madison is their benefits manager).'],[18,'Bautista: the whole station is a city boss. It swallows the first 20 of his 400 people, and walking mouths pour out of it.'],[28,'At Mindaro 433 the mimic disguises itself as a railroad crossing.'],[29,'The recap shows crawlers at a lone stairwell in a dark, dripping cave, its steps running up as well as down. Carl thinks it is a 433 with the mimic gone: a boss sitting on a stairwell hides it from the map.'],[30,'Mordecai: the six mimics echo the H\'lene, who set up six trap waystations near the galaxy\'s centre.'],[31,'Confirmed: 433 gets stairwell portals too.'],[30,'Katia: only six mimics because each one fills two stations at once.']]],
  [435,5,'435 end of line',[[5,'End of every line. Crews black out here and wake at station 10, the yard.'],[11,'Staff get off and the engine drives through a giant gate; only the engine reappears at the depot. The Kravyad handle employee return with dark magic, and the portal affects memory.'],[15,'Carl\'s solution list: the staff portal might lead to headquarters, past a boss called the Kravyad.'],[18,'The Kravyad hypnotises staff for 8-12 hours, depending on the lines at her station, then sends them through. The portal is tied to her life.'],[19,'Bautista\'s group corners their Kravyad; she threatens to kill herself.']]]
 ];
 const SPECIAL={
@@ -316,7 +316,7 @@ const CONT=[
  [31,'pay','Timing holds: stairwells open six hours before collapse (ch3). The self-destruct notice says the stairwell portals open in 18 hours and stay open six hours before the charges blow (ch31).']
 ];
 const TYPES={
- red:[[2,'Subway: two rails in a 5-foot channel plus an uncovered electric third rail'],[4,'Subway: Russian graffiti, brown seats, a sealed engine car up front']],
+ red:[[2,'Subway: two rails in a 5-foot channel plus an uncovered electric third rail'],[4,'Subway: 20 cars with a sealed engine car up front, Russian graffiti, brown seats']],
  yellow:[[4,'Subway: English graffiti, blue seats, narrower aisles; the sealed engine car stops past the platform'],[5,'Subway: car 1 sealed engine, car 5 conductor\'s quarters, car 10 porters and a reward room']],
  ochre:[[10,'Subway'],[11,'Subway: 20 cars, mantaur engineer in the front car']],
  vermillion:[[21,'Subway: an unused "Terminus Direct", 3 passenger cars plus cargo containers'],[22,'Subway "Terminus Direct": 3 passenger cars plus cargo containers, simple throttle-and-brake cab with an apartment for a mantaur engineer; stops only at transit stations']],
@@ -370,7 +370,7 @@ const PEOPLE=[
  {name:'Widget',ch:17,role:'Grease gremlin mechanic at Trainyard E, level 19',at:'Y:E',notes:[[17,'Runs the yard from a tower by the turntable. Points Carl to the Escape Velocity and the employee line, and explains the broken ghoul system.'],[17,'Says the staff are leaving for Yard A.']]},
  {name:'Madison',ch:17,role:'Human staff manager, level 10',at:'S60',notes:[[17,'Tells staff overtime is mandatory, and is benefits manager for the Kravyad and the six station mimics. Admits staff steer customers to 433.'],[18,'Stays at 60 waiting for transit security, or for Rod.'],[21,'Berated by angry dwarves and gremlins at 60.']]},
  {name:'The Kravyad',ch:11,role:'They run the staff portal at 435',at:'R:435',notes:[[11,'Handle employee return with dark magic; the portal affects memory.'],[18,'Madison: not bosses but part of HR, blue six-armed naga types paid by eating a dwarf or two a shift. They hypnotize arriving staff and hold them 8-12 hours, depending on the lines at their station, so staff forget their breaks and don\'t ask for time off.'],[18,'The portal is tied to the Kravyad\'s life.'],[19,'Bautista\'s Kravyad threatens to kill herself.'],[20,'She dies and the portal shuts.']]},
- {name:'Station mimics',ch:17,role:'Six monsters posing as stations, at 433',at:'R:433',notes:[[17,'Madison: six of them, ravenous, which is why staff tell customers to get off at 433.'],[18,'City bosses. Bautista\'s swallows 20 of his group.'],[28,'One is teleported into Trainyard E by accident.'],[30,'Katia: each one fills two stations at once.']]},
+ {name:'Station mimics',ch:17,role:'Six monsters posing as stations, at 433',at:'R:433',notes:[[17,'Madison: six of them, ravenous, which is why staff tell customers to get off at 433.'],[18,'City bosses. Bautista\'s swallows 20 of his group.'],[28,'One is teleported into Trainyard E by accident.'],[30,'Katia: each one fills two stations at once.'],[33,'The one in Yard E is level 90 and has killed over 23,000 crawlers, more than anything else on the floor. The war god Grull splits it in half.']]},
  {name:'Rod',ch:18,role:'CFO of the Iron Tangle, Madison\'s ex-husband',at:'Y:A',notes:[[18,'Madison says Doris stole him. Works at Station A.'],[21,'Nowhere to be found; Carl wonders if he\'s real.']]},
  {name:'Doris',ch:18,role:'Runs Substation B',at:'Y:B',notes:[[18,'In charge of getting rid of the ghouls; saved money by using an extra train instead of a conveyor.']]},
  {name:'Li Jun',ch:3,role:'Human street monk, crawler',at:'C:lijun',notes:[[3,'Ninth on the leaderboard, level 25.'],[21,'Trapped at Vermillion 101 with 1,000+ crawlers.'],[25,'Leads the survivors to station 36.']]},
@@ -403,7 +403,8 @@ const NUMS=[
 var HLNUM=null;
 /* ---------- scene ---------- */
 const stage=document.getElementById('stage');
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});}
+catch(e){document.getElementById('load').textContent='This map is in 3D and needs WebGL, which is off or missing in this browser.';throw e;}
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 stage.prepend(renderer.domElement);
 const css=new CSS2DRenderer({element:document.getElementById('labels')});
@@ -424,7 +425,7 @@ const gate=(obj,ch,until=99)=>{gated.push({obj,ch,until,lay:LAY,own:OWN,gid:GID,
 const pick=[]; // meshes with userData.sel
 const sel={};   // id -> {title,kind,ch,notes,pos(), col}
 const mat=(c,e=0.35,o=1)=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:e,roughness:.5,metalness:.1,transparent:o<1,opacity:o});
-const hitMat=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false});
+const hitMat=new THREE.MeshBasicMaterial({visible:false}); // tap targets: found by a tap, never drawn
 function label(text,cls,pos,ch,until){const d=document.createElement('div');d.className='lbl '+cls;d.textContent=text;const o=new CSS2DObject(d);o.position.copy(pos);root.add(o);gate(o,ch,until);return o;}
 
 /* nodes */
@@ -471,7 +472,7 @@ if(LAYOUT==='swirl'){
  // The Nightmare runs a figure-8 with 436 at the very top (ch4): its two 83s sit either side of the outer lobe,
  // its two 283s either side of the inner lobe, and the 8 crosses between them. Yellow fixes 83a and 283gy;
  // the Tangerine/Plum and Purple/Mauve groups are turned to mirror them.
- {const Y=LINES.find(x=>x.id==='yellow'),sy=SW.yellow.w,a83=SW.yellow.D+sy*swfL('yellow',83);var PHI=a83+30*sy,SY=sy;
+ {const sy=SW.yellow.w,a83=SW.yellow.D+sy*swfL('yellow',83);var PHI=a83+30*sy;
   const turn=(lineId,node,target)=>{const comp=free.find(c=>c.includes(lineId));if(!comp)return;const L=LINES.find(x=>x.id===lineId),now=SW[lineId].D+SW[lineId].w*swfL(lineId,NODES[node].n);for(const id of comp)SW[id].D+=wrap(target-now);};
   turn('tangerine','83c',PHI+30*sy);turn('purple','283mp',PHI+18*sy);
   SPECIAL['436'].pos=pol(8.8,PHI,-12);SPECIAL.switch.pos=pol(10.6,PHI+10*sy,-4);SPECIAL.catwalk.pos=pol(PIT+.2,PHI,-1);}
@@ -523,8 +524,7 @@ function lineFull(L){
 }
 const LMAP={};
 const TG=(curve,...args)=>{const g=new THREE.TubeGeometry(curve,...args);g.userData.spec={pts:curve.points.map(p=>p.clone()),closed:curve.closed,type:curve.curveType,args};return g;};
-const casingMat=()=>new THREE.MeshBasicMaterial({color:0x000000});
-const dotGeo=new THREE.SphereGeometry(1,12,8);
+const dotGeo=new THREE.SphereGeometry(1,10,6); // there are over 3,000 of these, so they stay simple
 // soft neon halo around a line: additive, brightest down the middle of the tube and fading to nothing at its edges
 const glowMat=col=>{const m=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.15,blending:THREE.AdditiveBlending,depthWrite:false});
  // gR (distance from the Abyss) thins the glow in the crowded middle, where every line converges
@@ -582,7 +582,7 @@ for(const[id,s]of Object.entries(SPECIAL)){const o=addPoint(id,s.pos,.6,'#ffb000
 const yardAng=L=>-60+('ABCDEFGHIJKLMNOPQ'.indexOf(L)-4)*21.18;
 const yardPos=L=>pol(YR,yardAng(L),-2);
 LAY='emp';OWN='homeward';
-const empIds=EMP.map(([n,name,note])=>{const id='emp:'+n;NODES[id]={n,d:-60+(n===50?1.5:0),y:-3};addPoint(id,nodePos(id),.3,'#9aa4b4',17,{title:'Station '+name+' (employee line, Yard E)',kind:'Station',ch:n>18?18:17,notes:[[n>18?18:17,note]]},name,'minor');return id;});
+EMP.forEach(([n,name,note])=>{const id='emp:'+n;NODES[id]={n,d:-60+(n===50?1.5:0),y:-3};addPoint(id,nodePos(id),.3,'#9aa4b4',17,{title:'Station '+name+' (employee line, Yard E)',kind:'Station',ch:n>18?18:17,notes:[[n>18?18:17,note]]},name,'minor');return id;});
 const EMPN=['emp:11','S12E','emp:13','emp:17','emp:18','S24E','S36E','S41E','S48E','emp:50','emp:58','S59E','S60'];
 const empPts=[yardPos('E'),pol(53,-60,-2.6),...EMPN.map(nodePos)];
 let empCurve;
@@ -767,7 +767,7 @@ let needs=true;const inval=()=>{needs=true;};
 const crewAt=C=>{if(C.party){const k=lastIdx(CH);if(!apartI(k))return [];let a=k;while(a>0&&apartI(a-1))a--;return C.wps.slice(Math.max(0,a-1),k+1);}
  const w=C.wps.filter(w=>w[0]<=CH);return (C.end&&CH>C.end)?[]:w;};
 function apply(){
- chI.value=CH;chO.textContent=chName(CH);
+ chI.value=CH;chO.textContent=chName(CH);chI.setAttribute('aria-valuetext',chName(CH));
  try{if(!(PL&&PL.on))localStorage.setItem('tangle-ch2',CH);}catch(e){}
  for(const g of gated){const isG=g.gid||(g.own&&GUESS['L:'+g.own]);const v=CH>=g.ch&&CH<=g.until&&VIEW[g.lay]!==0&&(g.lay!=='km'||!!VIEW.scaled)&&!(g.own&&hiddenLines.has(g.own))&&!(isG&&!VIEW.guess);
   if(g.vis!==v){g.obj.visible=v;g.vis=v;}}
@@ -827,8 +827,7 @@ function factsHTML(notes){const shown=notes.filter(n=>n[0]<=CH).sort((a,b)=>a[0]
 // how a place's position was found: the pill on every card, as on the flat maps
 const GUESSCH={'C:baut':16}; // a guess that says too much before this chapter
 const guessOf=id=>GUESS[id]&&CH>=(GUESSCH[id]||1)?GUESS[id]:'';
-const STAIR=[12,24,36,48,72];
-function whyOf(id){const g=guessOf(id),k=id[0];if(g)return['g',g,/^(L:|C:|stop:)/.test(id)?'A guess':''];
+function whyOf(id){const g=guessOf(id);if(g)return['g',g,/^(L:|C:|stop:)/.test(id)?'A guess':''];
  if(id.startsWith('L:')){if(id==='L:homeward')return['b','Its stations are listed from the train. The curve is schematic.'];return NAMED.some(n=>'L:'+n.id===id)?[id==='L:nightmare'?'b':'w',id==='L:nightmare'?'Its stops are listed on a sign, in this order.':'It runs through the stops the book gives. The rest of the loop is a guess.']:['w','It crosses other lines at the stations the book names. The curve between them is schematic.'];}
  if(id.startsWith('C:'))return['b','Their last known station.'];
  if(id.startsWith('D:'))return['w','Every colored line has this number.'];
@@ -852,14 +851,14 @@ function render(){
  }else if(tab==='story'){
   const who=crewObjs.filter(o=>crewAt(o.C).length).map(o=>{const w=crewAt(o.C);return '<div class="dot" style="background:'+o.C.col+'"></div><div><b>'+esc(o.C.id==='carl'?partyName(apartAt(CH)):o.C.name)+'</b>: '+esc(w[w.length-1][2])+'</div>';}).join('');
   const ev=EVENTS.filter(e=>e[0]<=CH).reverse();
-  pane.innerHTML=newBox()+'<p style="margin:12px 0 6px"><button data-play class="playbtn">Play the routes on the map</button></p><h3>Where everyone is at '+chName(CH)+'</h3><div class="who">'+who+'</div><h3>The story so far</h3><ul class="facts">'+ev.map(e=>factLi(e[0],e[1],e[2]?' class="go" data-f="'+esc(e[2])+'"':'')).join('')+'</ul>'+notesList()+'<p class="src">Paraphrased from The Dungeon Anarchist\'s Cookbook, book 3. An unofficial fan project.</p>';
+  pane.innerHTML=newBox()+'<p style="margin:12px 0 6px"><button data-play class="playbtn">Play the routes on the map</button></p><h3>Where everyone is at '+chName(CH)+'</h3><div class="who">'+who+'</div><h3>The story so far</h3><ul class="facts">'+ev.map(e=>factLi(e[0],e[1],e[2]?' class="go" tabindex="0" data-f="'+esc(e[2])+'"':'')).join('')+'</ul>'+notesList()+'<p class="src">Paraphrased from The Dungeon Anarchist\'s Cookbook, book 3. An unofficial fan project.</p>';
  }else if(tab==='rules'){
   const BAD={pay:['Adds up','#5b2a86'],odd:['Does not add up','#a8044f'],gap:['Never explained','#5a544c']};
   const cs=CONT.filter(c=>c[0]<=CH).sort((a,b)=>a[0]-b[0]),ch=CONT.length-cs.length;
   const ns=NUMS.filter(x=>x.ch<=CH),nh=NUMS.length-ns.length;
   pane.innerHTML='<h2>How the floor works</h2>'+factsHTML(RULES)+
    '<h3>Station numbers</h3><p class="kind">The same on every colored line. Tap one to light it up on the map.</p><ul class="facts nums">'+
-   ns.map(x=>{const t=x.notes.filter(n=>n[0]<=CH).map(n=>n[1]).join(' ');return '<li class="go'+(HLNUM===x.k?' on':'')+'" data-num="'+x.k+'"><span class="nb">'+esc(x.lab)+'</span><span>'+(x.notes.some(n=>isNew(n[0]))?'<i class="nwb">New</i>':'')+esc(t)+'</span></li>';}).join('')+'</ul>'+
+   ns.map(x=>{const t=x.notes.filter(n=>n[0]<=CH).map(n=>n[1]).join(' ');return '<li class="go'+(HLNUM===x.k?' on':'')+'" tabindex="0" data-num="'+x.k+'"><span class="nb">'+esc(x.lab)+'</span><span>'+(x.notes.some(n=>isNew(n[0]))?'<i class="nwb">New</i>':'')+esc(t)+'</span></li>';}).join('')+'</ul>'+
    (HLNUM?'<p><button data-numclear>Clear highlight</button></p>':'')+(nh?'<p class="hid">'+nh+' more unlock in later chapters</p>':'')+
    '<h3>Does it all fit?</h3><ul class="facts">'+cs.map(c=>factLi(c[0],c[2],'','<span class="badge" style="background:'+BAD[c[1]][1]+'">'+BAD[c[1]][0]+'</span>')).join('')+'</ul>'+
    (cs.length?'':'<p class="hid">Nothing to flag yet.</p>')+(ch?'<p class="hid">'+ch+' more unlock in later chapters</p>':'')+
@@ -869,7 +868,7 @@ function render(){
   const row=id=>'<button class="prow" data-f="'+id+'"><span class="ic">'+glyphSvg(markOf(id),24)+'</span><span>'+esc(sel[id].title)+'</span><span class="chp">'+chName(sel[id].ch)+'</span></button>';
   const ids=Object.keys(sel).filter(id=>!/^(L:|C:|D:)/.test(id)&&hasMark(id)&&vis(id)).sort((a,b)=>sel[a].ch-sel[b].ch);
   pane.innerHTML='<input id="q" class="q" type="search" autocomplete="off" placeholder="Find a station: 83" value="'+esc(Q)+'"><ul class="facts" id="qr"></ul><div class="seg" style="margin-top:12px"><button data-pl="0" aria-pressed="'+!PLINES+'">Stations</button><button data-pl="1" aria-pressed="'+PLINES+'">Lines</button></div>'+(PLINES?
-   '<h3>'+rows.length+' lines known at '+chName(CH)+'</h3><div class="row2"><button data-all="1">Show all</button><button data-all="0">Hide all</button></div>'+rows.map(r=>'<div class="keyrow"><input type="checkbox" data-hl="'+r[0]+'"'+(hiddenLines.has(r[0])?'':' checked')+' aria-label="Show '+esc(r[2])+'"><span class="sw" style="background:'+r[1]+'"></span><span class="nm" data-f="L:'+r[0]+'">'+esc(r[2])+'</span><span class="chp">'+chName(r[4])+'</span><small class="ty">'+esc(typeAt(r[0]))+'</small></div>').join('')+'<p class="src">Tick boxes hide or show a line. Tap a name to select it and fade the rest.</p>'
+   '<h3>'+rows.length+' lines known at '+chName(CH)+'</h3><div class="row2"><button data-all="1">Show all</button><button data-all="0">Hide all</button></div>'+rows.map(r=>'<div class="keyrow"><input type="checkbox" data-hl="'+r[0]+'"'+(hiddenLines.has(r[0])?'':' checked')+' aria-label="Show '+esc(r[2])+'"><span class="sw" style="background:'+r[1]+'"></span><span class="nm" tabindex="0" role="button" data-f="L:'+r[0]+'">'+esc(r[2])+'</span><span class="chp">'+chName(r[4])+'</span><small class="ty">'+esc(typeAt(r[0]))+'</small></div>').join('')+'<p class="src">Tick boxes hide or show a line. Tap a name to select it and fade the rest.</p>'
    :[...GROUPS,['The pit',['pit']]].map(([t,ks])=>{const l=ids.filter(id=>ks.includes(markOf(id)));return l.length?'<h3>'+t+'</h3>'+l.map(row).join(''):'';}).join(''));
   renderQ();
  }else if(tab==='people'){
@@ -891,11 +890,11 @@ function newBox(){const lo=NEWFROM+1;if(lo>CH)return '';const lab=lo===CH?chName
  for(const r of RULES)if(isNew(r[0]))nn++;for(const c of CONT)if(isNew(c[0]))nn++;
  return '<div class="newbox"><b>New in '+lab+'</b><span>'+items.length+' new on the map, '+nn+' new note'+(nn===1?'':'s')+'</span>'+(items.length?'<div class="chips">'+items.slice(0,24).map(([id,x])=>'<button class="chip" data-f="'+esc(id)+'">'+esc(x.title)+'</button>').join('')+'</div>':'<p class="kind">Nothing new appears on the map this time; check the notes marked New.</p>')+'</div>';}
 function notesList(){const ids=Object.keys(UNOTES).filter(id=>UNOTES[id]&&sel[id]&&vis(id));if(!ids.length)return '';
- return '<h3>Your notes</h3><ul class="facts">'+ids.map(id=>'<li class="go" data-f="'+esc(id)+'"><b class="ub">Note</b>'+esc(sel[id].title)+': '+esc(UNOTES[id])+'</li>').join('')+'</ul><p><button data-copyn>Copy all notes</button></p>';}
+ return '<h3>Your notes</h3><ul class="facts">'+ids.map(id=>'<li class="go" tabindex="0" data-f="'+esc(id)+'"><b class="ub">Note</b>'+esc(sel[id].title)+': '+esc(UNOTES[id])+'</li>').join('')+'</ul><p><button data-copyn>Copy all notes</button></p>';}
 function renderQ(){const el=document.getElementById('qr');if(!el)return;const q=Q.trim().toLowerCase();if(!q){el.innerHTML='';return;}
  const out=Object.entries(sel).filter(([id,s])=>!id.startsWith('D:')&&s.ch<=CH&&!/^(L:|C:)/.test(id)&&(s.title.toLowerCase().includes(q))).slice(0,25).map(([id,s])=>[id,s.title]);
  const n=+q;if(Number.isInteger(n)&&(n%5===0||[12,24,36,48,72,433,435].includes(n))&&n>=12&&n<=435)for(const L of LINES)if(L.ch<=CH&&!hiddenLines.has(L.id)){const id=dotSel(L.id,n);if(sel[id].ch<=CH)out.push([id,sel[id].title]);}
- el.innerHTML=out.length?out.map(([id,t])=>'<li class="go" data-f="'+esc(id)+'">'+esc(t)+'</li>').join(''):'<li>No match yet at '+chName(CH)+'.</li>';}
+ el.innerHTML=out.length?out.map(([id,t])=>'<li class="go" tabindex="0" data-f="'+esc(id)+'">'+esc(t)+'</li>').join(''):'<li>No match yet at '+chName(CH)+'.</li>';}
 pane.addEventListener('input',e=>{if(e.target.id==='q'){Q=e.target.value;renderQ();}else if(e.target.id==='un'&&current){const v=e.target.value;if(v.trim())UNOTES[current]=v;else delete UNOTES[current];saveNotes();syncNotes();}});
 pane.addEventListener('change',e=>{const t=e.target;
  if(t.dataset.v){VIEW[t.dataset.v]=t.checked?1:0;}
@@ -914,6 +913,7 @@ pane.addEventListener('click',e=>{const t=e.target;
  if(t.dataset.numclear!==undefined){HLNUM=null;refreshHL();render();return;}
  const nr=t.closest('[data-num]');if(nr){HLNUM=HLNUM===nr.dataset.num?null:nr.dataset.num;refreshHL(true);render();return;}});
 pane.addEventListener('click',e=>{const t=e.target.closest('[data-f]');if(!t)return;const f=t.dataset.f;if(sel[f]){select(f);}else{fly(ref(f));}});
+pane.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[tabindex]'))e.target.click();});
 for(const b of document.querySelectorAll('.tabs button'))b.addEventListener('click',()=>{tab=b.id.slice(2);render();});
 const setCh=v=>{v=Math.max(1,Math.min(35,v));if(v===CH)return;NEWFROM=v>CH?CH:v-1;CH=v;apply();startPulse();};
 chI.addEventListener('input',()=>setCh(+chI.value));
@@ -980,7 +980,8 @@ renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clie
  const r=renderer.domElement.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,camera);
  const hits=ray.intersectObjects(pick,false).filter(h=>{let o=h.object;while(o){if(!o.visible||o.userData.off)return false;o=o.parent;}return true;});
  if(!hits.length)return;
- const rank=id=>id.startsWith('C:')?0:id.startsWith('L:')||id.startsWith('R:')||id==='abyss'?2:1;
+ // crews first, then stations and the small dots (which have no id of their own yet), then whole lines
+ const rank=id=>!id?1:id.startsWith('C:')?0:id.startsWith('L:')||id.startsWith('R:')||id==='abyss'?2:1;
  hits.sort((a,b)=>rank(a.object.userData.sel)-rank(b.object.userData.sel)||a.distance-b.distance);
  const h0=hits[0];
  if(h0.object.userData.dots){const{line,ns}=h0.object.userData.dots;select(dotSel(line,ns[h0.instanceId]));}else select(h0.object.userData.sel);
@@ -1031,7 +1032,6 @@ const CAP=['Floor 4 begins on a moving train: Red line, car 20, just past statio
 'A portal cart hung over the hole at station 36.',
 'Showdown with the mimic in Trainyard E.',
 'Back up the employee line to 36, and down the stairs.'];
-const CW=CREW[0].wps;
 const nOf=r=>{if(NODES[r])return NODES[r].n;if(typeof r==='string'&&r.includes('@')){const n=+r.split('@')[1];return isNaN(n)?null:n;}return null;};
 const nearT=(c,p)=>{let bt=0,bd=1e9;for(let i=0;i<=400;i++){const t=i/400,d=c.getPointAt(t).distanceToSquared(p);if(d<bd){bd=d;bt=t;}}return bt;};
 const lineOfRef=r=>typeof r==='string'&&r.includes('@')?r.split('@')[0]:null;
@@ -1178,7 +1178,7 @@ function declutter(){const box=stage.getBoundingClientRect(),pins=[],kept=[...do
  for(const el of document.querySelectorAll('#labels .lbl.line.under,#labels .lbl.ring.under'))el.classList.remove('under');}
 function tick(t){
  const playing=playTick(t),fading=fadeStep(t);
- if(anim){const k=Math.min(1,(t-anim.t0)/700),e=k<.5?2*k*k:1-(-2*k+2)**2/2;controls.target.lerpVectors(anim.a,anim.b,e);camera.position.lerpVectors(anim.ca,anim.cb,e);if(k>=1)anim=null;needs=true;}
+ if(anim){const k=still?1:Math.min(1,(t-anim.t0)/700),e=k<.5?2*k*k:1-(-2*k+2)**2/2;controls.target.lerpVectors(anim.a,anim.b,e);camera.position.lerpVectors(anim.ca,anim.cb,e);if(k>=1)anim=null;needs=true;}
  const moved=controls.update();
  const pulsing=pulseStep(t);
  if(playing&&!still)for(const o of ctrlObjs()){{const y=2.6+Math.sin(t/300+o.C.id.length)*.35;o.head.position.y=y;o.rim.position.y=y;}o.ring.scale.setScalar(1+.14*Math.sin(t/260+o.C.id.length));}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-apkW6D1e1s4Zsy4ehImBeM4g9HrzIKUPl7bLmBP8ZcQ=' 'sha256-hAL/1tR33F9SkN2MGEQAsVUAe7wukWpeo3VofC5Z67s='; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="Spoiler-gated map of the Great Race, floor 7 of the World Dungeon, from the epilogue of Dungeon Crawler Carl book 5.">
@@ -45,7 +45,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 button{font:700 15px/1 Overpass,sans-serif;color:var(--ink);background:#111;border:1px solid #3a3530;border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer;transition:border-color .15s,color .15s}
 button:hover{border-color:var(--yel);color:var(--yel)}
 #chm,#chp{font:400 20px/1 Bowlby,Impact,sans-serif;color:var(--yel)}
-button:focus-visible,input:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+button:focus-visible,input:focus-visible,.pane [tabindex]:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
 main{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
 #stage{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse 55% 45% at 50% 55%,#2a0c06 0,#0d0604 55%,#000 100%)}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none}
@@ -164,7 +164,6 @@ aside{background:var(--bg2);border-left:3px solid var(--red);display:grid;grid-t
 @keyframes nwp{from{box-shadow:0 0 0 0 rgba(255,212,0,0)}to{box-shadow:0 0 0 5px rgba(255,212,0,.8)}}
 @media(prefers-reduced-motion:reduce){.lbl.nw{animation:none;outline:3px solid var(--yel)}}
 .lbl.gs{border-style:dashed!important}.lbl.line.gs{opacity:.75;font-style:italic}
-.gsi b{background:#7a5a00!important}
 .lbl.unote{background:var(--yel);color:#000;border:0;font:400 11px/1 Bowlby,Impact,sans-serif;padding:3px 6px 2px;margin-top:-40px}
 #stage.lab4 .lbl.unote{display:none!important}
 textarea#un{width:100%;box-sizing:border-box;font:400 16px/1.4 Overpass,sans-serif;color:var(--ink);background:#111;border:1px solid #3a3530;border-radius:10px;padding:8px 10px;resize:vertical}
@@ -250,7 +249,6 @@ button.sm{min-height:36px;padding:2px 12px;font-size:14px;margin:6px 0 2px}
 .plan .f{fill:#3a342b;stroke:#6b6250}.plan .warm{fill:#a8541c}.plan .door{fill:var(--yel)}.plan .door.x{fill:#ff2f92}
 .plan .dash{fill:none;stroke:#8a8069;stroke-dasharray:3 3}.plan .glass{fill:#8fb9cc}
 .plan .field{fill:rgba(255,47,146,.22);stroke:#ff2f92;stroke-width:2}.plan .down{fill:#fff}.plan .gt{fill:#9fc6ff}
-.facts li.go:focus-visible{outline:2px solid var(--yel)}
 .plan .patch,.plan .patch2{fill:#1b1916;stroke:none}.plan .patch2{fill:#3a2148}.plan .ringo{stroke-width:2}
 .plan .vine{fill:#2f6b34;stroke:#8fd07a;stroke-width:1.5}.plan .vine2{stroke:#4f9a4a;stroke-width:3}
 .plan .stair{stroke:var(--yel);stroke-width:3}.plan .beam{stroke:#e8a020;stroke-width:1.5}.plan .gem{fill:#ffb52e;stroke:#fff}
@@ -289,14 +287,14 @@ header::before{background:linear-gradient(100deg,rgba(248,240,50,.1),#f8f032);wi
   <div class="ctrl">
     <label for="ch">Read up to</label>
     <button id="chm" aria-label="Previous chapter">-</button>
-    <input id="ch" type="range" min="1" max="8" step="1" value="1">
+    <input id="ch" type="range" min="1" max="1" step="1" value="1">
     <button id="chp" aria-label="Next chapter">+</button>
     <output id="cho" for="ch">Ch 1</output>
   </div>
 </header>
 <main>
   <div id="stage">
-    <svg id="map" aria-label="Floor 7 map. Every place on it is also listed in the Places tab."><g id="world"></g><g id="marks"></g></svg>
+    <svg id="map" role="img" aria-label="Floor 7 map. Every place on it is also listed in the Places tab."><g id="world"></g><g id="marks"></g></svg>
     <div class="tools">
       <button id="bCarl" title="Centre on Carl and Donut">Carl</button>
       <button id="bReset" title="Reset view">Reset</button>
@@ -305,13 +303,13 @@ header::before{background:linear-gradient(100deg,rgba(248,240,50,.1),#f8f032);wi
     <div class="note">North is up. Drag, scroll or pinch, and tap anything.</div>
   </div>
   <aside>
-    <div class="tabs" role="tablist">
-      <button role="tab" id="t-story" aria-selected="true">Story</button>
-      <button role="tab" id="t-info" aria-selected="false">Info</button>
-      <button role="tab" id="t-places" aria-selected="false">Places</button>
-      <button role="tab" id="t-rules" aria-selected="false">Rules</button>
+    <div class="tabs" role="tablist" aria-label="About the floor">
+      <button role="tab" id="t-story" aria-controls="pane" aria-selected="true">Story</button>
+      <button role="tab" id="t-info" aria-controls="pane" aria-selected="false">Info</button>
+      <button role="tab" id="t-places" aria-controls="pane" aria-selected="false">Places</button>
+      <button role="tab" id="t-rules" aria-controls="pane" aria-selected="false">Rules</button>
     </div>
-    <div class="pane" id="pane"></div>
+    <div class="pane" id="pane" role="tabpanel"></div>
   </aside>
 </main>
 
@@ -350,6 +348,25 @@ const GL = {
   pit: '<circle r="9.5" fill="#3a0d04" stroke="#000" stroke-width="2"/><circle r="6.6" fill="#ff5a1f"/><circle r="3" fill="#ffd23a"/>',
   me: '<circle r="7" fill="#fff"/><circle r="5" fill="#efc443" stroke="#000" stroke-width="1.5"/>',
 };
+/* Drawing helpers for the flat maps' data files. build.py puts this in front of src/floor-N.js. */
+const D = Math.PI / 180;
+const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647; // random numbers from a fixed seed, so nothing ever changes
+const at = (deg, r, o = [0, 0]) => [o[0] + r * Math.sin(deg * D), o[1] + r * Math.cos(deg * D)]; // a compass bearing and a distance
+const blob = (x, y, rx, ry, s, n = 30) => { // a wobbly outline
+  const q = rnd(s * 977), o = q() * 6;
+  return Array.from({ length: n }, (_, i) => { const a = i / n * 2 * Math.PI, k = .93 + .07 * Math.sin(3 * a + o) + (q() - .5) * .08; return [x + k * rx * Math.cos(a), y + k * ry * Math.sin(a)]; });
+};
+// SVG paths from map units: U is how many pixels a unit is, n how many decimals to keep
+const pen = (U, n = 1) => {
+  const P2 = (x, y) => `${(x * U).toFixed(n)} ${(-y * U).toFixed(n)}`, poly = (a, close) => 'M' + a.map(p => P2(...p)).join('L') + (close ? 'z' : '');
+  const bx = (x0, y0, x1, y1) => poly([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], true); // by its corners
+  return {
+    P2, poly, bx,
+    rect: (x, y, w, h) => bx(x - w / 2, y - h / 2, x + w / 2, y + h / 2), // by its middle
+    disc: (x, y, r) => `M${P2(x - r, y)}a${r * U} ${r * U} 0 1 0 ${2 * r * U} 0a${r * U} ${r * U} 0 1 0 ${-2 * r * U} 0z`,
+    curve: a => { let d = 'M' + P2(...a[0]); for (let i = 0; i < a.length - 1; i++) { const p = a[i - 1] || a[i], q = a[i], r = a[i + 1], s = a[i + 2] || r; d += `C${P2(q[0] + (r[0] - p[0]) / 6, q[1] + (r[1] - p[1]) / 6)} ${P2(r[0] - (s[0] - q[0]) / 6, r[1] - (s[1] - q[1]) / 6)} ${P2(...r)}`; } return d; }, // smooth, through every point
+  };
+};
 /* Floor 7, the Great Race: the data. src/flat-map.js is the app that draws it.
    The floor only exists in the epilogue of book 5, and it is over in minutes. So the slider steps through the clues in the
    book and then through the epilogue in three parts (MAP.names), with one last step for what book 6 adds, and every fact is a [step, text] pair.
@@ -357,9 +374,8 @@ const GL = {
    east: side(x, height above the lowest room). The book gives the size of one room, the four-foot step between rooms and the
    order of things. How wide the corkscrew is and how many rooms are in a turn are guesses.
    conf: b = the book says where, w = worked out from the book's directions, g = a guess. */
-const UU = 6, SX = 230, RAD = 24, TURN = 24, STEP = 1.22, CLUE = 1, SEEN = 6, RULED = 7, GONE = 8;
-const P2 = (x, y) => `${(x * UU).toFixed(1)} ${(-y * UU).toFixed(1)}`, side = (x, h, big) => [SX + x, h, big];
-const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const UU = 6, SX = 230, RAD = 24, TURN = 24, STEP = 1.22, SEEN = 6, RULED = 7, GONE = 8;
+const { P2 } = pen(UU), side = (x, h, big) => [SX + x, h, big];
 const ang = i => (-90 - i * 360 / TURN) * Math.PI / 180, ring = (i, r = RAD) => [r * Math.cos(ang(i)), r * Math.sin(ang(i))]; // room 0 is at the south, and the next is to its right as you face out
 const spot = i => { const [x] = ring(i); return side(x, i * STEP + 1.3); };
 
@@ -394,7 +410,7 @@ const PLACES = [
   { id: 'chu', kind: 'sign', x: ring(0, RAD + 12)[0], y: ring(0, RAD + 12)[1], ch: 6, big: 1, also: [side(3, -9)], lab: [[6, 'The first tunnel'], [7, 'Starting chute']], conf: 'b', why: [[6, 'Just past the bars, round, and curving down into the dark like a waterslide.']], f: 16, notes: [
     [7, 'Each room was going to slide to the chute in turn and tip its crawlers in, lowest first.']] },
   { id: 'por', kind: 'down', x: 0, y: 5, ch: 6, big: 1, also: [side(0, 16, 1)], lab: [[6, 'Portals to floor 8']], conf: 'b', why: [[6, 'Straight up and down the middle of the corkscrew, right behind the back wall.']], f: 16, notes: [
-    [6, 'Hundreds of stairwells with no stairs: glowing balls on a line, like beads, too bright to look at. You can walk into one from any side.'],
+    [6, 'Stairwells with no stairs: glowing balls on a line, one above another like beads, too bright to look at. You can walk into one from any side.'],
     [7, 'Getting to them was supposed to mean going all the way round through the maze.'],
     [8, 'Every crawler on the floor is sucked in at once.']] },
   { id: 'maz', kind: 'sign', x: NODES[19][0], y: NODES[19][1], ch: 7, big: 1, also: [[...NODES[33], 1]], lab: [[7, 'The maze']], conf: 'g', why: [[7, 'Somewhere past the chute. Nobody ever saw it, so its shape here is invented.']], f: 26, notes: [
@@ -427,16 +443,17 @@ const RULES = [
   [1, 'Going down in the last six hours of floor 6 gives no head start, but does give a good starting place. Go too early and you start at the back.'],
   [2, 'The Great Race was thrown together in a hurry with the Valtay\'s money. There will be no more hints.'],
   [3, 'Two sponsor gifts meant for Donut, a little hammer and a metal stick, are each marked with a seven. They are enchanted, and do nothing.'],
-  [3, 'The stick is named after someone called Cascadia. The only one with any link to the crawl works for the showrunners.'],
+  [3, 'The stick is named after someone called Cascadia. Mordecai knows of several, and just one has any link to the crawl.'],
   [4, 'The masquerade\'s prize counter had one seventh floor boon, Pole Position, for thirty hunter hands. Prepotente bought it at once.'],
   [6, 'The floor is due to last twenty days.'],
-  [6, 'Cascadia is the voice of the daily announcements, and this floor is her work.'],
+  [6, 'Cascadia is the voice of the daily announcements.'],
   [6, 'It is all built like one of those glass drops that survives a hammer but explodes if you snap its tail.'],
   [6, 'It is based on a fairy tale about a boy in a maze whose tunnels seal behind him. He dies, a god revives him, and he starts again.'],
   [6, 'Prepotente read the tale in the description of his mother\'s boots. It was five times longer than it needed to be.'],
   [7, 'A path closes for a while once ten crawlers or one party have been through. A zero tube closes for good.'],
   [7, 'Some paths have sums or puzzles in them.'],
   [7, 'The portals do the pulling. It drags everyone through the tubes.'],
+  [8, 'Cascadia breaks into the rules to beg him to stop. This floor was her own work.'],
   [9, 'The engineers get some of the blame. They copied the tale so closely that the same trick broke it. The boy in the story needed thousands of years to find it.'],
   [9, 'Donut\'s new class for the race was Viper Queen, which she had for a few minutes. She keeps the poison spit.'],
   [9, 'Mordecai was a slime while the floor was open, all ten minutes of it.'],
@@ -498,7 +515,8 @@ const MAP = {
   },
 };
 /* The app behind the flat maps. Each src/floor-N.js defines HOODS, PLACES, STORY, RULES, CHECKS, ROUTE, PLANS and
-   MAP (settings, views and any drawing of its own); build.py puts that file and kinds.js (the markers) in front of this one. Plain SVG, no libraries.
+   MAP (settings, views and any drawing of its own); build.py puts kinds.js (the markers), draw.js (drawing helpers) and that file in front of this one. Plain SVG, no libraries.
+   MAP.me(chapter), if there is one, names Carl's marker for the chapters where Donut is not with him.
    A place can have a second marker (also: [[x, y, big]]) for a second view, and a list of positions by chapter if it travels (move: [[ch, x, y]], where also can add [x, y, big, from, to]). A hood can have its own outline (shape) instead of a rectangle.
    Its marker comes off the map from chapter gone, and the card stays in the list. Every fact is a [chapter, text] pair. conf: b = the book says where, w = worked out, g = a guess in the right area. */
 
@@ -531,32 +549,35 @@ function maze(seed, n = 9, U = 100) {
   }
   return d;
 }
-const MAZE = Object.fromEntries(HOODS.map((h, i) => [h.id, maze(4242 + i * 977)]));
-
+const MAZE = Object.fromEntries(HOODS.map((h, i) => [h.id, h.shape || h.tex !== undefined ? '' : maze(4242 + i * 977)]));
+let drawn = ''; // the map on screen, so it is only parsed again when a chapter changes it
 
 function draw() {
   const { line } = geo, over = MAP.over(CH, geo);
   let h = '';
   HOODS.forEach(n => { if (n.ch > CH) return; const id = 'h:' + n.id;
-    if (n.shape) { h += `<g class="hood${SEL === id ? ' on' : ''}" data-id="${id}"><path class="sh" style="fill:${n.col}" d="${n.shape}"/></g>`; return; }
-    h += `<g class="hood${n.conf === 'g' ? ' gs' : ''}${SEL === id ? ' on' : ''}" data-id="${id}" transform="translate(${n.x * U} ${-(n.y + (n.h || 1)) * U})"><rect x="3.5" y="3.5" width="${(n.w || 1) * U - 7}" height="${(n.h || 1) * U - 7}" fill="${n.col}"/>${n.tex === undefined ? `<path d="${MAZE[n.id]}"/>` : n.tex}</g>`; });
+    if (n.shape) { h += `<g class="hood" data-id="${id}"><path class="sh" style="fill:${n.col}" d="${n.shape}"/></g>`; return; }
+    h += `<g class="hood${n.conf === 'g' ? ' gs' : ''}" data-id="${id}" transform="translate(${n.x * U} ${-(n.y + (n.h || 1)) * U})"><rect x="3.5" y="3.5" width="${(n.w || 1) * U - 7}" height="${(n.h || 1) * U - 7}" fill="${n.col}"/>${n.tex === undefined ? `<path d="${MAZE[n.id]}"/>` : n.tex}</g>`; });
   let r = ''; const segs = ROUTE.filter(s => s[0] <= CH), now = segs.length ? segs[segs.length - 1][0] : 0;
   segs.forEach(s => s.slice(1).forEach(a => { if (a.length > 1) r += `<path class="rt${s[0] === now ? ' now' : ''}" d="${line(a)}"/>`; }));
-  world.innerHTML = MAP.under(CH, geo) + h + over + r;
+  const all = MAP.under(CH, geo) + h + over + r; if (all !== drawn) world.innerHTML = drawn = all;
+  world.querySelectorAll('.hood').forEach(g => g.classList.toggle('on', g.dataset.id === SEL));
   // markers and labels keep their size on screen
   const m = [], add = (id, x, y, html, label, o = {}) => m.push({ id, x: x * U, y: -y * U, html, label, ...o });
   MAP.labels(CH).forEach(([x, y, t, side, min]) => add('', x, y, '', t, { cls: 'area', pr: 5, side, min }));
   HOODS.forEach(n => { if (n.ch <= CH) for (const [x, y] of n.at || [[n.x + (n.w || 1) / 2, n.y + (n.h || 1) - .13 * 100 / U]]) add('h:' + n.id, x, y, '', nameOf(n) + (n.conf === 'g' ? ' ?' : ''), { cls: 'hl', pr: 6 }); });
   PLACES.forEach(p => { if (p.ch <= CH && !(CH >= p.gone)) for (const [x, y, big] of [[p.x, p.y, p.big], ...alsoOf(p)]) add('p:' + p.id, x, y, GL[kindOf(p)], nameOf(p) + (p.conf === 'g' ? ' ?' : ''), { pr: big ? 7 : 3, nw: p.ch === CH }); });
-  if (segs.length) { for (const e2 of segs[segs.length - 1].slice(1)) { const q = e2[e2.length - 1]; add('', q[0], q[1], GL.me, 'Carl & Donut', { cls: 'me', pr: 8, me: 1 }); } }
-  else if (CH === 1) add('', PLACES[0].x + .02, PLACES[0].y - .02, GL.me, 'Carl & Donut', { cls: 'me', pr: 8, me: 1 });
+  const me = MAP.me ? MAP.me(CH) : 'Carl & Donut';
+  if (segs.length) { for (const e2 of segs[segs.length - 1].slice(1)) { const q = e2[e2.length - 1]; add('', q[0], q[1], GL.me, me, { cls: 'me', pr: 8, me: 1 }); } }
+  else if (CH === 1) add('', PLACES[0].x + .02, PLACES[0].y - .02, GL.me, me, { cls: 'me', pr: 8, me: 1 });
   const L = $('marks'); L.innerHTML = '';
   MARKS = m.map(o => {
     const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'mk ' + (o.cls || '') + (o.nw ? ' nw' : '') + (SEL && o.id === SEL ? ' on' : '')); if (o.id) g.dataset.id = o.id;
     const w = o.label.length * (o.cls === 'hl' || o.cls === 'me' ? 7.9 : 6.7) + 12;
-    g.innerHTML = (o.html ? `<circle class="hit" r="20"/><g class="gl">${o.html}</g>` : '') + `<g class="tx"><rect x="0" y="-10" width="${w}" height="19" rx="4"/><text y="4.2" x="${w / 2}" text-anchor="middle">${o.label.replace('&', '&amp;')}</text></g>`;
-    L.appendChild(g); return { ...o, g, t: g.querySelector('.tx'), w };
+    g.innerHTML = (o.html ? `<circle class="hit" r="20"/><g class="gl">${o.html}</g>` : '') + `<g class="tx"><rect x="0" y="-10" width="${w}" height="19" rx="4"/><text y="4.2" x="${w / 2}" text-anchor="middle">${o.label.replaceAll('&', '&amp;')}</text></g>`;
+    L.appendChild(g); return { ...o, g, t: g.querySelector('.tx'), gl: g.querySelector('.gl'), w };
   });
+  $('bCarl').hidden = !m.some(o => o.me); // some chapters only talk about the floor
   place();
 }
 let MARKS = [];
@@ -570,7 +591,7 @@ function place() { // pan and zoom, then give each label the first free side; la
   const tiny = view.k < (MAP.tiny || 0); // zoomed out past the floor itself: keep only the bubbles and Carl
   for (const o of MARKS) { const own = byId[o.id] || {}; o.off = !o.me && o.cls !== 'area' && (tiny && !own.out || view.k < (own.min || 0)); o.g.style.display = o.off ? 'none' : ''; if (o.off) continue; o.sx = view.x + o.x * view.k; o.sy = view.y + o.y * view.k; 
     const s = far && o.pr < 7 && o.html && o.id !== SEL ? .62 : far ? .85 : 1; o.g.setAttribute('transform', `translate(${o.sx.toFixed(1)} ${o.sy.toFixed(1)})`);
-    const gl = o.g.querySelector('.gl'); if (gl) gl.setAttribute('transform', `scale(${s})`); o.r = o.html ? 11 * s : 0;
+    if (o.gl) o.gl.setAttribute('transform', `scale(${s})`); o.r = o.html ? 11 * s : 0;
     if (o.html && o.sx > -20 && o.sy > -20 && o.sx < W + 20 && o.sy < H + 20) used.push([o.sx - o.r + 2, o.sy - o.r + 2, o.sx + o.r - 2, o.sy + o.r - 2]); }
   const order = [...MARKS].sort((a, b) => (b.id === SEL && !!SEL) - (a.id === SEL && !!SEL) || b.pr - a.pr);
   for (const o of order) {
@@ -587,14 +608,17 @@ function place() { // pan and zoom, then give each label the first free side; la
   }
 }
 
-function fly(x0, y0, x1, y1, now) { // bounds in miles
-  const W = svg.clientWidth, H = svg.clientHeight, pad = W < 600 ? 14 : 36, k = Math.min((W - 2 * pad) / ((x1 - x0) * U), (H - 2 * pad - 30) / ((y1 - y0) * U), (MAP.cap || 600) / U);
+let frame = 0; const soon = () => { frame = frame || requestAnimationFrame(() => { frame = 0; place(); }); }; // at most once a frame while a finger or the wheel moves
+let fitted = true, shown = ''; // false once you have moved the map yourself, and the view it is fitted to
+
+function fly(x0, y0, x1, y1, now) { // bounds in map units
+  const W = svg.clientWidth, H = svg.clientHeight, pad = W < 600 ? 14 : 36, k = Math.min((W - 2 * pad) / ((x1 - x0) * U), (H - 2 * pad - 30) / ((y1 - y0) * U), (MAP.cap || 600) / U); fitted = false;
   const to = { k, x: W / 2 - (x0 + x1) / 2 * U * k, y: H / 2 + 12 + (y0 + y1) / 2 * U * k }, from = { ...view }, t0 = performance.now(); cancelAnimationFrame(anim);
   if (now || matchMedia('(prefers-reduced-motion:reduce)').matches) { view = to; place(); return; }
   const step = t => { const u = Math.min(1, (t - t0) / 450), e = 1 - (1 - u) ** 3; view = { k: from.k + (to.k - from.k) * e, x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e }; place(); if (u < 1) anim = requestAnimationFrame(step); };
   anim = requestAnimationFrame(step);
 }
-const go = (v, now) => fly(...(MAP.early(CH) || MAP.views.find(x => x.id === v).box), now), F = MAP.focus;
+const go = (v, now) => { fly(...(MAP.early(CH) || MAP.views.find(x => x.id === v).box), now); fitted = true; shown = v; }, F = MAP.focus;
 const region = () => MAP.region(CH);
 const near = a => { const x = (svg.clientWidth / 2 - view.x) / view.k / U, y = (view.y - svg.clientHeight / 2) / view.k / U; return a.reduce((m, p) => Math.hypot(p[0] - x, p[1] - y) < Math.hypot(m[0] - x, m[1] - y) ? p : m); }; // of a place's markers, the one closest to what is on screen
 
@@ -603,7 +627,7 @@ function select(id, move) {
   if (move) { const H = id[0] === 'h', w = H ? o.w || 1 : 0, h = H ? o.h || 1 : 0, [px, py] = near([[o.x, o.y], ...alsoOf(o)]), x = px + w / 2, y = py + h / 2, f = px === o.x && py === o.y && o.f || F, fx = Math.max(f, w * .75), fy = Math.max(f * .8, h * .75); fly(x - fx, y - fy, x + fx, y + fy); }
 }
 
-const li = ([c, t], go) => `<li${go ? ` class="go" data-id="p:${go}"` : ''}>${c === CH ? '<i class="nwb">New</i>' : ''}<b data-c="${c}">${cn(c)}</b>${t}</li>`;
+const li = ([c, t], go) => `<li${go ? ` class="go" tabindex="0" data-id="p:${go}"` : ''}>${c === CH ? '<i class="nwb">New</i>' : ''}<b data-c="${c}">${cn(c)}</b>${t}</li>`;
 function panel() {
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.id === 't-' + TAB));
   document.querySelectorAll('[data-view]').forEach(b => { b.hidden = CH < +b.dataset.ch; });
@@ -640,7 +664,7 @@ function panel() {
 }
 
 function setCh(n, fit) {
-  CH = Math.max(MIN, Math.min(MAX, n)); store.set(MAP.key, CH); $('ch').value = CH; $('cho').textContent = cn(CH);
+  CH = Math.max(MIN, Math.min(MAX, n)); store.set(MAP.key, CH); $('ch').value = CH; $('ch').setAttribute('aria-valuetext', cn(CH)); $('cho').textContent = cn(CH);
   PLACES.forEach(p => { if (p.move && p.ch <= CH) [, p.x, p.y] = upto(p.move).pop(); });
   if (SEL && byId[SEL].ch > CH) SEL = null;
   const r = region() + (MAP.early(CH) || ''); if (r !== REGION || fit) { REGION = r; draw(); panel(); go(region(), fit); } else { draw(); panel(); }
@@ -653,20 +677,25 @@ document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => go(b.dat
 $('bCarl').onclick = () => { const [x, y] = near(MARKS.filter(m => m.me).map(m => [m.x / U, -m.y / U])); fly(x - F, y - F * .8, x + F, y + F * .8); };
 $('bReset').onclick = () => { SEL = null; draw(); panel(); go(region()); };
 $('pane').onclick = e => { const t = e.target.closest('[data-id]'); if (t) select(t.dataset.id, true); };
-const zoom = (f, cx = svg.clientWidth / 2, cy = svg.clientHeight / 2) => { cancelAnimationFrame(anim); const k = Math.max((MAP.min || 12) / U, Math.min((MAP.cap || 600) * 2.4 / U, view.k * f)), g = k / view.k; view = { k, x: cx - (cx - view.x) * g, y: cy - (cy - view.y) * g }; place(); };
+$('pane').onkeydown = e => { if (e.key === 'Enter' && e.target.matches('li[data-id]')) select(e.target.dataset.id, true); };
+const zoom = (f, cx = svg.clientWidth / 2, cy = svg.clientHeight / 2) => { cancelAnimationFrame(anim); const k = Math.max((MAP.min || 12) / U, Math.min((MAP.cap || 600) * 2.4 / U, view.k * f)), g = k / view.k; view = { k, x: cx - (cx - view.x) * g, y: cy - (cy - view.y) * g }; fitted = false; soon(); };
 $('bIn').onclick = () => zoom(1.5); $('bOut').onclick = () => zoom(1 / 1.5);
 svg.addEventListener('wheel', e => { e.preventDefault(); const b = svg.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * .0015), e.clientX - b.left, e.clientY - b.top); }, { passive: false });
 const P = new Map(); let moved = 0;
 svg.addEventListener('pointerdown', e => { if (!P.size) moved = 0; P.set(e.pointerId, [e.clientX, e.clientY]); svg.setPointerCapture(e.pointerId); cancelAnimationFrame(anim); });
 svg.addEventListener('pointermove', e => {
   const p = P.get(e.pointerId); if (!p) return; const q = [e.clientX, e.clientY], b = svg.getBoundingClientRect();
-  if (P.size === 1) { view.x += q[0] - p[0]; view.y += q[1] - p[1]; moved += Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]); P.set(e.pointerId, q); if (moved > 4) place(); }
+  if (P.size === 1) { view.x += q[0] - p[0]; view.y += q[1] - p[1]; moved += Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]); P.set(e.pointerId, q); if (moved > 4) { fitted = false; soon(); } }
   else { const o = [...P].find(([i]) => i !== e.pointerId)[1], d = Math.hypot(p[0] - o[0], p[1] - o[1]) || 1; P.set(e.pointerId, q); moved = 99; zoom(Math.hypot(q[0] - o[0], q[1] - o[1]) / d, (q[0] + o[0]) / 2 - b.left, (q[1] + o[1]) / 2 - b.top); }
 });
 const up = e => { const had = P.delete(e.pointerId); if (had && !P.size && moved <= 6 && e.type === 'pointerup') { const el = document.elementFromPoint(e.clientX, e.clientY), t = el && el.closest('[data-id]'); if (t) select(t.dataset.id); } };
 svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
-document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-controls', 'pane'));
-let rs = 0; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => go(region(), true), 120); });
+// a new window size fits the view again, unless you have moved the map: then the middle stays in the middle
+let size = [svg.clientWidth, svg.clientHeight], rs = 0;
+addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => {
+  const [w, h] = size; size = [svg.clientWidth, svg.clientHeight];
+  if (fitted) go(shown, true); else { cancelAnimationFrame(anim); view = { ...view, x: view.x + (size[0] - w) / 2, y: view.y + (size[1] - h) / 2 }; place(); }
+}, 120); });
 setCh(CH, true);
 })();</script>
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>

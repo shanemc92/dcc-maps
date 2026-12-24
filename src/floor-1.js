@@ -3,7 +3,7 @@
    Positions are in miles: x runs east from Carl's entrance, y runs north.
    conf: b = the book says where, w = worked out from the book's directions and distances, g = a guess inside the right area. */
 const CX = 13, CY = -8, R = .955; // the boss maze: a quarter turn is a mile and a half (ch21, ch22), so the radius is 1.5 / (pi / 2)
-const at = (deg, r = R) => [CX + r * Math.sin(deg * Math.PI / 180), CY + r * Math.cos(deg * Math.PI / 180)]; // clockwise from north
+const rim = (deg, r = R) => at(deg, r, [CX, CY]); // a point in the boss maze, by bearing
 
 const HOODS = [
   { id: 'gob', name: 'Goblins', x: 0, y: 0, ch: 15, col: '#4f8f3a', conf: 'b', why: [[15, 'Directly west of the Hoarder\'s neighborhood, right where Carl came in.']], notes: [
@@ -95,10 +95,10 @@ const PLACES = [
     [22, 'The farthest west Brandon and Chris went. The others split off here and kept going towards Seattle. None came back.']] },
   { id: 'tee', kind: 'sign', x: CX, y: CY + R, ch: 21, big: 1, lab: [[21, 'T-junction']], conf: 'b', why: [[21, 'Where the sign\'s directions end. The stairwell is directly south, and the east and west roads curve away round a huge circle.']], notes: [
     [21, 'An arrow on the floor points left, which is east. A second sign says the camp is a mile and a half on, and not to go deeper.']] },
-  { id: 'por', kind: 'gate', x: at(15)[0], y: at(15)[1], ch: 21, lab: [[21, 'Half-open portcullis']], conf: 'b', why: [[21, 'About a quarter of a mile round from the T-junction, on the right.']], notes: [
+  { id: 'por', kind: 'gate', x: rim(15)[0], y: rim(15)[1], ch: 21, lab: [[21, 'Half-open portcullis']], conf: 'b', why: [[21, 'About a quarter of a mile round from the T-junction, on the right.']], notes: [
     [21, 'A rounded gate lifted halfway, looking in on another ring. Something the size of the hall rolls past.'],
     [22, 'Three more like it on the way to the camp. They look like doors but are shielded: arrows bounce off, and a finger meets something like thick clay.']] },
-  { id: 'cam', kind: 'camp', x: at(90)[0], y: at(90)[1], ch: 22, big: 1, lab: [[22, 'Meadow Lark camp']], conf: 'b', why: [[22, 'A full quarter turn round the circle from the T-junction, at the end of another main corridor.']], plan: 'arena', planCh: 26, notes: [
+  { id: 'cam', kind: 'camp', x: rim(90)[0], y: rim(90)[1], ch: 22, big: 1, lab: [[22, 'Meadow Lark camp']], conf: 'b', why: [[22, 'A full quarter turn round the circle from the T-junction, at the end of another main corridor.']], plan: 'arena', planCh: 26, notes: [
     [22, 'About forty people, most of them elderly residents of an eldercare home in Wenatchee, camped by a drawbridge.'],
     [22, 'All 250 residents were out in the street when it happened. Here there are 38 people, counting the four staff and Agatha, and another thirty in the Waffle House.'],
     [22, 'The only real way in: a short bridge and a gate about three times the size of the others, then a round courtyard with three exits.'],
@@ -125,7 +125,7 @@ const PLACES = [
     [22, 'Mistress Tiatha, Brandon\'s guide, says every borough and city boss has a stairwell for the first four or five floors.'],
     [26, 'A bright light in the middle of the dome, behind a red forcefield until the boss is dead.'],
     [27, 'It is a long ramp rather than stairs. At the bottom is a carved door like the one at the way in.']] },
-  { id: 'bos', kind: 'boss', x: at(225, .56)[0], y: at(225, .56)[1], ch: 21, big: 1, lab: [[21, 'Borough boss'], [26, 'The Ball of Swine']], conf: 'b', why: [[21, 'It rolls round the rings of the maze, so this is just a spot inside.']], plan: 'arena', planCh: 26, notes: [
+  { id: 'bos', kind: 'boss', x: rim(225, .56)[0], y: rim(225, .56)[1], ch: 21, big: 1, lab: [[21, 'Borough boss'], [26, 'The Ball of Swine']], conf: 'b', why: [[21, 'It rolls round the rings of the maze, so this is just a spot inside.']], plan: 'arena', planCh: 26, notes: [
     [21, 'Pink, fleshy, fast, and as big as the hall it rolls through. The walls shake.'],
     [26, 'Borough boss, level 15: dozens of tusklings in evening wear packed into one rolling ball. Walls rise and sink to steer it.'],
     [26, 'It is jammed against the ceiling with a fort made of goblin tables and gym equipment, and bursts.'],
@@ -174,6 +174,7 @@ const RULES = [
   [12, 'Bosses run Neighborhood, Borough, City, Province, Country, Floor. The last three do not appear on the first three floors.'],
   [14, 'Zoomed right out, the map covers a little over a square mile. In normal view, a quarter of that.'],
   [14, 'The stairs down only appear after the first episode, about thirty hours after the doors close.'],
+  [14, 'Go down early and you are frozen until the floor above is gone. Only in the last six hours do you walk straight in, with a head start.'],
   [14, 'The show draws the first three floors as an upside-down stepped pyramid. Donut takes it to mean the stairs are inland, away from the edge of the map.'],
   [15, 'The floor is a grid of equal squares with main corridors as the borders. Each square holds four neighborhoods, twisty and maze-like inside.'],
   [15, 'It is a squeezed, tidier copy of the city overhead.'],
@@ -211,12 +212,12 @@ const ROUTE = [
   [18, [[.2, .5], [.18, .8], [.26, 1]]],
   [19, [[.26, 1], [.24, 1.25], [.5, 1.5]]],
   [20, [[.5, 1.5], [.43, 1.74], [.45, 2]]],
-  [21, [[.45, 2], [3.96, 2], [3.96, -2], [6.3, -2], [9, -2], [CX, -2], at(0), at(8), at(15)]],
-  [22, [at(15), at(30), at(45), at(60), at(75), at(90)]],
-  [23, [at(90), [CX + 1.3, CY], [CX + 1.12, CY + .7], [CX + .9, CY + 1.2], [CX + .5, CY + 1.6]]],
+  [21, [[.45, 2], [3.96, 2], [3.96, -2], [6.3, -2], [9, -2], [CX, -2], rim(0), rim(8), rim(15)]],
+  [22, [rim(15), rim(30), rim(45), rim(60), rim(75), rim(90)]],
+  [23, [rim(90), [CX + 1.3, CY], [CX + 1.12, CY + .7], [CX + .9, CY + 1.2], [CX + .5, CY + 1.6]]],
   [25, [[CX + .5, CY + 1.6], [CX + .78, CY + 1.42]]],
-  [26, [[CX + .78, CY + 1.42], [CX + .8, CY + 2.12], [CX + 1.05, CY + 1.2], [CX + 1.2, CY + .5], at(90), at(90, .7), at(75, .56)]],
-  [27, [at(75, .56), [CX, CY]]],
+  [26, [[CX + .78, CY + 1.42], [CX + .8, CY + 2.12], [CX + 1.05, CY + 1.2], [CX + 1.2, CY + .5], rim(90), rim(90, .7), rim(75, .56)]],
+  [27, [rim(75, .56), [CX, CY]]],
 ];
 
 /* ---------- room plans (shown on the Info card) ---------- */
@@ -282,7 +283,7 @@ const MAP = {
       e += `<path class="wallx" d="${line([[4.06, 2.3], [4.06, -1.93]])}"/>`;
       e += `<path class="brk" d="${line([[4.5, -2], [8.6, -2]])}"/>`;
       e += `<circle class="ringo" cx="${CX * U}" cy="${-CY * U}" r="${R * U}"/>` + [.77, .59, .41].map(r => `<circle class="ringp" cx="${CX * U}" cy="${-CY * U}" r="${r * U}"/>`).join('');
-      (CH >= 22 ? [15, 33, 51, 69] : [15]).forEach(a => { const [x, y] = at(a); e += `<circle class="gt" cx="${x * U}" cy="${-y * U}" r="2.2"/>`; });
+      (CH >= 22 ? [15, 33, 51, 69] : [15]).forEach(a => { const [x, y] = rim(a); e += `<circle class="gt" cx="${x * U}" cy="${-y * U}" r="2.2"/>`; });
       if (CH >= 26) e += `<circle class="field" cx="${CX * U}" cy="${-CY * U}" r="${.16 * U}"/>`;
     }
     return art.join('') + e;

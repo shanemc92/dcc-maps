@@ -1,5 +1,6 @@
 /* The app behind the flat maps. Each src/floor-N.js defines HOODS, PLACES, STORY, RULES, CHECKS, ROUTE, PLANS and
-   MAP (settings, views and any drawing of its own); build.py puts that file and kinds.js (the markers) in front of this one. Plain SVG, no libraries.
+   MAP (settings, views and any drawing of its own); build.py puts kinds.js (the markers), draw.js (drawing helpers) and that file in front of this one. Plain SVG, no libraries.
+   MAP.me(chapter), if there is one, names Carl's marker for the chapters where Donut is not with him.
    A place can have a second marker (also: [[x, y, big]]) for a second view, and a list of positions by chapter if it travels (move: [[ch, x, y]], where also can add [x, y, big, from, to]). A hood can have its own outline (shape) instead of a rectangle.
    Its marker comes off the map from chapter gone, and the card stays in the list. Every fact is a [chapter, text] pair. conf: b = the book says where, w = worked out, g = a guess in the right area. */
 
@@ -32,32 +33,35 @@ function maze(seed, n = 9, U = 100) {
   }
   return d;
 }
-const MAZE = Object.fromEntries(HOODS.map((h, i) => [h.id, maze(4242 + i * 977)]));
-
+const MAZE = Object.fromEntries(HOODS.map((h, i) => [h.id, h.shape || h.tex !== undefined ? '' : maze(4242 + i * 977)]));
+let drawn = ''; // the map on screen, so it is only parsed again when a chapter changes it
 
 function draw() {
   const { line } = geo, over = MAP.over(CH, geo);
   let h = '';
   HOODS.forEach(n => { if (n.ch > CH) return; const id = 'h:' + n.id;
-    if (n.shape) { h += `<g class="hood${SEL === id ? ' on' : ''}" data-id="${id}"><path class="sh" style="fill:${n.col}" d="${n.shape}"/></g>`; return; }
-    h += `<g class="hood${n.conf === 'g' ? ' gs' : ''}${SEL === id ? ' on' : ''}" data-id="${id}" transform="translate(${n.x * U} ${-(n.y + (n.h || 1)) * U})"><rect x="3.5" y="3.5" width="${(n.w || 1) * U - 7}" height="${(n.h || 1) * U - 7}" fill="${n.col}"/>${n.tex === undefined ? `<path d="${MAZE[n.id]}"/>` : n.tex}</g>`; });
+    if (n.shape) { h += `<g class="hood" data-id="${id}"><path class="sh" style="fill:${n.col}" d="${n.shape}"/></g>`; return; }
+    h += `<g class="hood${n.conf === 'g' ? ' gs' : ''}" data-id="${id}" transform="translate(${n.x * U} ${-(n.y + (n.h || 1)) * U})"><rect x="3.5" y="3.5" width="${(n.w || 1) * U - 7}" height="${(n.h || 1) * U - 7}" fill="${n.col}"/>${n.tex === undefined ? `<path d="${MAZE[n.id]}"/>` : n.tex}</g>`; });
   let r = ''; const segs = ROUTE.filter(s => s[0] <= CH), now = segs.length ? segs[segs.length - 1][0] : 0;
   segs.forEach(s => s.slice(1).forEach(a => { if (a.length > 1) r += `<path class="rt${s[0] === now ? ' now' : ''}" d="${line(a)}"/>`; }));
-  world.innerHTML = MAP.under(CH, geo) + h + over + r;
+  const all = MAP.under(CH, geo) + h + over + r; if (all !== drawn) world.innerHTML = drawn = all;
+  world.querySelectorAll('.hood').forEach(g => g.classList.toggle('on', g.dataset.id === SEL));
   // markers and labels keep their size on screen
   const m = [], add = (id, x, y, html, label, o = {}) => m.push({ id, x: x * U, y: -y * U, html, label, ...o });
   MAP.labels(CH).forEach(([x, y, t, side, min]) => add('', x, y, '', t, { cls: 'area', pr: 5, side, min }));
   HOODS.forEach(n => { if (n.ch <= CH) for (const [x, y] of n.at || [[n.x + (n.w || 1) / 2, n.y + (n.h || 1) - .13 * 100 / U]]) add('h:' + n.id, x, y, '', nameOf(n) + (n.conf === 'g' ? ' ?' : ''), { cls: 'hl', pr: 6 }); });
   PLACES.forEach(p => { if (p.ch <= CH && !(CH >= p.gone)) for (const [x, y, big] of [[p.x, p.y, p.big], ...alsoOf(p)]) add('p:' + p.id, x, y, GL[kindOf(p)], nameOf(p) + (p.conf === 'g' ? ' ?' : ''), { pr: big ? 7 : 3, nw: p.ch === CH }); });
-  if (segs.length) { for (const e2 of segs[segs.length - 1].slice(1)) { const q = e2[e2.length - 1]; add('', q[0], q[1], GL.me, 'Carl & Donut', { cls: 'me', pr: 8, me: 1 }); } }
-  else if (CH === 1) add('', PLACES[0].x + .02, PLACES[0].y - .02, GL.me, 'Carl & Donut', { cls: 'me', pr: 8, me: 1 });
+  const me = MAP.me ? MAP.me(CH) : 'Carl & Donut';
+  if (segs.length) { for (const e2 of segs[segs.length - 1].slice(1)) { const q = e2[e2.length - 1]; add('', q[0], q[1], GL.me, me, { cls: 'me', pr: 8, me: 1 }); } }
+  else if (CH === 1) add('', PLACES[0].x + .02, PLACES[0].y - .02, GL.me, me, { cls: 'me', pr: 8, me: 1 });
   const L = $('marks'); L.innerHTML = '';
   MARKS = m.map(o => {
     const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'mk ' + (o.cls || '') + (o.nw ? ' nw' : '') + (SEL && o.id === SEL ? ' on' : '')); if (o.id) g.dataset.id = o.id;
     const w = o.label.length * (o.cls === 'hl' || o.cls === 'me' ? 7.9 : 6.7) + 12;
-    g.innerHTML = (o.html ? `<circle class="hit" r="20"/><g class="gl">${o.html}</g>` : '') + `<g class="tx"><rect x="0" y="-10" width="${w}" height="19" rx="4"/><text y="4.2" x="${w / 2}" text-anchor="middle">${o.label.replace('&', '&amp;')}</text></g>`;
-    L.appendChild(g); return { ...o, g, t: g.querySelector('.tx'), w };
+    g.innerHTML = (o.html ? `<circle class="hit" r="20"/><g class="gl">${o.html}</g>` : '') + `<g class="tx"><rect x="0" y="-10" width="${w}" height="19" rx="4"/><text y="4.2" x="${w / 2}" text-anchor="middle">${o.label.replaceAll('&', '&amp;')}</text></g>`;
+    L.appendChild(g); return { ...o, g, t: g.querySelector('.tx'), gl: g.querySelector('.gl'), w };
   });
+  $('bCarl').hidden = !m.some(o => o.me); // some chapters only talk about the floor
   place();
 }
 let MARKS = [];
@@ -71,7 +75,7 @@ function place() { // pan and zoom, then give each label the first free side; la
   const tiny = view.k < (MAP.tiny || 0); // zoomed out past the floor itself: keep only the bubbles and Carl
   for (const o of MARKS) { const own = byId[o.id] || {}; o.off = !o.me && o.cls !== 'area' && (tiny && !own.out || view.k < (own.min || 0)); o.g.style.display = o.off ? 'none' : ''; if (o.off) continue; o.sx = view.x + o.x * view.k; o.sy = view.y + o.y * view.k; 
     const s = far && o.pr < 7 && o.html && o.id !== SEL ? .62 : far ? .85 : 1; o.g.setAttribute('transform', `translate(${o.sx.toFixed(1)} ${o.sy.toFixed(1)})`);
-    const gl = o.g.querySelector('.gl'); if (gl) gl.setAttribute('transform', `scale(${s})`); o.r = o.html ? 11 * s : 0;
+    if (o.gl) o.gl.setAttribute('transform', `scale(${s})`); o.r = o.html ? 11 * s : 0;
     if (o.html && o.sx > -20 && o.sy > -20 && o.sx < W + 20 && o.sy < H + 20) used.push([o.sx - o.r + 2, o.sy - o.r + 2, o.sx + o.r - 2, o.sy + o.r - 2]); }
   const order = [...MARKS].sort((a, b) => (b.id === SEL && !!SEL) - (a.id === SEL && !!SEL) || b.pr - a.pr);
   for (const o of order) {
@@ -88,14 +92,17 @@ function place() { // pan and zoom, then give each label the first free side; la
   }
 }
 
-function fly(x0, y0, x1, y1, now) { // bounds in miles
-  const W = svg.clientWidth, H = svg.clientHeight, pad = W < 600 ? 14 : 36, k = Math.min((W - 2 * pad) / ((x1 - x0) * U), (H - 2 * pad - 30) / ((y1 - y0) * U), (MAP.cap || 600) / U);
+let frame = 0; const soon = () => { frame = frame || requestAnimationFrame(() => { frame = 0; place(); }); }; // at most once a frame while a finger or the wheel moves
+let fitted = true, shown = ''; // false once you have moved the map yourself, and the view it is fitted to
+
+function fly(x0, y0, x1, y1, now) { // bounds in map units
+  const W = svg.clientWidth, H = svg.clientHeight, pad = W < 600 ? 14 : 36, k = Math.min((W - 2 * pad) / ((x1 - x0) * U), (H - 2 * pad - 30) / ((y1 - y0) * U), (MAP.cap || 600) / U); fitted = false;
   const to = { k, x: W / 2 - (x0 + x1) / 2 * U * k, y: H / 2 + 12 + (y0 + y1) / 2 * U * k }, from = { ...view }, t0 = performance.now(); cancelAnimationFrame(anim);
   if (now || matchMedia('(prefers-reduced-motion:reduce)').matches) { view = to; place(); return; }
   const step = t => { const u = Math.min(1, (t - t0) / 450), e = 1 - (1 - u) ** 3; view = { k: from.k + (to.k - from.k) * e, x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e }; place(); if (u < 1) anim = requestAnimationFrame(step); };
   anim = requestAnimationFrame(step);
 }
-const go = (v, now) => fly(...(MAP.early(CH) || MAP.views.find(x => x.id === v).box), now), F = MAP.focus;
+const go = (v, now) => { fly(...(MAP.early(CH) || MAP.views.find(x => x.id === v).box), now); fitted = true; shown = v; }, F = MAP.focus;
 const region = () => MAP.region(CH);
 const near = a => { const x = (svg.clientWidth / 2 - view.x) / view.k / U, y = (view.y - svg.clientHeight / 2) / view.k / U; return a.reduce((m, p) => Math.hypot(p[0] - x, p[1] - y) < Math.hypot(m[0] - x, m[1] - y) ? p : m); }; // of a place's markers, the one closest to what is on screen
 
@@ -104,7 +111,7 @@ function select(id, move) {
   if (move) { const H = id[0] === 'h', w = H ? o.w || 1 : 0, h = H ? o.h || 1 : 0, [px, py] = near([[o.x, o.y], ...alsoOf(o)]), x = px + w / 2, y = py + h / 2, f = px === o.x && py === o.y && o.f || F, fx = Math.max(f, w * .75), fy = Math.max(f * .8, h * .75); fly(x - fx, y - fy, x + fx, y + fy); }
 }
 
-const li = ([c, t], go) => `<li${go ? ` class="go" data-id="p:${go}"` : ''}>${c === CH ? '<i class="nwb">New</i>' : ''}<b data-c="${c}">${cn(c)}</b>${t}</li>`;
+const li = ([c, t], go) => `<li${go ? ` class="go" tabindex="0" data-id="p:${go}"` : ''}>${c === CH ? '<i class="nwb">New</i>' : ''}<b data-c="${c}">${cn(c)}</b>${t}</li>`;
 function panel() {
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.id === 't-' + TAB));
   document.querySelectorAll('[data-view]').forEach(b => { b.hidden = CH < +b.dataset.ch; });
@@ -141,7 +148,7 @@ function panel() {
 }
 
 function setCh(n, fit) {
-  CH = Math.max(MIN, Math.min(MAX, n)); store.set(MAP.key, CH); $('ch').value = CH; $('cho').textContent = cn(CH);
+  CH = Math.max(MIN, Math.min(MAX, n)); store.set(MAP.key, CH); $('ch').value = CH; $('ch').setAttribute('aria-valuetext', cn(CH)); $('cho').textContent = cn(CH);
   PLACES.forEach(p => { if (p.move && p.ch <= CH) [, p.x, p.y] = upto(p.move).pop(); });
   if (SEL && byId[SEL].ch > CH) SEL = null;
   const r = region() + (MAP.early(CH) || ''); if (r !== REGION || fit) { REGION = r; draw(); panel(); go(region(), fit); } else { draw(); panel(); }
@@ -154,18 +161,23 @@ document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => go(b.dat
 $('bCarl').onclick = () => { const [x, y] = near(MARKS.filter(m => m.me).map(m => [m.x / U, -m.y / U])); fly(x - F, y - F * .8, x + F, y + F * .8); };
 $('bReset').onclick = () => { SEL = null; draw(); panel(); go(region()); };
 $('pane').onclick = e => { const t = e.target.closest('[data-id]'); if (t) select(t.dataset.id, true); };
-const zoom = (f, cx = svg.clientWidth / 2, cy = svg.clientHeight / 2) => { cancelAnimationFrame(anim); const k = Math.max((MAP.min || 12) / U, Math.min((MAP.cap || 600) * 2.4 / U, view.k * f)), g = k / view.k; view = { k, x: cx - (cx - view.x) * g, y: cy - (cy - view.y) * g }; place(); };
+$('pane').onkeydown = e => { if (e.key === 'Enter' && e.target.matches('li[data-id]')) select(e.target.dataset.id, true); };
+const zoom = (f, cx = svg.clientWidth / 2, cy = svg.clientHeight / 2) => { cancelAnimationFrame(anim); const k = Math.max((MAP.min || 12) / U, Math.min((MAP.cap || 600) * 2.4 / U, view.k * f)), g = k / view.k; view = { k, x: cx - (cx - view.x) * g, y: cy - (cy - view.y) * g }; fitted = false; soon(); };
 $('bIn').onclick = () => zoom(1.5); $('bOut').onclick = () => zoom(1 / 1.5);
 svg.addEventListener('wheel', e => { e.preventDefault(); const b = svg.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * .0015), e.clientX - b.left, e.clientY - b.top); }, { passive: false });
 const P = new Map(); let moved = 0;
 svg.addEventListener('pointerdown', e => { if (!P.size) moved = 0; P.set(e.pointerId, [e.clientX, e.clientY]); svg.setPointerCapture(e.pointerId); cancelAnimationFrame(anim); });
 svg.addEventListener('pointermove', e => {
   const p = P.get(e.pointerId); if (!p) return; const q = [e.clientX, e.clientY], b = svg.getBoundingClientRect();
-  if (P.size === 1) { view.x += q[0] - p[0]; view.y += q[1] - p[1]; moved += Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]); P.set(e.pointerId, q); if (moved > 4) place(); }
+  if (P.size === 1) { view.x += q[0] - p[0]; view.y += q[1] - p[1]; moved += Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]); P.set(e.pointerId, q); if (moved > 4) { fitted = false; soon(); } }
   else { const o = [...P].find(([i]) => i !== e.pointerId)[1], d = Math.hypot(p[0] - o[0], p[1] - o[1]) || 1; P.set(e.pointerId, q); moved = 99; zoom(Math.hypot(q[0] - o[0], q[1] - o[1]) / d, (q[0] + o[0]) / 2 - b.left, (q[1] + o[1]) / 2 - b.top); }
 });
 const up = e => { const had = P.delete(e.pointerId); if (had && !P.size && moved <= 6 && e.type === 'pointerup') { const el = document.elementFromPoint(e.clientX, e.clientY), t = el && el.closest('[data-id]'); if (t) select(t.dataset.id); } };
 svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
-document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-controls', 'pane'));
-let rs = 0; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => go(region(), true), 120); });
+// a new window size fits the view again, unless you have moved the map: then the middle stays in the middle
+let size = [svg.clientWidth, svg.clientHeight], rs = 0;
+addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => {
+  const [w, h] = size; size = [svg.clientWidth, svg.clientHeight];
+  if (fitted) go(shown, true); else { cancelAnimationFrame(anim); view = { ...view, x: view.x + (size[0] - w) / 2, y: view.y + (size[1] - h) / 2 }; place(); }
+}, 120); });
 setCh(CH, true);

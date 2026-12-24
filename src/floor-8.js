@@ -4,10 +4,8 @@
    (public domain), with the Havana seafront and Key Vaca redrawn by hand. Places the book names sit where the real ones are.
    conf: b = the book says where, w = worked out from the book's directions, g = a guess in the right area. */
 const UU = 10, KX = 101.9, KY = 110.7, ll = (lon, lat) => [(lon + 82.3596) * KX, (lat - 23.1353) * KY];
-const P2 = (x, y) => `${(x * UU).toFixed(2)} ${(-y * UU).toFixed(2)}`, poly = (a, z) => 'M' + a.map(p => P2(...p)).join('L') + (z ? 'z' : '');
+const { P2, poly, disc, rect } = pen(UU, 2);
 const pairs = a => a.reduce((r, v, i) => (i % 2 ? r[r.length - 1].push(v) : r.push([v]), r), []);
-const disc = (x, y, r) => `M${P2(x - r, y)}a${r * UU} ${r * UU} 0 1 0 ${2 * r * UU} 0a${r * UU} ${r * UU} 0 1 0 ${-2 * r * UU} 0z`, rect = (x, y, w, h) => poly([[x - w / 2, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x - w / 2, y + h / 2]], true);
-const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 
 // Coastlines and the edge of the first area (99 km from the start, and 6 km out to sea), as x,y,x,y in kilometres
 const GEO = {
@@ -97,8 +95,9 @@ const PLACES = [
   { id: 'sea', kind: 'mob', ll: [-82.3764, 23.1434], ch: 6, big: 1, f: 1.2, lab: [[6, 'Monk seals\' beach']], conf: 'w', why: [[6, 'A quarter of a mile east of the park along the shore.']], notes: [
     [6, 'Rocks, and a lot of shouting. The seals are level 70 and do kung fu.'],
     [6, 'They guard the shore from the red land crabs, who need the sea to breed. The quest wants you to pick a side.'],
-    [6, 'Two seals become cards. Sister Ines gets Yago, Donut gets Geraldo.'],
-    [6, 'Paz says the real crabs cross on the other side of the island, at the Bay of Pigs.']] },
+    [6, 'A picket called Yago becomes Sister Ines\'s first card.'],
+    [6, 'Paz says the real crabs cross on the other side of the island, at the Bay of Pigs.'],
+    [7, 'Donut gets the next one, Geraldo.']] },
   { id: 'cub', kind: 'safe', ll: [-82.4056, 23.1268], ch: 7, big: 1, f: 1.2, lab: [[7, 'Cuba Libro café']], conf: 'b', why: [[7, 'The book gives the name, and there is a real café called that on the corner of 24th and 19th.']], notes: [
     [7, 'A small coffee shop that is a safe room. Both squads use it.'],
     [8, 'The practice arena opens here for the first time. Samantha calls in to say she has been eaten.']] },
@@ -114,7 +113,7 @@ const PLACES = [
     [11, 'A straw-covered giant walks right in. He is Asojano, Lord of Smallpox, level 130. He wants his shrine mended, and says to come out after dark.'],
     [14, 'They leave at night behind a stun bomb, with Bomo dressed up like a tank.']] },
   { id: 'chp', kind: 'boss', bossCh: 15, pre: 'sign', x: CHAPEL[0], y: CHAPEL[1], ch: 10, big: 1, f: .55, lab: [[10, 'Chapel in the middle'], [14, 'Church of the Forgotten'], [15, 'Temple of Yemaya']], conf: 'b', why: [[10, 'The center of the cemetery, where the real chapel is.']], plan: 'shr', planCh: 14, notes: [
-    [10, 'Nobody can sense what is inside it.'],
+    [10, 'Nobody can sense what is inside it. The spire is the sort that goes with a Club Vanquisher.'],
     [14, 'Yellow, eight-sided and falling down. Seven broken shrines, one against every wall but the one with the door.'],
     [15, 'A thorn room. They may mend one shrine out of seven, and every choice hurts somebody. Bomo mends Yemaya\'s because Katia begs Carl to pick it.'],
     [15, 'Asojano goes down and Carl turns him into a card.'],
@@ -140,9 +139,9 @@ const PLACES = [
     [33, 'Carl lets the things out from behind the sealed door. They kill the demon, and most of the middle floor goes with her.'],
     [34, 'Shut for repairs. Carl hires the dancers from the top floor as he leaves.'],
     [51, 'Carl is pulled into an office in here on Christmas morning. The builders are using hammers.']] },
-  { id: 'top', kind: 'club', x: 6.35, y: -25.7, ch: 23, f: 2.5, lab: [[23, 'The club\'s top floor']], conf: 'w', why: [[23, 'Up the main stairs by the casino. Drawn beside the door so you can tap it.']], plan: 'top', notes: [
+  { id: 'top', kind: 'club', x: 6.35, y: -25.7, ch: 23, f: 2.5, lab: [[23, 'The club\'s top floor']], conf: 'w', why: [[23, 'One floor above the way in. Drawn beside the door so you can tap it.'], [32, 'The main stairs come up beside the casino.']], plan: 'top', notes: [
     [23, 'The strip club up here is a front. The last cubicle hides the door to the Guild of Suffering, which Carl can use because of his spider web tattoo.'],
-    [32, 'The staff corridor behind the dance floor has the manager\'s office, and a vent near the ceiling that is the way into Astrid\'s.'],
+    [32, 'The staff corridor behind the dance floor has a liaison\'s empty office, and a vent near the ceiling that is the way into Astrid\'s.'],
     [32, 'A stall in the women\'s room hides a stairway between the floors.'],
     [34, 'Two of the dancers turn out to be Astrid\'s sons. They go into the guild to settle things with their father.']] },
   { id: 'dsr', kind: 'safe', x: 5.75, y: -26.2, ch: 22, f: 2.5, lab: [[22, 'Safe room next door']], conf: 'b', why: [[22, 'Right beside the club.']], notes: [[22, 'Close enough that Mordecai can walk to the club for supplies.']] },
@@ -151,7 +150,8 @@ const PLACES = [
     [24, 'A pile-up that goes on and on round a bend. Past it, thousands of red crabs as big as pigs cross from the north side to the south.'],
     [24, 'The seals are spread along the north coast. The crabs have all come south to go round the island behind them.'],
     [25, 'Raul, level 70, sits on a crashed truck giving himself a pep talk. Donut drops him into it through a hole, and he becomes a card.'],
-    [25, 'It takes another hour for the rest to get across.']] },
+    [25, 'It takes another hour for the rest to get across.'],
+    [25, 'Sister Ines has already warned the seals. The surprise is off.']] },
   { id: 'shi', kind: 'boss', bossCh: 26, pre: 'mob', x: WEB[0], y: WEB[1], ch: 8, big: 1, out: 1, f: 4, lab: [[8, 'Shi Maria'], [26, 'The Bedlam Bride']], conf: 'w', why: [[8, 'In the swamp by the mouth of the big bay.'], [26, 'She comes out to the edge of the road to meet them.']], notes: [
     [8, 'Samantha\'s new friend is a demigod, a mage and a spider. She has also swallowed Samantha.'],
     [20, 'Samantha is out again, but wrapped up in the web.'],
@@ -161,12 +161,13 @@ const PLACES = [
   { id: 'pah', kind: 'safe', x: 8.5, y: -32, ch: 27, out: 1, f: 6, lab: [[27, 'Roadside safe room']], conf: 'g', why: [[27, 'On the way back north, about an hour short of the club.']], notes: [[27, 'Run by a friendly bopca called Pahzi. The announcement they hear in here explains the rest of the floor.']] },
   { id: 'wld', kind: 'world', x: WORLD[0], y: WORLD[1], ch: 1, big: 1, out: 1, f: 40, lab: [[1, 'Everyone else']], conf: 'b', why: [[1, 'The rest of the planet. Parked in the Gulf so you can tap it.']], plan: 'wld', notes: [
     [1, 'Imani and Elle picked the western United States and woke up in an indoor water park. Katia is in Iceland, Florin in Ecuador, and Li Na in a Beijing building with hundreds of others.'],
-    [1, 'Prepotente went to the Bahamas, where the book Donut won would have been useful.'],
+    [1, 'Prepotente went to the Bahamas, where the book Carl bought would have been useful.'],
     [11, 'Katia\'s squad is in Reykjavik, and it is snowing.'],
-    [38, 'New places. Elle has Belgium, Imani Detroit, Florin eastern Nigeria, Prepotente northern Italy and Li Jun somewhere inland in China. Katia asked for Ukraine and got Da Nang.'],
+    [38, 'New places. Elle has Belgium, Imani Detroit, Florin eastern Nigeria, Prepotente northern Italy and Li Jun somewhere inland in China. Katia was sent to Ukraine and got Da Nang.'],
     [47, 'The fights for the keys are full of people\'s own families.'],
     [52, 'Everyone with a key is put back where they began. Imani has none, and is sent to Cuba.'],
-    [55, 'Lucia Mar is in Beijing, killing everyone without a key.'],
+    [55, 'Lucia Mar is in Beijing, and it is a slaughter.'],
+    [57, 'She has killed half the squads there that have no key.'],
     [61, 'Zombies and demons are now a problem on every coast on Earth.'],
     [63, 'Lucia leaves five upgrades behind that join safe room doors together. Most of the guild walks into Cuba.'],
     [SCOUR, 'The hole in the sky spreads out from Cuba. The far side of the world still has a few days.'],
@@ -186,7 +187,7 @@ const PLACES = [
 ];
 PLACES.push(
   { id: 'rob', kind: 'stairs', x: HOUSE[0], y: HOUSE[1], ch: 38, big: 1, out: 1, f: 1.6, lab: [[38, 'Old Victorian house']], conf: 'g', why: [[38, 'The book says the Florida Keys, about the middle, on a narrow island. Which island is a guess.'], [39, 'This one has a bridge and a long road to Key West at its western end.']], notes: [
-    [38, 'A creaking old mansion with a safe room door, a washroom and a bare Christmas tree. The road and the beach are right outside.'],
+    [38, 'A creaking old mansion with a safe room door, a washroom and a Christmas tree with no lights. The road and the beach are right outside.'],
     [38, 'Donut is dropped in alone and has to fight first. Robert the Human, level 40, brings a doll and a stuffed dog. Mongo bites him before it gets going.'],
     [38, 'He has the first of nine tokens, and the sailor hat Donut wears from now on.']] },
   { id: 'lot', kind: 'mob', ll: [-81.0605, 24.7236], ch: 38, f: 1.2, lab: [[38, 'Number two']], conf: 'w', why: [[38, 'In a parking lot by the road, a little way west of the house.']], notes: [[38, 'A Babababoon in a Santa hat, level 45, frozen until they get close. One bomb.']] },
@@ -234,6 +235,7 @@ PLACES.push(
     [51, 'Carl is pulled out before he hears what.']] },
   { id: 'hil', kind: 'stairs', x: GUANA[0], y: GUANA[1], ch: 52, big: 1, out: 1, f: 6, lab: [[52, 'San Hilarión church']], conf: 'b', why: [[52, 'The game names the church, almost fifty kilometres south-west of El Capitolio.'], [53, 'The town is Guanajay, and it is real.']], notes: [
     [52, 'Key holders are dropped at random. Carl, Donut and Mongo land here just after midnight on December 26.'],
+    [52, 'Five squads are in Cuba now, and two of them have a key.'],
     [53, 'A small town with nobody awake. There is a pile-up just to the north with duendes on it.']] },
   { id: 'cho', kind: 'mob', ll: [-82.527, 23.0745], ch: 54, out: 1, f: 4, lab: [[54, 'The singing beach']], conf: 'w', why: [[54, 'On the shore just north of the road, about five miles west of the church.']], notes: [
     [54, 'Sister Ines stands on the head of a giant snake, reciting. Seals sing, crabs dance, and half of them are zombies.'],
@@ -269,12 +271,13 @@ const STORY = [
   [1, 'It is December 10, and Earth is still there, going about its Christmas shopping.', 'cap'],
   [4, 'Out into the streets, dodging ghosts, then west along the seafront to find the other stairwell.', 'par'],
   [5, 'The squad from that stairwell finds them first.', 'par'],
-  [6, 'Two seals, two cards, one war to stay out of.', 'sea'],
+  [6, 'One seal, one card, and a war to stay out of.', 'sea'],
   [7, 'A safe room, and a park next door that is full of something.', 'cub'],
   [8, 'Samantha has rolled all the way to the south coast and been eaten.', 'shi'],
   [10, 'The park is a cemetery, and it locks.', 'gat'],
   [11, 'A forgotten god asks for help from the wrong side of the door.', 'yel'],
-  [12, 'A trip out to a talk show about Carl\'s childhood. The host slips him a message in code, and is banned for it.'],
+  [12, 'A trip out to a talk show. Donut goes first, and then they want Carl\'s childhood.'],
+  [13, 'The host slips Carl a message in code, and is banned for it.'],
   [14, 'A run through the fog to the chapel.', 'chp'],
   [15, 'Seven shrines, one choice.', 'chp'],
   [16, 'Anton dies, and Paz is turned into a card.', 'chp'],
@@ -287,7 +290,8 @@ const STORY = [
   [26, 'Samantha is free, and the spider comes too.', 'shi'],
   [27, 'They hear what the next two weeks were for.', 'pah'],
   [29, 'Hours of practice. Most of the cards cannot stand each other.', 'dsr'],
-  [31, 'The plan to kill Astrid goes wrong in every way it can, and works.', 'des'],
+  [31, 'Samantha is let into the club to make trouble, and Carl goes to work behind the shops.', 'des'],
+  [32, 'The plan to kill Astrid goes wrong in every way it can, and works.', 'des'],
   [36, 'Odette will not be on their side of Faction Wars. She is coming down as a goddess.'],
   [37, 'Donut has to choose the next place on her own. She picks Miami.'],
   [38, 'The game says Iowa and delivers Florida. Then it delivers Iowa too.', 'rob'],
@@ -302,8 +306,8 @@ const STORY = [
   [54, 'The seals are singing.', 'cho'],
   [55, 'Everything lands on the road at once.', 'agu'],
   [56, 'Quan takes both keys.', 'wod'],
-  [58, 'Quan dies on the steps of the first stairwell.', 'cap'],
-  [59, 'So does Ren.', 'cap'],
+  [58, 'Quan dies a few feet from the stairs he came for.', 'cap'],
+  [59, 'Ren gives everything away and stays.', 'cap'],
   [60, 'One key left, and Sister Ines wants nobody to use it.', 'jes'],
   [62, 'Carl works out how to get everybody down with no keys at all.', 'foc'],
   [63, 'The guild arrives through Imani\'s door.', 'jes'],
@@ -323,14 +327,16 @@ const RULES = [
   [1, 'You can go 99 kilometres from where you start, but only six out to sea.'],
   [1, 'Monsters come from local stories. The further out you go, the harder they are.'],
   [1, 'Squads are five at most, and each has to find six monsters to go with it.'],
-  [1, 'Get a monster under 5% health and stab it with your flag, and it turns into a card called a totem.'],
+  [1, 'Get a monster under 5% health and stab it with your flag, and it turns into a card called a totem. Every squad has twenty flags and gets no more.'],
+  [1, 'Whoever gets through may keep one card when the floor ends.'],
   [1, 'After fourteen days everybody goes somewhere else to win a key.'],
   [1, 'Things taken from Earth turn to dust when the floor ends.'],
   [4, 'Cars drive themselves until something blocks them, and then the rest pile in behind. Most roads are stuck within hours.'],
-  [8, 'In a card battle the leader has four cards in hand and draws another every ten seconds. She cannot use magic or her inventory until it is over.'],
+  [8, 'In a card battle the leader has four cards in hand and draws another every ten seconds. She cannot use magic or her inventory until the deck runs out.'],
   [8, 'You can only throw away one card every thirty seconds.'],
   [8, 'Totems fight for a minute or two and vanish. The other kinds of card boost them, trap them or change the rules.'],
   [8, 'Every safe room has a practice arena.'],
+  [11, 'A monster can walk into a safe room. It is only thrown out when it attacks somebody.'],
   [27, 'Phase two starts at 12:01 on the morning of December 24. The leader has sixty seconds to pick a place. The key is ten to fifteen kilometres away, and there are forty-eight hours to get it.'],
   [27, 'Phase three starts at midnight on December 26. Squads with a key are dropped back in their first area. Squads without one are put in front of somebody else\'s door.'],
   [38, 'Nine opponents stand along the way, each with a numbered token. The tenth has the key.'],
@@ -354,6 +360,7 @@ const CHECKS = [
   [24, 'fits', 'Carl thinks the south coast must be near the edge of the area. It is only 50 kilometres from the start, but nobody can go more than six out to sea.'],
   [24, 'fits', 'The crabs cross from left to right and head for the sea. On a road running east that is south, where the sea is.'],
   [38, 'odd', 'The real Robert the Doll lives in Key West. This house cannot be there, because the road goes on west of it.'],
+  [40, 'sum', 'The safe room on the parking lot and the one in the shrimp shack could be the same place. The book never says, so the map keeps both.'],
   [48, 'fits', 'Carl puts Cuba at a hundred miles or so from here. From the middle of the Keys it is about 110.'],
   [49, 'fits', 'He finds Homestead right on the northern limit. A 99 kilometre circle round the middle of the Keys ends right there.'],
   [49, 'odd', 'Louis guesses forty minutes by road. From the middle of the Keys it is nearer an hour and a half.'],
@@ -467,6 +474,7 @@ const MAP = {
     { id: 'start', label: '', ch: 999, box: [-1.2, -.8, 1.2, 1.2] }, { id: 'south', label: '', ch: 999, box: [-10, -58, 40, -18] }, { id: 'web', label: '', ch: 999, box: [13, -57, 36, -43] }, { id: 'keys', label: '', ch: 999, box: [MND[0] - 1.4, MND[1] - 2.2, HOUSE[0] + 1.6, HOUSE[1] + 2] }, { id: 'west', label: '', ch: 999, box: [-37, -25, 3, 4] }],
   region: CH => CH < 2 ? 'start' : CH < 8 ? 'city' : CH < 10 ? 'cuba' : CH < 20 ? 'cem' : CH < 24 ? 'cuba' : CH < 25 ? 'south' : CH < 27 ? 'web' : CH < 30 ? 'south' : CH < 38 ? 'cuba' : CH < 41 ? 'keys' : CH < 48 ? 'iowa' : CH < 49 ? 'keys' : CH < 52 ? 'fla' : CH < 58 ? 'west' : CH < SCOUR ? 'city' : 'cuba',
   early: () => null,
+  me: CH => [[23, 24], [49, 51], [68, 69]].some(([a, b]) => CH >= a && CH <= b) ? 'Carl' : 'Carl & Donut',
   hoodKind: o => ({ cem: CH < 10 ? 'Park' : 'Cemetery', web: 'Territory', iow: 'Moved ground' })[o.id],
   legend: CH => 'The coast and the named places are where they are on the real Earth, drawn to scale in kilometres. Streets are only texture. The dashed line is how far crawlers may go. Zoomed out, only the main places show.' + (CH >= 38 ? ' Florida is in its true place, but on this floor the two areas are not joined.' : '') + (CH >= 41 ? ' The piece of Iowa is laid out from the book\'s directions, and its size is a guess.' : '') + (CH >= 54 ? ' The red along the north coast is the sea of zombies.' : '') + (CH >= 69 ? ' The burning lines are Carl\'s footsteps.' : ''),
   labels: CH => [[-24, -30, 'Cuba', 0, .2], [6, 9.6, 'Straits of Florida', 0, .2], ...(CH >= 4 ? [[1.15, .1, 'Old Havana', 0, 3], [-6.9, -2.9, 'Miramar', 0, 2.4], [-3.35, .42, 'Vedado', 0, 3]] : []), ...(CH >= 8 ? [[53, -66, 'The big bay', 0, .2]] : []), ...(CH >= 38 ? [[150, 246, 'Florida', 0, .2], [150, 188, 'The Keys', 0, .2]] : []), ...(CH >= 41 && CH < 48 ? [[...io(-.02, .045), 'street', 0, 20]] : [])],

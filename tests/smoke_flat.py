@@ -1,7 +1,8 @@
 """Smoke test for the flat maps (floors 1, 2, 3 and 5 to 11) and the menu.
 
 Steps each map through every chapter and every place on it, and fails on a script error, on any chapter
-tag later than the slider, or on a place that shows before its chapter. Then follows the menu links.
+tag later than the slider, or on a place that shows before its chapter. Taps the map and its buttons at every
+chapter too. Then follows the menu links.
 
     python3 tests/smoke_flat.py     # set CHROME=/path/to/chrome to use a system browser
 """
@@ -26,6 +27,20 @@ READ = '''() => {
 }'''
 
 
+# tap every marker on screen and press every button on the map
+TAP = '''() => {
+  const svg = document.getElementById('map'); let n = 0;
+  for (const b of document.querySelectorAll('.tools button, .mapbtns button')) if (!b.hidden) b.click();
+  for (const m of document.querySelectorAll('.mk[data-id] .hit')) {
+    const b = m.getBoundingClientRect(), o = { clientX: b.left + b.width / 2, clientY: b.top + b.height / 2, bubbles: true, pointerId: 1, pointerType: 'mouse' };
+    if (!b.width || !svg.contains(document.elementFromPoint(o.clientX, o.clientY))) continue;
+    svg.dispatchEvent(new PointerEvent('pointerdown', o)); svg.dispatchEvent(new PointerEvent('pointerup', o)); n++;
+  }
+  const ok = !n || document.getElementById('t-info').getAttribute('aria-selected') === 'true';
+  document.getElementById('bReset').click(); return ok;
+}'''
+
+
 async def main():
     problems = []
     async with async_playwright() as p:
@@ -38,6 +53,8 @@ async def main():
             await page.goto((ROOT / name).as_uri())
             for ch in range(first, chapters + 1):
                 await page.fill('#ch', str(ch))
+                if not await page.evaluate(TAP):
+                    problems.append('%s ch%d a tap on the map opened nothing' % (name, ch))
                 # every tab, then every card listed under Places, read in one go because floor 6 has thousands of them
                 for where, text, tags in await page.evaluate(READ):
                     if where not in ('story', 'rules', 'places'):

@@ -4,11 +4,7 @@
    The factory and the apartment building are drawn from the side, because the way through them goes up and down. The rest is from above.
    Units are the sheet's own. x runs right, y runs up.
    conf: b = the book says where, w = worked out from the book's directions, g = a guess in the right area. */
-const UU = 10, P2 = (x, y) => `${(x * UU).toFixed(1)} ${(-y * UU).toFixed(1)}`, poly = (a, z) => 'M' + a.map(p => P2(...p)).join('L') + (z ? 'z' : '');
-const disc = (x, y, r) => `M${P2(x - r, y)}a${r * UU} ${r * UU} 0 1 0 ${2 * r * UU} 0a${r * UU} ${r * UU} 0 1 0 ${-2 * r * UU} 0z`, bx = (x0, y0, x1, y1) => poly([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], true);
-const curve = a => { let d = 'M' + P2(...a[0]); for (let i = 0; i < a.length - 1; i++) { const p = a[i - 1] || a[i], q = a[i], r = a[i + 1], s = a[i + 2] || r; d += `C${P2(q[0] + (r[0] - p[0]) / 6, q[1] + (r[1] - p[1]) / 6)} ${P2(r[0] - (s[0] - q[0]) / 6, r[1] - (s[1] - q[1]) / 6)} ${P2(...r)}`; } return d; };
-const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647, D = Math.PI / 180, at = (deg, r, o = [0, 0]) => [o[0] + r * Math.sin(deg * D), o[1] + r * Math.cos(deg * D)]; // a compass bearing and a distance
-const blob = (x, y, rx, ry, s, n = 30) => { const q = rnd(s * 977), o = q() * 6; return Array.from({ length: n }, (_, i) => { const a = i / n * 2 * Math.PI, k = .93 + .07 * Math.sin(3 * a + o) + (q() - .5) * .08; return [x + k * rx * Math.cos(a), y + k * ry * Math.sin(a)]; }); };
+const UU = 10, { P2, poly, disc, bx, curve } = pen(UU);
 const track = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy); return (s, o = 0) => [a[0] + dx * s - dy / l * o, a[1] + dy * s + dx / l * o]; }; // s runs 0 to 1 from start to finish, o is to the driver's left
 const strip = (t, a, b, w, s) => { const q = rnd(s), n = 40, e = k => Array.from({ length: n + 1 }, (_, i) => t(a + (b - a) * i / n, k * (w + (q() - .5) * w * .22))); return [...e(1), ...e(-1).reverse()]; };
 
@@ -62,7 +58,7 @@ const HOODS = [
   { id: 'h1', name: 'Heat 1', x: -62, y: 16, w: 52, h: 66, at: [H1(.42, 8.6)], out: 1, ch: 3, col: '#3f7fd0', conf: 'b', shape: poly(strip(H1, -.05, 1, 5.6, 11), true), why: [[3, 'The length, the surface and the caves are read out at the start. The GPS shows a nearly straight line.']], notes: [
     [3, 'The Caves of the Screeching Death Manatees. Paved and mostly flat, 53 km, six hours allowed, and nothing to do but reach the end.'],
     [3, 'Black night, stars, thin sick trees and the glint of water on both sides.'],
-    [5, 'Slimy water lies right up to the road inside the cave. The manatees further in have been torn in half by the team in front.'],
+    [5, 'Slimy water lies right up to the road inside the cave. The manatees further in have been torn in half by the Jugglers\' giant dog.'],
     [5, 'It takes nearly four hours, towing a minivan.']] },
   { id: 'h2', name: 'Heat 2', x: 18, y: 16, w: 50, h: 72, at: [H2(.42, -8.6)], out: 1, ch: 17, col: '#9ab6c9', conf: 'b', shape: poly(strip(H2, -.05, 1, 5.6, 12), true), why: [[17, 'The GPS map shows two roads of the same length, with a monster about halfway along each and close to one another.']], notes: [
     [17, 'Paved, rolling hills, 10 km, three hours allowed. Each team gets one of two roads and has to stay on it.'],
@@ -129,14 +125,16 @@ const PLACES = [
     [6, 'Damage is put right between races as long as the gremlin is alive. First upgrade: legs like a spider\'s, for when wheels will not do.'],
     [7, 'The safe room is through a door in the wall, as always, but there is a ten hour limit on being in it. Killing things buys more.'],
     [12, 'Door 7 on the roundabout.'],
-    [22, 'Door 7 again, and last this time. The audience picks the upgrade, and picks a talking pet throne.'],
+    [22, 'Door 7 again, and last this time. The audience picks the upgrade.'],
+    [23, 'It is a throne for a pet.'],
     [32, 'Door 1.'],
     [33, 'What is left of the truck comes home in a wheelbarrow, still talking.'],
     [40, 'Three new upgrades: a gyro so it cannot tip over, a shield, and tires that grip anything and change size.'],
     [44, 'At the pit stop the door has to stay open, so Mongo and the shark stand guard over Hedy.'],
     [51, 'Door 1 again.'],
     [52, 'A shield that floats, a heat sink, rockets, and one Golden upgrade that lets the truck drive upside down and fold itself thin.'],
-    [66, 'Door 4, last once more. The audience gives the GPS a body.'],
+    [67, 'Door 4, last once more. The audience picks again.'],
+    [73, 'This time the prize is a body for the GPS, the size of a doll and made of light.'],
     [77, 'Door 2.'],
     [78, 'The last upgrade makes the rockets strong enough to reach the roof of a building. Whatever is in the garage goes down to the next floor with the winner.'],
     [87, 'Donut opens two dead teams\' garages with Dwight\'s keys and moves the bear and the giant dog in here.']] },
@@ -146,7 +144,7 @@ const PLACES = [
     [24, 'Jasha pours a drink on the ground for the sluggalos.'],
     [53, 'Osvaldo\'s team drink here now.'],
     [71, 'Nobody waves. Both sides know what the next race means.'],
-    [76, 'While Samantha kept the two of them talking, Carl had swapped one peach can for a bomb. The cooler goes back into the van before each race.']] },
+    [76, 'While Samantha kept the two of them talking, Carl had swapped one peach can for a bomb. The cooler goes back into the van before each race. He cannot tell whether he is ahead or last, and a friend needs him, so he sets it off.']] },
   { id: 'dom', kind: 'gate', name: 'Lady Dominators\' garage', x: 0, y: 0, ch: 12, gone: 66, conf: 'b', move: door('dom').filter(d => d[0] < 66), why: [[12, 'The number on the door is their place in the last race.']], notes: [
     [12, 'The team the fox wants dead first: two womantaurs and the half mantaur they keep.'],
     [13, 'The third one waves from the back in a black rubber suit. He is a mantaur cut in half from head to foot, and he has to be Corcunda, the partner Dong Quixote has been looking for.'],
@@ -172,7 +170,7 @@ const PLACES = [
     [35, 'They walk past it on the way up the street.']] },
   { id: 'cwu', kind: 'shop', lab: [[14, 'A blank shop front'], [35, 'C&W&U'], [37, 'Chicken and Waffles and Upgrades']], x: CWU[0], y: CWU[1], ch: 14, big: 1, conf: 'b', plan: 'cwu', planCh: 37, why: [[14, 'On a street with some of the temples and shops.'], [35, 'At the far end of it.']], notes: [
     [14, 'No sign, only a note that C&W&U will open soon and does illegal modifications.'],
-    [23, 'A gremlin hands Carl a dirty drawing on the shop\'s paper. Under it is a message from Akuma, the war mage: come alone once the place opens.'],
+    [23, 'A gremlin hands Carl a dirty drawing on the shop\'s paper. Under it is a message from Akuma, the war mage: kill two teams in the next heat, then come alone once the place opens.'],
     [35, 'Open, with its lights on.'],
     [37, 'A fifties diner run by imps. Push the jukebox and there is a corridor behind it, then a counter for upgrades with a dead imp on it.'],
     [37, 'Behind the poster of the yak is a trapped door, and Akuma is behind that with a milkshake.'],
@@ -197,6 +195,7 @@ const PLACES = [
   { id: 'loll', kind: 'shop', name: 'The Lollipop', x: LOLLI[0], y: LOLLI[1], ch: 14, big: 1, conf: 'b', plan: 'loll', planCh: 15, why: [[14, 'Next door to the Hairpin.']], notes: [
     [14, 'A neon gremlin waving a lollipop, and a karaoke sign.'],
     [15, 'Packed with racers. Carl\'s friends have the table at the very back. No safe rules in here either.'],
+    [16, 'Prepotente has three special pet biscuits, and wants to use the worst of them to turn a goat he misses into a girlfriend. Donut talks him out of it.'],
     [39, 'Some songs in the book have a secret mark. Sing one well enough and a guild opens.'],
     [54, 'Carl and Donut put their names down.'],
     [57, 'They get through the song while the whole bar fights round them, and the ceiling burns. Donut fails. For Carl a door lights up in the side wall.'],
@@ -212,7 +211,7 @@ const PLACES = [
     [26, 'All that is left for heat 3 is two ghouls.'],
     [33, 'The price has gone up, because Carl\'s last two hires died.'],
     [34, 'A toad, a badger and a fire fairy, sold as a set.'],
-    [71, 'Pontiff, who used to be a stripper and drove for One Fine Pig\'s side in heat 2.'],
+    [71, 'Pontiff, who used to be a stripper and swung a hammer for One Fine Pig in heat 2.'],
     [73, 'And Nester, who can sense empty space through walls.']] },
   { id: 'out', kind: 'sign', name: 'Outreach Guild', x: OUT[0], y: OUT[1], ch: 78, conf: 'g', why: [[78, 'In Hungry Eyes. The street is not given.']], notes: [
     [78, 'Where crawlers take their exit deals. It opens after heat 6 and shuts when heat 7 starts.'],
@@ -244,7 +243,7 @@ const PLACES = [
     [20, 'The other four teams stand on a hill of their own across the way.']] },
   { id: 'poc', kind: 'boss', name: 'Prison Pocket', x: L2(.51)[0], y: L2(.51)[1], ch: 20, big: 1, f: 7, conf: 'b', plan: 'val', why: [[20, 'In the dip, right in the middle of Carl\'s road. The GPS had it about halfway.']], notes: [
     [20, 'Province boss, level 170, a kangaroo about twenty feet tall. No vehicle gets past until it is dead.'],
-    [20, 'Its young have drowned or starved and it wants new ones for its pouch. One of them is a man in a dead one\'s skin.'],
+    [20, 'Its young have starved and it wants new ones for its pouch. One of them is a man in a dead one\'s skin.'],
     [20, 'It heals fast. The inside of the pouch is the only weak place.'],
     [21, 'Carl puts the skin on, is stuffed into the pouch, leaves two bombs at the bottom and phases out. He cannot take the skin off for twelve hours.']] },
   { id: 'fou', kind: 'boss', name: 'Party Foul', x: R2(.51)[0], y: R2(.51)[1], ch: 20, conf: 'b', why: [[20, 'On the other road, about a hundred metres from the first one.']], notes: [
@@ -257,7 +256,7 @@ const PLACES = [
   { id: 's3', kind: 'flag', name: 'Start of heat 3', x: H3(0)[0], y: H3(0)[1], ch: 30, f: 8, conf: 'b', plan: 'ramp', why: [[30, 'The top of the slope.']], notes: [
     [30, 'Seven teams side by side in the order they finished last time, so Carl is on the end.'],
     [30, 'For the first ninety seconds nothing can hurt anybody.'],
-    [30, 'Gluteus Maxx is driving. He has taken something of Samantha\'s for his nerves, twice.'],
+    [30, 'Gluteus Maxx is driving. He has taken two of the pills that Samantha swears by, and says he can taste time.'],
     [31, 'It ends in one straight charge, with Carl second and the unicorn already far ahead on a rocket.']] },
   { id: 'goo', kind: 'mob', name: 'Where the slime came down', x: H3(.17, 2.2)[0], y: H3(.17, 2.2)[1], ch: 31, conf: 'w', why: [[31, 'After the shields drop, on the far side of the road from Carl.']], notes: [
     [31, 'Carl\'s missiles cover Team Sparkles in green slime, and Carl goes by.'],
@@ -404,7 +403,7 @@ const PLACES = [
     [75, 'His wife and son, if they had never split up. Ring four is under the boy\'s bed.'],
     [75, 'His mother notices her own eyes in the middle of it.']] },
   { id: 'a310', kind: 'ring', name: 'Apartment 310', x: 5, y: fl(3) + 3, ch: 75, big: 1, conf: 'b', plan: 'a310', why: [[75, 'Third floor, reached through the floor above.']], notes: [
-    [75, 'Imani\'s family, if she had never moved away. She is here too, thin and tired, on the phone for an ambulance.'],
+    [75, 'Imani\'s family. She is here too, thin and tired, on the phone for an ambulance.'],
     [75, 'Ring five is on the barred window. The shells burst while the truck is climbing to it.'],
     [76, 'Carl waits for Elle and Imani, and they all drop out together.'],
     [76, 'Imani says it was good to see. The man on the floor is her uncle, and he would have died whether she left or not.']] },
@@ -429,9 +428,8 @@ const PLACES = [
   { id: 'stair', kind: 'gate', name: 'The stairs', x: STAIR, y: fl(6) + 3, ch: 73, conf: 'w', why: [[73, 'One of the ways down that the GPS can see.']], notes: [
     [73, 'There are also the sewer pipes, and plenty of gaps inside the walls.'],
     [75, 'Somebody has blown a hole in the door, high up, and there is a line to get through.']] },
-  { id: 'van', kind: 'x', name: 'The bugbears\' van', x: 13.4, y: G0 + 1, ch: 76, conf: 'b', why: [[76, 'Somewhere close to the finish.'], [77, 'In the hallway between 130 and the lobby.']], notes: [
-    [76, 'Carl cannot tell whether he is ahead or last, and he wants to go back for a friend. He sets off the bomb in the beer.'],
-    [77, 'They were only a little way short of the finish line. Osvaldo had not been ahead at all.']] },
+  { id: 'van', kind: 'x', name: 'The bugbears\' van', x: 13.4, y: G0 + 1, ch: 77, conf: 'b', why: [[77, 'In the hallway between 130 and the lobby.']], notes: [
+    [77, 'This is as far as they got. They were only a little way short of the finish line. Osvaldo had not been ahead at all.']] },
   { id: 'f6', kind: 'flag', name: 'The lobby', x: -8, y: G0 + 2.4, ch: 77, big: 1, f: 11, conf: 'b', plan: 'lob', planCh: 80, why: [[73, 'The finish line is the lobby.']], notes: [
     [77, 'Second, behind a unicorn who slept through all of it.'],
     [80, 'The start of heat 7. Every heat has a metal awning round the edge of the room, and each one still has its own roundabout behind it.'],
@@ -518,7 +516,7 @@ const STORY = [
   [73, 'Li Na and 227 more are on their way to the Cabaret.', 'pine'],
   [73, 'The last track is an apartment building, and they are the size of a toy.', 'a712'],
   [75, 'Down through three families in a row. The beetles come out.', 'a310'],
-  [76, 'Carl kills two friends so that he can go back for another.', 'van'],
+  [76, 'Carl kills two friends so that he can go back for another.', 'a231'],
   [77, 'They talk Prepotente down from his mother\'s piano and get to the lobby second.', 'a130'],
   [78, 'Fewer than a thousand crawlers left, and only one team in each heat may live through the next race.', 'gar'],
   [79, 'Most of them take the deal. Osvaldo will not.', 'out'],
@@ -554,7 +552,7 @@ const RULES = [
   [51, 'Heat 4, first to last: Carl and Donut, the Lady Dominators, Team Flamengo, Team Free Love, Team Sparkles. Out: One Fine Pig.'],
   [51, 'From heat 5 on bubbles can be stolen. Touch another for more than five seconds and one of you may drive off with both.'],
   [66, 'Heat 5, first to last: Team Sparkles, Team Free Love, Team Flamengo, Carl and Donut. Out: the Lady Dominators.'],
-  [67, 'Heats 6 and 7 share one track, down and then back, with two hours between them and no safe room until the last one starts.'],
+  [67, 'Heats 6 and 7 share one track, down and then back, with two hours between them and no safe room in the gap.'],
   [77, 'Heat 6, first to last: Team Sparkles, Carl and Donut, Team Flamengo. Out: Team Free Love.'],
   [68, 'Heat 7 is three teams to a heat, and only the first one lives.'],
   [81, 'Scolopendra will attack nine times. The first can change anyone into something else. For crawlers it lasts until they leave the floor.'],
@@ -600,7 +598,6 @@ const NEARL = [LOLLI[0] - 1, LOLLI[1] + 1.4], ROUTE = [
 ];
 
 const chk = (x, y, w, h, n = 10) => { let d = ''; for (let j = 0; j * n < h; j++) for (let i = 0; i * n < w; i++) if ((i + j) % 2) d += `M${x + i * n} ${y + j * n}h${Math.min(n, w - i * n)}v${Math.min(n, h - j * n)}h${-Math.min(n, w - i * n)}z`; return `<path class="chk10" d="${d}"/>`; };
-const seat = (x, y, w, h, t) => box(x, y, w, h, 'f') + txt(x + w / 2, y + h / 2 + 4, t);
 const PLANS = {
   gar: { w: 340, h: 214, get cap() { return CH < 7 ? 'From above. The tiles, the big door, the chains and the corner the gremlins start in are from the book. The rest is a guess.' : 'From above. The door to the safe room is in here somewhere. Where it stands is a guess.'; }, svg: () => {
     let s = box(30, 26, 280, 160, 'room') + chk(34, 30, 272, 152) + '<rect class="door" x="96" y="20" width="148" height="9"/>' + '<path class="dash" d="M60 30V182M280 30V182M30 70H310M30 140H310"/>';
@@ -679,7 +676,7 @@ const SCENE = (() => {
   S.grass = Array.from({ length: 240 }, () => { const [x, y] = H3(-.03 + q() * 1.02, (q() < .5 ? -1 : 1) * (1.9 + q() * 4)); return `M${P2(x, y)}l1.5 -4l1.5 4`; }).join('');
   S.skull = dots(210, () => H3(q() ** .9 * .97, (q() - .5) * 3), .08, .2);
   // heat 4
-  const jb = blob(-91, 38.5, 30.5, 28.6, 14), sb = blob(-92, -30.6, 19, 16.4, 16), db = blob(-113.4, -1.6, 9.8, 10.4, 17);
+  const jb = blob(-91, 38.5, 30.5, 28.6, 14), sb = blob(-92, -30.6, 19, 16.4, 16);
   S.tree = inBlob(jb, 900, (x, y) => { const r = .5 + q() * .6; return disc(x, y, r); });
   S.ways = Array.from({ length: 26 }, (_, i) => { const k = (i - 12.5) / 12.5, w = 26 * k; return curve([FORK, [FORK[0] + w * .35, 57], [FORK[0] + w * (.7 + q() * .3) + (q() - .5) * 4, 47 + (q() - .5) * 5], [FORK[0] + w * (.7 + q() * .35) + (q() - .5) * 6, 35 + (q() - .5) * 6], [FORK[0] + w * (.5 + q() * .3) + (q() - .5) * 5, 24 + (q() - .5) * 3], [FORK[0] + w * .22, 14], PIT]); }).join('');
   S.slum = inBlob(sb, 520, (x, y) => bx(Math.round(x * .8) / .8, Math.round(y) + .06, Math.round(x * .8) / .8 + .5 + q() * .5, Math.round(y) + .8));
@@ -711,6 +708,7 @@ const MAP = {
     { id: 'go', label: '', ch: 999, box: [-67, 73, -53, 89] }, { id: 'jun', label: '', ch: 999, box: [-123, 6, -60, 70] }, { id: 'upa', label: '', ch: 999, box: [-106, -13, -78, 11] }, { id: 'par', label: '', ch: 999, box: [-83, -17, -31, 25] }, { id: 'near', label: '', ch: 999, box: [-32, -18, 4, 24] }],
   region: CH => CH < 3 ? 'go' : CH < 6 ? 'h1' : CH < 12 ? 'near' : CH < 17 ? 'town' : CH < 23 ? 'h2' : CH < 30 ? 'town' : CH < 33 ? 'h3' : CH < 40 ? 'town' : CH < 44 ? 'jun' : CH < 48 ? 'upa' : CH < 52 ? 'par' : CH < 62 ? 'town' : CH < 67 ? 'h5' : CH < 73 ? 'town' : CH < 78 ? 'h67' : CH < 80 ? 'town' : CH < 84 ? 'h67' : CH < 87 ? 'town' : 'h67',
   early: () => null,
+  me: CH => CH === 58 ? 'Carl' : 'Carl & Donut',
   hoodKind: o => ({ ring: 'Home between races', vill: 'The town', upa: 'Pit stop', slum: 'Another track', cliff: 'Another track' })[o.id] || 'Track',
   legend: CH => 'The book never puts the races on one map, so this sheet is arranged like a race program: the garages and the town in the middle, and a panel for each track around them. Every panel has its own scale, and where a panel sits means nothing.' + (CH >= 12 ? ' The doors on the roundabout change with every result.' : '') + (CH >= 44 ? ' In the panels round Upano, up is north. That is the only place the book gives a compass direction.' : '') + (CH >= 59 ? ' The factory is drawn from the side.' : '') + (CH >= 73 ? ' So is the building.' : '') + ' The dashed line is Carl. Trees, hail, stalls and side roads are only texture.',
   labels: CH => [...(CH >= 12 ? doorsAt(CH).all.filter(t => CH < 84 && !['us', 'pig', CH < 66 ? 'dom' : ''].includes(t.k)).map(t => [...at(t.deg, 12.6, RB), TEAM[t.k], 0, 1.15]) : []), ...(CH >= 14 ? [[13.6, 4.4, 'temples and shops', 0, 1.6], [9.8, -5.6, 'shops', 0, 1.6], [14.8, -4.3, 'bars', 0, 1.6]] : []),

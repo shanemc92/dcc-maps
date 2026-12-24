@@ -1,11 +1,13 @@
 # Apache. Mirrors the meta CSP in each page, plus frame-ancestors, which
-# browsers ignore in a meta tag and only honour here. Widen both together
-# (build.py holds the meta copy) or the stricter one wins.
+# browsers ignore in a meta tag and only honour here. The meta copy is stricter
+# about scripts: it lists the hash of each one, which cannot be done here because
+# every page differs. Widen both together (build.py holds the meta copy) or the
+# stricter one wins.
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "no-referrer"
-  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), interest-cohort=()"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), browsing-topics=()"
   Header always set Content-Security-Policy "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 </IfModule>
 <IfModule mod_mime.c>

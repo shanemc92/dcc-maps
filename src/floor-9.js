@@ -3,10 +3,7 @@
    picture (px() below turns its pixels into miles). The picture has no scale, so the scale comes from three distances in the text.
    Units are miles, x runs east, y runs north, and 0,0 is the bottom of Larracos. The city is drawn at its real size, which is tiny.
    conf: b = the book says where, w = worked out from the book's directions, g = a guess in the right area. */
-const UU = 10, P2 = (x, y) => `${(x * UU).toFixed(3)} ${(-y * UU).toFixed(3)}`, poly = (a, z) => 'M' + a.map(p => P2(...p)).join('L') + (z ? 'z' : '');
-const disc = (x, y, r) => `M${P2(x - r, y)}a${r * UU} ${r * UU} 0 1 0 ${2 * r * UU} 0a${r * UU} ${r * UU} 0 1 0 ${-2 * r * UU} 0z`, rect = (x, y, w, h) => poly([[x - w / 2, y - h / 2], [x + w / 2, y - h / 2], [x + w / 2, y + h / 2], [x - w / 2, y + h / 2]], true);
-const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647, D = Math.PI / 180;
-const at = (deg, r, o = [0, 0]) => [o[0] + r * Math.sin(deg * D), o[1] + r * Math.cos(deg * D)]; // a compass bearing and a distance
+const UU = 10, { P2, poly, disc, rect } = pen(UU, 3);
 const arc = (a, b, r, o) => { const n = Math.max(1, Math.ceil(Math.abs(b - a) / 3)); return Array.from({ length: n + 1 }, (_, i) => at(a + (b - a) * i / n, r, o)); };
 const px = (x, y) => [(x - 600) / 9, (885 - y) / 9], RIM = 83, HOLE = .28, TOWN = .5;
 
@@ -31,23 +28,23 @@ const lands = (i, at, notes, why) => ({ id: 's' + i, lab: HOLD[i].map(([c, o]) =
 // Larracos from above. Level 66 is the top ring and level 1 the bottom one.
 const lev = n => .03 + (HOLE - .03) * n / 66, FALL = 14, ringAt = (n, deg) => at(deg, lev(n) + .002);
 const COLL = [134, 254], NEST = at(176, .298), CLOCK = at(146, .325), DAGDA = at(138, .335), POSS = at(315, .487), TENT = [.022, -.02];
-const DOCK = [C3[0] + 3.9, C3[1] + 2.6], LAKE = [C3[0] + .13, C3[1] - .07], BAIT = [C3[0] + .06, C3[1] - .035], BARR = [C3[0], C3[1] + .1], PARLEY = [C3[0], C3[1] + .47], CAMP = .3;
+const SKUNK = at(62, 77.2), DOCK = at(63, 77.8), LAKE = [C3[0] + .13, C3[1] - .07], BAIT = [C3[0] + .06, C3[1] - .035], BARR = [C3[0], C3[1] + .1], PARLEY = [C3[0], C3[1] + .47], CAMP = .3;
 // the southern front, turned to lie along the border: s(along, out) with out counted from the border towards the nagas
 const SA = Math.atan2(BORDER[3][2][1] - BORDER[3][1][1], BORDER[3][2][0] - BORDER[3][1][0]), sf = (a, o) => [SG[0] + a * Math.cos(SA) + o * Math.sin(SA), SG[1] + a * Math.sin(SA) - o * Math.cos(SA)];
 const NA = Math.atan2(BORDER[2][2][1] - BORDER[2][1][1], BORDER[2][2][0] - BORDER[2][1][0]), nf = (a, o) => [NG[0] + a * Math.cos(NA) - o * Math.sin(NA), NG[1] + a * Math.sin(NA) + o * Math.cos(NA)];
 const M = .000621, TR = [-125 * M, 125 * M, 225 * M, 325 * M]; // the trenches: 250 metres of no man's land, then 100 metres apart
 // the far side of the map
 const EDGE = [C8[0] - 1.9, C8[1] + 2.47], BEAM = [EDGE[0] - .6, EDGE[1] + .8], FIELD = [C8[0] + 3.7, C8[1] + .2], SHED = [C8[0] + .35, C8[1] - .25], DROP = [-32.5, 31.6], YAR = [C9[0] - 1, C9[1] + .1], PILE = [C6[0] - .8, C6[1] - .5], STAND = [-20.5, 22.5];
-const WOODS = [[DOCK[0] + .3, DOCK[1] + .4, 3.4, 71], [-38.2, 6.6, 6.35, 72], [-33.5, 33.6, 4.6, 73], [9.5, -41.5, 5.2, 74]];
-const blob = (x, y, r, s) => { const q = rnd(s * 977), n = 26, o = q() * 6; return Array.from({ length: n }, (_, i) => { const a = i / n * 2 * Math.PI, k = r * (.93 + .07 * Math.sin(3 * a + o) + (q() - .5) * .07); return [x + k * Math.cos(a), y + k * Math.sin(a)]; }); };
+const WOODS = [[-38.2, 6.6, 6.35, 72], [-33.5, 33.6, 4.6, 73], [9.5, -41.5, 5.2, 74]];
+const patch = (x, y, r, s) => { const q = rnd(s * 977), n = 26, o = q() * 6; return Array.from({ length: n }, (_, i) => { const a = i / n * 2 * Math.PI, k = r * (.93 + .07 * Math.sin(3 * a + o) + (q() - .5) * .07); return [x + k * Math.cos(a), y + k * Math.sin(a)]; }); };
 
 const HOODS = [
   lands(1, [-3.5, 41], [[1, 'Slice one of nine. The orcs of the Skull Empire play as the Bone Clan.'], [14, 'The only mountains on the floor, and the only castle that was here before the war.'], [14, 'It has the most rivers and lakes too. The big fast river rises here and ends up in Larracos.'], [56, 'Florin\'s battalion lines up along the river. A small orc garrison sits on the other bank.'], [60, 'The river bank opens and a tank the size of a mining truck jumps across, with the orc warlord inside it.'], [61, 'The mountain has blown up. Rock and ash come down for miles.'], [62, 'The warlord is dead and the NPCs get everything he had.'], [77, 'The lava has cooled in the river bed, so what is still coming out runs off in other directions.']]),
   lands(2, [20, 40], [[1, 'Slice two. The Operatic Collective, a race of blobs.'], [14, 'Rolling hills. A hundred thousand enemy troops are massing on this side of the Posse\'s northern border.'], [35, 'One of their own tanks has blown up in the middle of the army and killed their warlord. The orcs inherit the land.'], [45, 'Florin is three kilometres in and nobody is stopping him.'], [56, 'The Posse\'s soldiers have moved right through it to the river on the far side.']]),
   lands(3, [44, 21], [[1, 'Slice three, and home. The map marks it for Carl as soon as the war is announced.'], [12, 'Grass, white and yellow flowers, and a big orange sun straight overhead.'], [14, 'Flat, with a few hills. The small lake by the base is about the only water in it.'], [15, 'The outer forest is new this season, and full of leftover monsters from other floors.'], [20, 'The two borders that matter are each about ten miles from the base.'], [35, 'The dwarves have old tunnels under the whole floor, big enough for their digging machines.']]),
   lands(4, [44, -2], [[1, 'Slice four. The nagas, who call themselves the Blood Sultanate.'], [14, 'Ten thousand troops and a line of artillery wait on the Posse\'s side of it.'], [22, 'Flat by the border, then small hills behind the naga trenches.'], [55, 'Won. The warlord is dead, and her land is split between Donut and Katia.'], [56, 'Miles of gently rolling hills. The Posse fills them with traps and keeps its line on the old trenches instead.']]),
-  lands(5, [39, -34], [[1, 'Slice five. The Prism, led by Empress D\'Nadia of the saccathians.'], [22, 'Most of her army is up at the front, between the Posse and her castle.'], [27, 'She is dead, and the Posse owns the place without being able to keep it.'], [28, 'The Madness walk in as soon as Carl leaves. If they stay six hours it goes to the Dream.'], [39, 'It has gone to the Dream.']]),
-  lands(6, [5, -42.5], [[1, 'Slice six. The Dream, who are elves and very rich.'], [14, 'Their long range artillery is lent out to both fronts.'], [62, 'Three gods are loose in here.'], [66, 'Donut rolls the whole pile of prisoners out of here in a ball.'], [84, 'The last of the attacking teams is gone.']]),
+  lands(5, [39, -34], [[1, 'Slice five. The Prism, led by Empress D\'Nadia of the saccathians.'], [22, 'Most of her army is up at the front, between the Posse and her castle.'], [27, 'She is dead, and the Posse owns the place without being able to keep it.'], [28, 'Carl leaves one Madness soldier sitting in the throne room on purpose. If he stays six hours it goes to the Dream.'], [39, 'It has gone to the Dream.']]),
+  lands(6, [5, -42.5], [[1, 'Slice six. The Dream, who are elves and very rich.'], [14, 'Their long range artillery is lent out to both fronts.'], [62, 'Three gods are loose in here.'], [66, 'Donut rolls the whole pile of people out of here in a ball.'], [84, 'The last of the attacking teams is gone.']]),
   lands(7, [-27, -41], [[1, 'Slice seven. The Lemig Sortion.'], [17, 'Their base is the high elf castle from floor 6, which came down here with some of its people.'], [19, 'Out before the war has properly started. The Madness get the land.'], [68, 'Now it belongs to the Posse, like the rest of the Madness\'s land.']]),
   lands(8, [-48, -8], [[1, 'Slice eight. The Madness, run by a race of surgeons.'], [63, 'Flat prairie with woods above the castle. Thousands of traps shine in the grass.'], [68, 'Won.']]),
   lands(9, [-42, 40], [[1, 'Slice nine. The Reavers, who are nearly all machine.'], [18, 'Their border with Shanty Town has a bar on it.'], [61, 'Woods, on fire from the falling rock.'], [79, 'Hills and plains under gray ash. The traps are already cleared and there is nobody left.'], [80, 'Won.']]),
@@ -83,7 +80,8 @@ const PLACES = [
     [1, 'Nobody may attack the city until only four teams are left. Then whoever holds the throne room for six hours wins.'],
     [5, 'Built by the Semeru dwarves, and still under water. Samantha is sure her child is somewhere inside.'],
     [7, 'It stands on the thick roots the dwarves dug down to. They took that as a warning, and capped it.'],
-    [68, 'War mages have walked in. They can breathe under water.'],
+    [68, 'War mages have walked in.'],
+    [69, 'It is still under water. They can breathe it.'],
     [75, 'The water round it is turned to acid, then a digging machine knocks a hole in the floor and lets it out.'],
     [77, 'Li Na goes through it like a storm and the war mages leave by a portal.'],
     [78, 'Living wood cased in carved stone and gems, once. The wood has rotted, the roof is gone and the stones hardly hang together.'],
@@ -96,22 +94,22 @@ const PLACES = [
     [59, 'Louis\'s first bombs are for this place.'],
     [60, 'The bombs crack its shields so the dwarves below can stir up the lava. There was one more shield than anybody knew about, and the pressure has nowhere to go.'],
     [61, 'The mountain blows its top off. The throne room is still there, out in the open air, and the NPCs are standing in it.'],
-    [84, 'Emberus is waiting in the crater.']] },
+    [86, 'Emberus is waiting in the crater.']] },
   { id: 'c2', kind: 'castle', x: C2[0], y: C2[1], ch: 1, out: 1, f: 14, lab: [[1, 'Operatic castle']], conf: 'b', why: [[1, 'From the printed map.']], notes: [
-    [1, 'Home of the blobs. Nobody in the book ever goes there.'],
+    [1, 'Home of the blobs.'],
     [35, 'It belongs to the orcs now, who were the nearest ally.'],
     [39, 'Boomer talks loudly about taking it. That is a code, and the real target is the nagas.']] },
   { id: 'c3', kind: 'castle', x: C3[0], y: C3[1], ch: 1, big: 1, out: 1, f: .5, lab: [[1, 'Princess Posse base'], [13, 'The FUPA']], conf: 'b', why: [[1, 'From the printed map.'], [12, 'On a small hill above a lake.'], [20, 'About ten miles from the border on each side.']], plan: 'fup', planCh: 13, notes: [
     [1, 'Nothing here yet but a mark on the map.'],
     [12, 'Hundreds of former crawlers are building a wall round it. There are watchtowers, and a door twenty feet high that was hung badly.'],
     [13, 'The Fortress of Unyielding Power and Authority. Donut wants a word about the initials.'],
-    [13, 'Long halls with murder holes run in to a throne room twenty feet square, with no throne. A bodyguard blows himself up outside the flag room, or tries to.'],
+    [13, 'Long halls with murder holes run in to a throne room twenty feet square, with no throne. An ogre with bombs under his clothes is waiting outside the flag room. He dies before he can use them.'],
     [29, 'It has grown round the bait shop, and is five or six times the size of the Prism\'s castle.'],
     [30, 'One way in. Everyone still inside defends it from the front step.'],
     [40, 'Pink now.'],
     [55, 'Under it, Justice Light has built one long trap for anybody who comes for the throne.'],
-    [60, 'Thousands of Dream soldiers appear outside.'],
-    [64, 'Demons are getting up out of the dead, mostly among the attackers.'],
+    [59, 'Thousands of Dream soldiers appear outside.'],
+    [65, 'Demons are getting up out of the dead, mostly among the attackers.'],
     [86, 'The small trap in the middle of the big one was never meant for the throne room. It reaches into more than one world at a time.'],
     [87, 'Justice Light stays behind and cuts a piece of string.']] },
   { id: 'c4', kind: 'castle', x: C4[0], y: C4[1], ch: 1, out: 1, f: 10, lab: [[1, 'Naga castle'], [55, 'Empty naga castle']], conf: 'b', why: [[1, 'From the printed map.'], [22, 'About eight miles from the Posse\'s border, and oddly close to Shanty Town. Every other team built as far from the edges as they could.']], notes: [
@@ -125,32 +123,32 @@ const PLACES = [
     [1, 'Home of the saccathians.'],
     [25, 'More of a small warehouse than a castle, with three guards outside. Everyone else is at the front.'],
     [26, 'D\'Nadia dies in her throne room. Mongo gets the credit.'],
-    [28, 'Carl hires her rhinoceros builder, takes what he can carry and leaves traps behind.']] },
+    [28, 'Her rhinoceros guard works for Carl now. They take what they can carry and leave traps behind.']] },
   { id: 'c6', kind: 'castle', x: C6[0], y: C6[1], ch: 1, out: 1, f: 12, lab: [[1, 'Dream castle'], [63, 'Dream castle, flattened']], conf: 'b', why: [[1, 'From the printed map.']], notes: [
     [1, 'Home of the elves. Epitome Tagg is their warlord.'],
-    [60, 'Nearly the whole army has jumped to the FUPA. A god called Meatus turns up beside the empty castle, and a second god comes after him.'],
+    [59, 'Nearly the whole army has jumped to the FUPA. A god called Meatus turns up beside the empty castle, and a second god comes after him.'],
     [61, 'NPCs come up through the floor and take the throne room.'],
     [63, 'It falls down under three fighting gods. Whoever is in the throne room holds on.'],
     [79, 'Tran\'s battalion stands guard round what is left while the clock runs.'],
     [84, 'Everyone is called off. Tagg dies in a tent at the bottom of Larracos instead.']] },
   { id: 'c7', kind: 'castle', x: C7[0], y: C7[1], ch: 1, out: 1, f: 10, lab: [[1, 'Lemig castle'], [17, 'The Sugar Cube']], conf: 'b', why: [[1, 'From the printed map.']], plan: 'lem', planCh: 17, notes: [
     [1, 'Home of the Lemig Sortion. Their warlord is a big furry caterpillar.'],
-    [17, 'The white high elf castle from floor 6. Carl wakes up in the queen\'s ballroom near the top, with everyone else in it dead.'],
+    [17, 'The white high elf castle from floor 6. Carl wakes up in the queen\'s ballroom near the top, and nearly everyone else in it is dead.'],
     [18, 'Three teams argue about it in her private kitchen.'],
     [19, 'The caterpillar kills himself and his team is out. The ceasefire goes with him.']] },
   { id: 'c8', kind: 'castle', x: C8[0], y: C8[1], ch: 1, out: 1, f: 8, lab: [[1, 'Madness castle'], [68, 'Madness castle, burning']], conf: 'b', why: [[1, 'From the printed map.'], [63, 'Five kilometres from the edge of the woods.']], plan: 'mad', planCh: 67, notes: [
     [1, 'Home of the Viceroys, who like to take people apart to see how they work.'],
     [8, 'Their leader, Architect Houston, has an operating theater next to the throne room. No spy has ever got into it.'],
-    [63, 'A long low box with no battlements.'],
     [64, 'Hundreds of missiles land on it and its shield goes out.'],
     [67, 'About as big as a supermarket, with the barracks buried in the ground around it. Carl gets in through a roller door at the back.'],
-    [68, 'Houston dies on his own operating table, and so does Burcu, whom Carl was trying to save.'],
+    [68, 'Houston dies on his own operating table. Burcu, whom Carl was trying to save, dies next to it.'],
     [68, 'That leaves four teams, so the last phase begins.']] },
   { id: 'c9', kind: 'castle', x: C9[0], y: C9[1], ch: 1, out: 1, f: 8, lab: [[1, 'Reaver castle'], [80, 'Reaver castle, gone']], conf: 'b', why: [[1, 'From the printed map.']], plan: 'rea', planCh: 79, notes: [
     [1, 'Home of the machine people.'],
     [59, 'Something big is flying in circles above it.'],
     [63, 'It is a bleached drake, a kind of dragon that works with gravity. Boomer starts his attack on the front door.'],
-    [66, 'The drake tears Louis\'s airship in half and he lands on the flat roof. He is alone in there with a lot of small robot dogs.'],
+    [66, 'The drake tears Louis\'s airship in half, and he comes down right on top of the castle.'],
+    [68, 'He is alone in there with a lot of small robot dogs.'],
     [79, 'Their warlord, Fang, is almost all machine and can change his shape. It looks like nobody is home.'],
     [79, 'The castle could be a plastic toy fortress with the front snapped off. Inside, the halls keep moving.'],
     [80, 'The robot dogs had small nuclear bombs in them. One or two go off, and the castle comes down in pieces.'],
@@ -180,19 +178,19 @@ PLACES.push(
   { id: 'des', gone: 85, min: 14, kind: 'club', x: ringAt(4, 300)[0], y: ringAt(4, 300)[1], ch: 8, big: 1, f: .1, lab: [[8, 'Desperado Club']], conf: 'w', why: [[8, 'On level 4, just above the water. Which side is a guess.']], plan: 'des', notes: [
     [8, 'A square concrete box on pillars. The way in is a bar called the Headlamp Colonnade.'],
     [9, 'A panel behind the kitchen leads to the manager\'s office. He is really Juice Box, who runs the NPC army.'],
-    [10, 'Carl and Donut are banned, so Louis marries Juice Box in the entrance hall.'],
-    [36, 'Carl and Donut are pulled into an office in the club to talk to a liaison.'],
+    [10, 'Carl and Donut are banned, so Louis marries Juice Box in the bar by the door.'],
+    [36, 'Carl is pulled into an office in the club to talk to a liaison.'],
     [37, 'A hyena bartender they last saw on floor 4 comes in. It is the AI, and it answers to nobody now.'],
-    [77, 'The merchant who has the Gate of the Feral Gods is in the hidden market downstairs.'],
+    [76, 'The merchant who has the Gate of the Feral Gods is in the hidden market downstairs.'],
     [82, 'The sluggalos have got it back.']] },
   { id: 'fal', gone: 85, min: 14, kind: 'sign', x: at(FALL, HOLE - .004)[0], y: at(FALL, HOLE - .004)[1], ch: 8, f: .2, lab: [[8, 'Waterfall'], [70, 'Dry waterfall'], [71, 'Lava coming in']], conf: 'w', why: [[8, 'Across the way from the college. It has to be on the north side, where the river comes in on the printed map.']], notes: [
     [8, 'It drops one level, runs in a channel, and drops again.'],
     [56, 'The river from the orcs\' mountains feeds it.'],
     [70, 'It has stopped.'],
     [71, 'The rim cracks and lava spreads over levels 66 and 65 on this side.'],
-    [73, 'It has been turned to fill the upper rings first. That buys the college some time.'],
+    [74, 'It has been turned to fill the upper rings first. That buys the college some time.'],
     [77, 'Mostly frozen.']] },
-  { id: 'jum', gone: 85, min: 14, kind: 'sign', x: ringAt(64, 162)[0], y: ringAt(64, 162)[1], ch: 71, f: .2, lab: [[71, 'Where Carl lands']], conf: 'w', why: [[71, 'Level 64, the third ring down, on the side away from the lava.']], notes: [[71, 'He throws himself off the college and falls short, onto somebody\'s tin roof. Then it is up a pipe and over the rooftops with a tower shooting at him.'], [71, 'Level 65 is shops, and 66 is barracks.']] },
+  { id: 'jum', gone: 85, min: 14, kind: 'sign', x: ringAt(64, 162)[0], y: ringAt(64, 162)[1], ch: 71, f: .2, lab: [[71, 'Where Carl lands']], conf: 'w', why: [[71, 'Level 64, the third ring down, on the side away from the lava.']], notes: [[71, 'He goes straight up from the college with a potion, runs across thin air and falls short, onto somebody\'s tin roof. Then it is up a pipe and over the rooftops with a tower shooting at him.'], [71, 'Level 65 is shops, and 66 is barracks.']] },
   { id: 'dig', min: 14, kind: 'sign', x: ringAt(3, 262)[0], y: ringAt(3, 262)[1], ch: 78, f: .1, lab: [[78, 'Digging machine'], [85, 'The digger\'s hole']], conf: 'w', why: [[78, 'It has taken out a piece of levels 2 and 3, off to one side of the castle.']], notes: [[78, 'A box as big as a god, covered in spinning wheels and drills. It let the water out, and now it is parked.'], [86, 'Gone to floor 12 with everything else.']] },
   { id: 'ten', min: 14, kind: 'camp', x: TENT[0], y: TENT[1], ch: 78, big: 1, f: .1, lab: [[78, 'Hospital tent']], conf: 'w', why: [[78, 'Beside the castle at the very bottom.']], notes: [
     [78, 'Bucket Boy, who used to work at the strip club, runs it now.'],
@@ -204,13 +202,14 @@ PLACES.push(
   // Shanty Town
   { id: 'pos', gone: 85, min: 14, kind: 'sign', x: POSS[0], y: POSS[1], ch: 18, f: .2, lab: [[18, 'Possum Envy']], conf: 'w', why: [[18, 'A bar right on the edge of the Reavers\' border.']], notes: [[18, 'Lucia Mar is in there drinking, with her dog. A recruiter nearly loses his head.']] },
   { id: 'clk', gone: 85, min: 14, kind: 'sign', x: CLOCK[0], y: CLOCK[1], ch: 40, big: 1, f: .15, lab: [[40, 'Clock tower']], conf: 'w', why: [[50, 'In sight of the Temple of the Dagda.'], [57, 'Round the bend from the Nest.'], [40, 'Somewhere in the ring. The side is a guess.']].sort((a, b) => a[0] - b[0]), notes: [
-    [40, 'Nearly finished. It is a synergy tower, which needs somebody inside with the right kind of magic.'],
+    [40, 'Nearly finished.'],
+    [50, 'It is a synergy tower, which needs somebody inside with the right kind of magic.'],
     [50, 'Li Na is up there with wires hanging off the hands of the clock. It carries her aura as far as the wires reach.'],
     [73, 'Still standing when almost nothing else is.'],
     [76, 'She builds a net of chains from it, all across the wreck of the town.']] },
   { id: 'dag', gone: 85, min: 14, kind: 'club', x: DAGDA[0], y: DAGDA[1], ch: 50, big: 1, f: .12, lab: [[50, 'Temple of the Dagda'], [57, 'Burnt temple']], conf: 'w', why: [[50, 'A small plain building among the shacks, close enough to the clock tower to run wires to it.']], plan: 'van', notes: [
-    [50, 'Harp music, stained glass and a huge pot of stew. The back door is the way into Club Vanquisher.'],
-    [51, 'They get into the lobby with a disguise and some cherry cobbler. Li Na\'s aura comes in along the wires, and nearly everyone in the club dies.'],
+    [50, 'Harp music, stained glass and a huge pot of stew. The back door is the way into Club Vanquisher. There are only two on this floor, and the other is down in the city.'],
+    [51, 'They get into the lobby with a disguise and some cherry cobbler. Li Na\'s aura comes in along the wires, and the guards who come running tear themselves apart.'],
     [52, 'Upstairs, past the shops and guilds, one carved door leads to every temple there is. The address they want is 453.'],
     [53, 'It is a trap. The god himself is at the table.'],
     [54, 'Carl sets off his bombs while he cannot die. It throws him and the naga princess back out through the door, and one of the slugs finishes her with a hatchet.'],
@@ -228,20 +227,21 @@ PLACES.push(
     [79, 'Ferdinand is in charge of mending it.']] },
   { id: 'bri', gone: 85, min: 14, kind: 'sign', x: at(150, .312)[0], y: at(150, .312)[1], ch: 57, f: .12, lab: [[57, 'Brig']], conf: 'b', why: [[57, 'At the foot of the clock tower, just outside the burnt temple.']], notes: [[57, 'Full of prisoners until Li Na came by. One is left.'], [58, 'The last naga offers Earth a treaty and five huge ships. Carl kills him.']] },
   { id: 'har', gone: 78, min: 14, kind: 'mob', x: at(184, .53)[0], y: at(184, .53)[1], ch: 70, big: 1, f: .3, lab: [[70, 'Harpocrates']], conf: 'w', why: [[70, 'At the edge of town, a few hundred metres from the Nest. He came up from the Dream\'s land, which is this side.']], notes: [
-    [70, 'The god of silence, taller than the tower and very angry. Two changelings dressed as temple ogres stand in front of him, and he will not step over them.'],
+    [70, 'The god of silence, enormous and very angry. Two changelings dressed as temple ogres stand in front of him, and he will not step over them.'],
+    [71, 'Up close he is taller than the Nest.'],
     [72, 'Li Na throws a potion at him and he is hers.'],
     [73, 'He beats another feral god to death with a ball made of about eighty thousand people. They are fine.'],
     [77, 'He goes, promising that Donut will pay for this.']] },
   // home
   { id: 'bai', min: 12, kind: 'safe', x: BAIT[0], y: BAIT[1], ch: 12, big: 1, f: .3, lab: [[12, 'Bait Shop'], [32, 'Bait shop, buried']], conf: 'w', why: [[12, 'By the lake at the bottom of the hill, close enough for the castle to be built round it. The direction is a guess.']], notes: [
     [12, 'A wooden shack with a safe room behind the door. Everything else is going to be built round it.'],
-    [29, 'Now it is inside the castle. A Reaver used this door in some other season, so the Reavers can come in through it too.'],
+    [29, 'Now it is inside the castle. Somebody from the Reavers must have used this door before the Posse had it, so they can come in through it too.'],
     [32, 'Pulled down on purpose before somebody sends a bomb through.']] },
   { id: 'lak', min: 12, kind: 'sign', x: LAKE[0], y: LAKE[1], ch: 12, f: .3, lab: [[12, 'Small lake']], conf: 'w', why: [[12, 'Just past the bait shop.']], notes: [[12, 'They are cutting a channel up to it.'], [14, 'The only water worth the name in the Posse\'s slice.']] },
   { id: 'hos', min: 12, kind: 'camp', x: C3[0] - .1, y: C3[1] - .06, ch: 16, f: .3, lab: [[16, 'Field hospital']], conf: 'g', why: [[16, 'Inside the base, and not in a safe room.']], notes: [[16, 'Carl and Katia both go under here, to deal with what is inside their heads.'], [17, 'Katia is still in her bed. Carl is not in his.']] },
   { id: 'bar', min: 12, kind: 'sign', x: BARR[0], y: BARR[1], ch: 30, f: .3, lab: [[30, 'Barracks']], conf: 'w', why: [[30, 'Across from the castle\'s only door.'], [31, 'On the lip of the hill, to spoil a straight shot at that door.']], notes: [
     [30, 'New, and covered in murals. Reaver paratroopers are at the bottom of the hill behind it, and Donut sends Tina over the top.'],
-    [31, 'Carl springs every trap on the slope at once.']] },
+    [31, 'The robots at the bottom are priming their own bombs. Carl sets them all off at once.']] },
   { id: 'arm', min: 12, kind: 'mob', x: C3[0] + .08, y: C3[1] + CAMP + .31, ch: 32, big: 1, f: .5, lab: [[32, 'The northern army'], [35, 'Where the army was']], conf: 'w', why: [[32, 'About half a kilometre from the edge of camp, on the north side.']], notes: [
     [32, 'So many of them that they fill the horizon. King Rust has come in person, on a swamp yak.'],
     [34, 'His head comes off and they all charge.'],
@@ -251,7 +251,7 @@ PLACES.push(
     [34, 'He says his daughter is about to blow up everything, dungeon and all. Then Rosetta comes up out of the ground with a whip that he will remember.'],
     [35, 'The ground opens and they all drop into a tunnel as wide as a road.']] },
   // the northern and southern fronts
-  { id: 'ngt', kind: 'gate', x: NG[0], y: NG[1], ch: 14, out: 1, f: 3, lab: [[14, 'Northern gate'], [35, 'Northern gate, open country']], conf: 'w', why: [[14, 'One of two places where armies may cross. It is where the enemy is camped.'], [20, 'About ten miles from the base. Drawn at the nearest point on the border.']], notes: [
+  { id: 'ngt', kind: 'gate', x: NG[0], y: NG[1], ch: 14, out: 1, f: 3, lab: [[14, 'Northern gate'], [56, 'Northern gate, open country']], conf: 'w', why: [[14, 'One of two places where armies may cross. It is where the enemy is camped.'], [20, 'About ten miles from the base. Drawn at the nearest point on the border.']], notes: [
     [14, 'A gap one kilometre wide. A hundred thousand troops are waiting for it to open.'],
     [20, 'Florin and Katia are in the trenches here.'],
     [27, 'It is not going to hold.'],
@@ -259,7 +259,7 @@ PLACES.push(
     [46, 'This time Florin is the one going north.']] },
   { id: 'sgt', kind: 'gate', x: SG[0], y: SG[1], ch: 14, out: 1, f: 1, lab: [[14, 'Southern gate'], [21, 'No man\'s land']], conf: 'w', why: [[14, 'The other crossing, into the nagas\' land.'], [20, 'About ten miles from the base over gently rolling plains. Drawn at the nearest point on the border.']], plan: 'tre', planCh: 21, notes: [
     [14, 'Ten thousand on the other side, with artillery.'],
-    [21, 'Two hundred and fifty metres of mud, traps and fog between the front trenches. Bombs with legs come out of the smoke, too big and too fast.'],
+    [21, 'Two hundred and fifty metres of mud, traps and fog between the front trenches. About a thousand living bombs come rolling out of the smoke, each as big as a small car.'],
     [23, 'Two thousand go over the top, with music and flashing lights to blind the other side.'],
     [24, 'They use trench scrolls to dig right into the enemy line.'],
     [25, 'Won.'],
@@ -269,9 +269,9 @@ PLACES.push(
   { id: 'art', min: 6, kind: 'mob', x: sf(.1, .85)[0], y: sf(.1, .85)[1], ch: 22, f: .8, lab: [[22, 'Dream artillery'], [29, 'Wrecked artillery']], conf: 'w', why: [[22, 'On small hills just south of the naga trenches. The distance is a guess.']], notes: [[22, 'About forty big catapults that can hit anything in the Posse\'s slice, and dozens of small ones for the trenches.'], [29, 'Smashed, after the assault.']] },
   { id: 'zeb', min: 6, kind: 'camp', x: sf(-.1, 1.35)[0], y: sf(-.1, 1.35)[1], ch: 22, f: .8, lab: [[22, 'Zebra riders']], conf: 'w', why: [[22, 'On another hill, further south.']], notes: [[22, 'Fifty of them in reserve, and twenty tanks nearby that never move.']] },
   // the woods
-  { id: 'bur', kind: 'safe', x: at(52, 1.5, C3)[0], y: at(52, 1.5, C3)[1], ch: 15, f: 2.5, lab: [[15, 'Buried safe room']], conf: 'w', why: [[15, 'A mile and a half from the base, found while looking for a place to hide an airship. Which way is a guess.']], notes: [[15, 'The door is underground. Imani\'s team found it.']] },
-  { id: 'sku', kind: 'mob', x: at(60, 2.7, C3)[0], y: at(60, 2.7, C3)[1], ch: 15, f: 2.5, lab: [[15, 'Skunk ball']], conf: 'g', why: [[15, 'In the woods.']], notes: [[15, 'A ball of angry animals twenty feet high, left over from another floor, going round and round. It is full of skunks. Donut finds out.']] },
-  { id: 'a52', kind: 'camp', x: DOCK[0], y: DOCK[1], ch: 32, big: 1, f: 3, lab: [[32, 'Area 52']], conf: 'w', why: [[32, 'In the woods on the Posse\'s side, with a safe room of its own. The spot is a guess.']], notes: [
+  { id: 'bur', gone: 32, kind: 'safe', x: DOCK[0], y: DOCK[1], ch: 15, f: 2.5, lab: [[15, 'Buried safe room']], conf: 'w', why: [[15, 'About 1.5 miles from the skunks, found while looking for a place to hide an airship. Which way is a guess.']], notes: [[15, 'The door is underground. Imani\'s team found it.']] },
+  { id: 'sku', gone: 32, kind: 'mob', x: SKUNK[0], y: SKUNK[1], ch: 15, f: 2.5, lab: [[15, 'Skunk ball']], conf: 'w', why: [[15, 'In the woods along the rim, on the Posse\'s side. Where along the edge is a guess.']], notes: [[15, 'A ball of angry animals twenty feet high, left over from another floor, going round and round. It is full of skunks. Donut finds out.']] },
+  { id: 'a52', kind: 'camp', x: DOCK[0], y: DOCK[1], ch: 32, big: 1, f: 3, lab: [[32, 'Area 52']], conf: 'w', why: [[32, 'In the woods, with a safe room of its own. The buried safe room was found while looking for this base, so it is drawn as the same spot.']], notes: [
     [32, 'A second, secret base for the airships.'],
     [59, 'Carl and Samantha leave from here with Louis. Two of the children have stowed away.'],
     [60, 'Most of the missiles are fired from here, fifteen hundred of them.'],
@@ -281,17 +281,18 @@ PLACES.push(
   { id: 'rvl', kind: 'mob', x: DROP[0], y: DROP[1], ch: 61, out: 1, f: 6, lab: [[61, 'War mages']], conf: 'w', why: [[61, 'In the Reavers\' woods, where Elle was waiting with the portal.']], notes: [
     [61, 'The orc warlord drops in with a crowd of his own war mages, and they are killing him.'],
     [62, 'They take the Gate of the Feral Gods out of Elle\'s hand and go. The portal is still open, so Carl and Elle go through.'],
-    [63, 'It lets out a feral god called Yarilo, who only wants a word with Samantha.']] },
+    [63, 'It lets out a feral god called Yarilo, and stays shut after that.'],
+    [64, 'Yarilo only wants a word with Samantha.']] },
   { id: 'yar', kind: 'mob', x: YAR[0], y: YAR[1], ch: 66, f: 5, lab: [[66, 'Yarilo gives up']], conf: 'b', why: [[66, 'Louis sees him sitting a mile west of the castle.']], notes: [[66, 'He has stopped chasing Samantha.'], [69, 'A war mage gets to him first. Now he fights for them.']] },
   { id: 'edg', kind: 'sign', x: EDGE[0], y: EDGE[1], ch: 63, big: 1, f: 6, lab: [[63, 'Edge of the woods']], conf: 'w', why: [[63, 'Five kilometres from the castle, at the edge of the woods above it.']], notes: [
     [63, 'Carl and Elle come out of the portal here and call the others in.'],
     [64, 'They have been seen, and half the army is coming.'],
     [65, 'Three thousand soldiers arrive behind them. Carl\'s mind is attacked from every side, and he finds he is standing on a root.'],
-    [65, 'Then a goddess panics. Nearly everyone on the floor freezes and flies off to the south-east.']] },
+    [65, 'Then a goddess casts a spell. Nearly everyone on the floor freezes and flies off to the south-east.']] },
   { id: 'bea', kind: 'sign', x: BEAM[0], y: BEAM[1], ch: 64, f: 5, lab: [[64, 'Rainbow light']], conf: 'w', why: [[64, 'About a mile deeper into the woods.']], notes: [[64, 'Osvaldo\'s memorial crystal has lit up on its own and he cannot put it away. The trees grow where it shines on them.']] },
   { id: 'cor', kind: 'mob', x: FIELD[0], y: FIELD[1], ch: 64, f: 6, lab: [[64, 'The second force'], [65, 'Field of bodies']], conf: 'w', why: [[64, 'Ten kilometres from Carl, coming from Shanty Town with the castle in between.']], notes: [
-    [64, 'Bodi\'s battalion is here to draw the enemy out, and to lay thousands of dead bodies in the grass.'],
-    [65, 'The enemy has gone the other way, so the bodies are wasted.'],
+    [64, 'Bodi\'s battalion is here to draw the enemy out, and to seed the field with something for Donut.'],
+    [65, 'The seeds are dead bodies, thousands of them. The enemy has gone the other way, so they are wasted.'],
     [69, 'Not wasted after all. Donut rolls the ball here and brings the skins to life, to look for enemies inside it.']] },
   { id: 'pil', gone: 70, kind: 'mob', x: PILE[0], y: PILE[1], ch: 66, big: 1, out: 1, f: 6, lab: [[66, 'The pile']], conf: 'b', why: [[66, 'Next to the Dream\'s castle, where the goddess is.'], [65, 'Carl points south-east from the woods.']].sort((a, b) => a[0] - b[0]), notes: [
     [66, 'Everyone who was out of doors, friend and enemy, stacked in a heap and wide awake. Carl guesses eighty thousand.'],
@@ -305,7 +306,7 @@ PLACES.push(
     [87, 'He sets the floor on fire.']] },
   { id: 'out', kind: 'world', x: -56, y: 60, ch: 11, out: 1, big: 1, f: 14, lab: [[11, 'Outside the dungeon']], conf: 'b', why: [[11, 'Not on this floor. Parked here so you can tap it.']], notes: [
     [11, 'Fifty thousand former crawlers have come in, on an old garbage ship they turned into a liner. The other eight teams got about 150,000 hired soldiers between them.'],
-    [19, 'On Christmas morning Carl was given the power to shut the AI down. He used it to set the AI free.'],
+    [19, 'On Christmas morning Carl was given a switch that would have ended the AI and everybody with it. There was a second one, and he used that. It sets the AI free.'],
     [34, 'An orc princess is flying at the station that can blow the whole thing up. Carl already knows that the bomb is dead.'],
     [68, 'Rosetta has done what she came to do. The ship outside has a yacht to shoot down, and the money will buy two very big ships.'],
     [82, 'Warships in orbit are shooting at each other.'],
@@ -334,7 +335,7 @@ const STORY = [
   [12, 'First look at home: a shack, a lake and hundreds of strangers building a wall for them.', 'bai'],
   [13, 'The castle, its name, and the first attempt on their lives in it.', 'c3'],
   [14, 'The war map. A hundred thousand on one border and ten thousand on the other.', 'c3'],
-  [15, 'A ball of skunks in the woods.', 'sku'],
+  [15, 'A ball of skunks in the woods at the edge of the map.', 'sku'],
   [16, 'Carl lies down in the hospital to get the spider out of his head.', 'hos'],
   [17, 'He wakes up in another team\'s castle. The spider has been busy.', 'c7'],
   [19, 'The Lemigs are out, and the war starts nearly a day early.', 'c7'],
@@ -348,7 +349,7 @@ const STORY = [
   [33, 'The orc king wants to talk.', 'par'],
   [35, 'The king is dead, the blobs are out, and Carl is in a tunnel. Then he is not.', 'par'],
   [37, 'A drink with the AI.', 'des'],
-  [39, 'The eight teams are not friends any more. Time to go after the nagas.'],
+  [39, 'The other teams are not friends any more. Time to go after the nagas.'],
   [42, 'All the warlords in one room, on camera.'],
   [45, 'Carl comes back in Shanty Town and runs for the temple.', 'clk'],
   [51, 'Into Club Vanquisher.', 'dag'],
@@ -383,18 +384,20 @@ const RULES = [
   [1, 'A team is out if its warlords die, or if somebody holds its throne room for six hours.'],
   [1, 'While the ceasefire lasts, the whole city works like a safe room.'],
   [1, 'The city stays shut to attackers until four teams are left. After that, six hours in its throne room wins. The NPCs win if they hold on for a week.'],
+  [1, 'The floor lasts thirty days, or ninety hours after somebody wins.'],
   [1, 'There are 293 stairwells. They open when the war is won, or when thirty hours are left.'],
   [1, 'Anyone who has not joined an army by the end of the ceasefire can be made to fight for one.'],
   [6, 'An airship can park above any safe room that has open sky over it.'],
   [12, 'Once the fighting starts nobody can hide in a safe room. Time inside runs down, and killing tops it up again.'],
+  [13, 'Eighteen scouts a team may cross the borders during the ceasefire. A watchtower that spots one sends it home.'],
   [14, 'Second phase, 180 hours: no attack magic, no teleports and no calling gods. Armies may only cross a border at its gate, which is a kilometre wide.'],
   [20, 'Each side can put out ten pieces of armor at a time.'],
   [20, 'From here on every throne room is shown on the map.'],
   [28, 'Land you cannot walk to from your own can be lost in six hours, just by an enemy standing in it.'],
-  [40, 'Synergy towers need somebody in them whose magic matches. The town may only have a handful.'],
+  [50, 'Synergy towers need somebody in them whose magic matches. The town may only have a handful.'],
   [56, 'Third phase: everything is allowed. Borders stop meaning anything.'],
   [61, 'When a war mage dies, its head explodes about ten minutes later.'],
-  [66, 'No long teleports for an hour after the goddess\'s spell.'],
+  [65, 'No long teleports for an hour after the goddess\'s spell.'],
   [68, 'Last phase. There can only be one winner, and when a team loses now, all of its soldiers die on the spot.'],
   [68, 'Whoever has the throne room of Larracos gets the city\'s towers, after half an hour.'],
   [77, 'A ring lets Li Na mark her enemies. Until every one of them is dead she cannot heal.'],
@@ -404,12 +407,12 @@ const RULES = [
 
 const CHECKS = [
   [8, 'sum', 'The rim is 300 to 400 feet above level 50, which is about twenty feet to a level. Sixty-six of them make a hole some 1,400 feet deep.'],
-  [22, 'sum', 'The printed map has no scale. The book gives ten miles from the base to either border, about eight from the border to the naga castle, and just under thirty from the trenches to the Prism. At nine printed dots to the mile they come out as 9 and 8, 9, and 32.'],
+  [25, 'sum', 'The printed map has no scale. The book gives ten miles from the base to either border, about eight from the border to the naga castle, and just under thirty from the trenches to the Prism. At nine printed dots to the mile they come out as 9 and 8, 9, and 32.'],
   [56, 'odd', 'The orcs are said to have the most rivers and lakes. Now theirs is the only river on the floor.'],
   [22, 'fits', 'The naga castle is the closest of the nine to Larracos on the printed map, as the book says.'],
   [29, 'fits', 'From the Prism\'s land the way to Shanty Town is north-west, on the map and in the book.'],
   [32, 'sum', 'From Shanty Town to the base is 28 miles on this scale. The book says half an hour in a tracked vehicle, so it had better be a fast one.'],
-  [63, 'odd', 'The printed map has trees only along the top and bottom edges. The book puts woods within a few miles of at least four of the castles, so there are four extra woods here.'],
+  [63, 'odd', 'The printed map has trees only along the top and bottom edges. The book puts woods within a few miles of at least four of the castles, so there are extra woods here.'],
   [56, 'fits', 'The river does run along the border between slices one and two on the printed map.'],
   [65, 'fits', 'From the woods above the Madness, Carl points south-east to the Dream\'s castle. It is almost exactly south-east.'],
   [69, 'odd', 'The ball rolls from the Dream\'s castle to the field by the Madness in something like a quarter of an hour. That is 47 miles here.'],
@@ -425,8 +428,8 @@ const ROUTE = [
   [1, [ALLEY, ringAt(8, 106)]], [2, [ALLEY, BOT]],
   [7, [TOP, ringAt(50, 214), ringAt(50, 254)]], [8, WAYDOWN], [9, [CLUB, [CLUB[0] - .008, CLUB[1]]]],
   [12, [BAIT, [C3[0] + .02, C3[1] - .03], [C3[0], C3[1] + .025]]], [13, [[C3[0], C3[1] + .025], C3]],
-  [15, [C3, at(57, 1.3, C3), at(60, 2.65, C3), at(52, 1.5, C3)]],
-  [16, [at(52, 1.5, C3), C3, [C3[0] - .1, C3[1] - .06]]],
+  [15, [C3, at(56, 48), SKUNK, DOCK]],
+  [16, [DOCK, at(59, 50), C3, [C3[0] - .1, C3[1] - .06]]],
   [17, [C7, [C7[0] + .05, C7[1]]]],
   [19, [[C3[0] - .1, C3[1] - .06], C3]],
   [20, [C3, [C3[0] + .5, C3[1] - 2.5], [C3[0] + 1.3, C3[1] - 5.2], sf(-.16, -.5)]],
@@ -440,7 +443,7 @@ const ROUTE = [
   [36, [CLUB, [CLUB[0] - .008, CLUB[1]]]], [39, [[C3[0] + .05, C3[1] + .06], C3]],
   [40, [at(120, .36), at(130, .35)]], [45, [at(120, .36), at(140, .36), CLOCK]], [50, [CLOCK, DAGDA]],
   [56, [DAGDA, at(150, .345), at(166, .33), NEST]], [57, [NEST, at(164, .32), at(150, .312)]],
-  [59, [DOCK, [27, 22], [20, 32], [8, 47]]], [60, [[8, 47], [2, 49.5], [-6, 50.5]]], [61, [[-6, 50.5], [-15, 46], [-26, 37], DROP]],
+  [59, [DOCK, [50, 42], [28, 47], [8, 47]]], [60, [[8, 47], [2, 49.5], [-6, 50.5]]], [61, [[-6, 50.5], [-15, 46], [-26, 37], DROP]],
   [63, [EDGE, [EDGE[0] + .1, EDGE[1] - .15]]], [67, [EDGE, [C8[0] - 1.1, C8[1] + 1.2], [C8[0] - .1, C8[1] + .1]]], [68, [[C8[0] - .1, C8[1] + .1], C8]],
   [69, [C8, [C8[0] + .5, C8[1]], [C8[0] + .9, C8[1] + .05], SHED]],
   [70, [TOP, ringAt(50, 180)]], [71, [ringAt(50, 180), ringAt(64, 162), at(166, .275), at(168, .3), NEST]],
@@ -508,7 +511,7 @@ const PLANS = {
 
 // The land: the river, the mountains, and grass, hills and trees for texture (fixed seed, so it never changes)
 const RIVER = [[-1.6, 46.8], [1.8, 44.4], [2.2, 41], [6.2, 38.6], [8.6, 35.6], [8.9, 31.6], [7.6, 28.4], [6.9, 24], [5.6, 19.8], [6.7, 15.5], [5.2, 11.2], [4.4, 6.6], [2.1, 3.6], [.9, 1.4], at(FALL, TOWN), at(FALL, HOLE)];
-const curve = a => { let d = `M${P2(...a[0])}`; for (let i = 1; i < a.length - 1; i++) d += `Q${P2(...a[i])} ${P2((a[i][0] + a[i + 1][0]) / 2, (a[i][1] + a[i + 1][1]) / 2)}`; return d + `L${P2(...a[a.length - 1])}`; };
+const flow = a => { let d = `M${P2(...a[0])}`; for (let i = 1; i < a.length - 1; i++) d += `Q${P2(...a[i])} ${P2((a[i][0] + a[i + 1][0]) / 2, (a[i][1] + a[i + 1][1]) / 2)}`; return d + `L${P2(...a[a.length - 1])}`; };
 const SCENE = (() => {
   const q = rnd(90917); let grass = '', hill = '', peak = '', snow = '', tree = '';
   const far = ([x, y], d) => [C1, C2, C3, C4, C5, C6, C7, C8, C9].every(c => Math.hypot(c[0] - x, c[1] - y) > d) && Math.hypot(x, y) > 5;
@@ -542,29 +545,30 @@ const MAP = {
   key: 'floor9-ch', max: 88, epilogue: true, U: UU, focus: 1.1, minor: .8, hoodMin: .2, hoodStep: 34, cap: 2600, min: 2, tiny: .85, hoodHead: 'Land', note: 'North is up. Drag, scroll or pinch, and tap anything.', source: 'Paraphrased from This Inevitable Ruin, book 7. An unofficial fan project.',
   views: [{ id: 'floor', label: 'Battlefield', ch: 1, box: [-52, -47, 60, 60] }, { id: 'city', label: 'Larracos', ch: 1, box: [-.53, -.52, .53, .52] }, { id: 'base', label: 'The base', ch: 12, box: [C3[0] - .42, C3[1] - .32, C3[0] + .42, C3[1] + .72] }, { id: 'south', label: 'Trenches', ch: 21, box: [SG[0] - .5, SG[1] - .5, SG[0] + .5, SG[1] + .34] }, { id: 'mad', label: 'The Madness', ch: 63, box: [C8[0] - 6.5, C8[1] - 2.5, C8[0] + 5.5, C8[1] + 6.5] },
     // no button for these: they only frame the chapters that need them
-    { id: 'home', label: '', ch: 999, box: [10, -3, 42, 30] }, { id: 'pit', label: '', ch: 999, box: [-.09, -.085, .09, .085] }, { id: 'reav', label: '', ch: 999, box: [-46, 14, 4, 57] }],
-  region: CH => CH < 2 ? 'floor' : CH < 12 ? 'city' : CH < 14 ? 'base' : CH < 15 ? 'floor' : CH < 17 ? 'home' : CH < 20 ? 'floor' : CH < 21 ? 'home' : CH < 25 ? 'south' : CH < 29 ? 'floor' : CH < 35 ? 'base' : CH < 36 ? 'floor' : CH < 39 ? 'city' : CH < 40 ? 'floor' : CH < 56 ? 'city' : CH < 57 ? 'floor' : CH < 59 ? 'city' : CH < 63 ? 'floor' : CH < 66 ? 'mad' : CH < 67 ? 'floor' : CH < 70 ? 'mad' : CH < 79 ? 'city' : CH < 81 ? 'reav' : CH < 82 ? 'reav' : CH < 84 ? 'pit' : CH < 85 ? 'floor' : CH < 88 ? 'pit' : 'floor',
+    { id: 'home', label: '', ch: 999, box: [10, -3, 42, 30] }, { id: 'pit', label: '', ch: 999, box: [-.09, -.085, .09, .085] }, { id: 'reav', label: '', ch: 999, box: [-46, 14, 4, 57] }, { id: 'wild', label: '', ch: 999, box: [8, -13, 90, 52] }],
+  region: CH => CH < 2 ? 'floor' : CH < 12 ? 'city' : CH < 14 ? 'base' : CH < 15 ? 'floor' : CH < 17 ? 'wild' : CH < 20 ? 'floor' : CH < 21 ? 'home' : CH < 25 ? 'south' : CH < 29 ? 'floor' : CH < 35 ? 'base' : CH < 36 ? 'floor' : CH < 39 ? 'city' : CH < 40 ? 'floor' : CH < 56 ? 'city' : CH < 57 ? 'floor' : CH < 59 ? 'city' : CH < 60 ? 'wild' : CH < 63 ? 'floor' : CH < 66 ? 'mad' : CH < 67 ? 'floor' : CH < 70 ? 'mad' : CH < 79 ? 'city' : CH < 81 ? 'reav' : CH < 82 ? 'reav' : CH < 84 ? 'pit' : CH < 85 ? 'floor' : CH < 88 ? 'pit' : 'floor',
   early: () => null,
+  me: CH => [[17, 18], [36, 37], [40, 40], [45, 55], [57, 72]].some(([a, b]) => CH >= a && CH <= b) ? 'Carl' : 'Carl & Donut',
   hoodKind: o => ({ town: 'The ring round the city', pit: 'The city in the middle' })[o.id] || 'Slice ' + o.id[1] + ' of the floor',
   legend: CH => 'The castles, borders and river are measured off the map printed in the book, at nine printed dots to the mile. The color of a slice is whoever owns it at this chapter. The book gives pink for the Posse, green for the NPCs' + (CH >= 67 ? ', light blue for the Madness' : '') + (CH >= 68 ? ' and brownish orange for the war mages' : '') + ', and the other colors are made up. Larracos is drawn at its real size, so zoom in or use the button. Grass, hills, trees and huts are only texture.' + (CH >= 21 ? ' Trenches are to scale.' : '') + (CH >= 66 ? ' The dotted track is the ball.' : ''),
   labels: CH => [[-6, 64, 'Mountains', 0, .4], [33, 65, 'Forest', 0, .4], [...at(215, 78), 'Forest', 0, .4], ...(CH >= 14 ? [[8.9, 29, 'River', 1, .9]] : []), ...(CH >= 7 ? [[...at(238, lev(50) + .012), 'level 50', 0, 30]] : []), ...(CH >= 8 ? [[...at(330, lev(66) - .008), 'level 66', 0, 30], [...at(40, lev(35)), 'level 35', 0, 40]] : []), ...(CH >= 12 && CH < 87 ? [[C3[0] - .24, C3[1] + .22, 'Palisade', 0, 30]] : []), ...(CH >= 33 && CH < 87 ? [[C3[0] - .01, C3[1] + .38, 'the one road', 1, 40]] : []), ...(CH >= 21 ? [[...sf(.24, 0), 'border', 0, 30], [...sf(.3, TR[1] + .03), 'front trench', 0, 40], [...sf(.3, TR[3] + .03), 'officers and hospital', 0, 40]] : [])],
   under(CH) {
     let s = ''; const p = (c, d) => { s += `<path class="${c}" d="${d}"/>`; };
     p('field9', disc(0, 0, RIM)); p('peak9', SCENE.peak); p('snow9', SCENE.snow); p('hill9', SCENE.hill); p('grass9', SCENE.grass);
-    WOODS.forEach((w, i) => { if (CH >= [15, 62, 61, 62][i]) p('wood9', poly(blob(...w), true)); });
+    WOODS.forEach((w, i) => { if (CH >= [62, 61, 62][i]) p('wood9', poly(patch(...w), true)); });
     return s;
   },
   over(CH) {
     let s = ''; const p = (c, d) => { s += `<path class="${c}" d="${d}"/>`; }, has = CH < 85;
-    s += '<clipPath id="wd9"><path d="' + disc(0, 0, RIM) + disc(0, 0, 74.4) + '" clip-rule="evenodd"/>' + WOODS.map((w, i) => CH >= [15, 62, 61, 62][i] ? `<path d="${poly(blob(w[0], w[1], w[2] + .7, w[3]), true)}"/>` : '').join('') + '</clipPath>';
+    s += '<clipPath id="wd9"><path d="' + disc(0, 0, RIM) + disc(0, 0, 74.4) + '" clip-rule="evenodd"/>' + WOODS.map((w, i) => CH >= [62, 61, 62][i] ? `<path d="${poly(patch(w[0], w[1], w[2] + .7, w[3]), true)}"/>` : '').join('') + '</clipPath>';
     s += `<g clip-path="url(#wd9)"><path class="tree9" d="${SCENE.tree}"/></g>`;
     p('rim9', disc(0, 0, RIM)); BORDER.forEach(b => p('bord9', poly(b)));
     // the river, and later the lava in it
-    const riv = CH >= 61 ? 'river9 dry9' : 'river9'; if (CH >= 1) p(riv, curve(RIVER)); if (CH >= 14 && CH < 61) p('lake9', poly(blob(-6.5, 44, 1.3, 81), true) + poly(blob(5.2, 47.6, 1, 82), true) + poly(blob(-4, 33.5, 1.1, 83), true));
-    if (CH >= 61) { p('ash9', disc(C1[0], C1[1], 15) + disc(C1[0], C1[1], 9)); const n = CH < 69 ? 9 : CH < 71 ? 15 : 16; p(CH >= 77 ? 'lava9 cold9' : 'lava9', CH >= 71 ? curve(RIVER) : poly(RIVER.slice(0, n))); p('lava9', curve([C1, [-3.4, 48], [-3.6, 45.4]]) + (CH >= 77 ? curve([C1, [-5, 48.4], [-9.5, 45], [-12, 41.5], [-13.4, 37]]) + curve([C1, [3.4, 52.6], [8.6, 50.2], [12.6, 45.4]]) : '')); p('crater9', poly(blob(C1[0], C1[1], 1.5, 91), true)); }
+    const riv = CH >= 61 ? 'river9 dry9' : 'river9'; if (CH >= 1) p(riv, flow(RIVER)); if (CH >= 14 && CH < 61) p('lake9', poly(patch(-6.5, 44, 1.3, 81), true) + poly(patch(5.2, 47.6, 1, 82), true) + poly(patch(-4, 33.5, 1.1, 83), true));
+    if (CH >= 61) { p('ash9', disc(C1[0], C1[1], 15) + disc(C1[0], C1[1], 9)); const n = CH < 69 ? 9 : CH < 71 ? 15 : 16; p(CH >= 77 ? 'lava9 cold9' : 'lava9', CH >= 71 ? flow(RIVER) : poly(RIVER.slice(0, n))); p('lava9', flow([C1, [-3.4, 48], [-3.6, 45.4]]) + (CH >= 77 ? flow([C1, [-5, 48.4], [-9.5, 45], [-12, 41.5], [-13.4, 37]]) + flow([C1, [3.4, 52.6], [8.6, 50.2], [12.6, 45.4]]) : '')); p('crater9', poly(patch(C1[0], C1[1], 1.5, 91), true)); }
     // home
     if (CH >= 12) {
-      p('hillc9', disc(C3[0], C3[1], .165) + disc(C3[0], C3[1], .13)); p('lake9', poly(blob(LAKE[0], LAKE[1], .042, 84), true)); p('chan9', poly([[LAKE[0] - .036, LAKE[1] + .01], [BAIT[0] + .03, BAIT[1] - .035], [C3[0] - .1, C3[1] - .12]]));
+      p('hillc9', disc(C3[0], C3[1], .165) + disc(C3[0], C3[1], .13)); p('lake9', poly(patch(LAKE[0], LAKE[1], .042, 84), true)); p('chan9', poly([[LAKE[0] - .036, LAKE[1] + .01], [BAIT[0] + .03, BAIT[1] - .035], [C3[0] - .1, C3[1] - .12]]));
       p('pal9', poly(arc(CH < 20 ? 250 : 0, 359, CAMP, C3)) + (CH < 20 ? '' : disc(C3[0], C3[1], CAMP))); if (CH >= 40) p('wall9', disc(C3[0], C3[1], CAMP - .035)); p('watch9', [20, 75, 130, 190, 245, 310].map(a => disc(...at(a, CAMP - .015, C3), .009)).join(''));
       const k = CH >= 29 ? 1.75 : 1; p(CH >= 40 ? 'keep9 pink9' : 'keep9', rect(C3[0], C3[1], .05 * k, .042 * k)); if (CH < 29) p('keep9', rect(BAIT[0], BAIT[1], .012, .009)); if (CH >= 30) p('keep9', rect(BARR[0], BARR[1], .075, .018));
       if (CH >= 33) { p('road9', poly([[C3[0] + .05, C3[1] + .06], [C3[0] + .052, C3[1] + .12], [C3[0], C3[1] + .22], PARLEY, [C3[0], C3[1] + .62]])); }
@@ -581,9 +585,9 @@ const MAP = {
     }
     // the far side of the map
     if (CH >= 63 && CH < 68) p('trap9m', TRAPS); if (CH >= 64 && CH < 87) p('dead9', DEAD); if (CH >= 64 && CH < 69) p('beam9', poly([BEAM, [BEAM[0] - .9, BEAM[1] + 9], [BEAM[0] + .9, BEAM[1] + 9]], true));
-    if (CH >= 60) p('scar9', poly(blob(C6[0], C6[1], 2.4, 92), true)); if (CH === 66) p('pile9', poly(blob(PILE[0], PILE[1], .7, 93), true));
-    if (CH >= 66) p('track9', curve(CH < 69 ? [PILE, [-8, -27], [-20, -12], [-26, -4.5], FIELD] : [PILE, [-8, -27], [-20, -12], [-26, -4.5], FIELD, [-20, -2.6], [-9, -2.2], at(200, .6)]));
-    if (CH >= 80) p('scar9', poly(blob(C9[0], C9[1], 1.6, 94), true));
+    if (CH >= 60) p('scar9', poly(patch(C6[0], C6[1], 2.4, 92), true)); if (CH === 66) p('pile9', poly(patch(PILE[0], PILE[1], .7, 93), true));
+    if (CH >= 66) p('track9', flow(CH < 69 ? [PILE, [-8, -27], [-20, -12], [-26, -4.5], FIELD] : [PILE, [-8, -27], [-20, -12], [-26, -4.5], FIELD, [-20, -2.6], [-9, -2.2], at(200, .6)]));
+    if (CH >= 80) p('scar9', poly(patch(C9[0], C9[1], 1.6, 94), true));
     // the city
     if (!has) { p('void9m', disc(0, 0, HOLE)); p('ringp9', [15, 30, 45, 60].map(n => disc(0, 0, lev(n))).join('')); p('bare9', disc(0, 0, TOWN) + disc(0, 0, HOLE)); }
     else {
