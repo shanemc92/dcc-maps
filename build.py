@@ -1,6 +1,6 @@
 """Build every page from src/.
 
-index.html is the menu. floor-1, 2, 3 and 5 to 9 are flat maps that share one small app. floor-4.html is the 3D Iron Tangle, bundled with three.js by esbuild.
+index.html is the menu. floor-1, 2, 3 and 5 to 10 are flat maps that share one small app. floor-4.html is the 3D Iron Tangle, bundled with three.js by esbuild.
 Each page gets its script, styles, fonts, covers and favicon inlined.
 
     npm install
@@ -62,7 +62,7 @@ def cover(book, title):
 # Every book with a floor in it. The menu and the pages ask for a cover as __COVER_n__.
 BOOKS = {1: 'Dungeon Crawler Carl', 2: "Carl's Doomsday Scenario", 3: "The Dungeon Anarchist's Cookbook",
          4: 'The Gate of the Feral Gods', 5: "The Butcher's Masquerade", 6: 'The Eye of the Bedlam Bride',
-         7: 'This Inevitable Ruin'}
+         7: 'This Inevitable Ruin', 8: 'A Parade of Horribles'}
 
 
 def write_page(name, title, description, body, css, js=''):
@@ -127,6 +127,8 @@ def main():
               'Spoiler-gated map of the Ghosts of Earth, floor 8 of the World Dungeon, from Dungeon Crawler Carl book 6.')
     flat_page(9, 7, 'Faction Wars', 88,
               'Spoiler-gated map of Faction Wars, floor 9 of the World Dungeon, from Dungeon Crawler Carl book 7.')
+    flat_page(10, 8, "Don't Come in Last", 87,
+              'Spoiler-gated map of floor 10 of the World Dungeon, the seven races, from Dungeon Crawler Carl book 8.')
     write_page('floor-4.html', 'Iron Tangle 3D Map',
                'Spoiler-gated 3D map of the Iron Tangle, floor 4 of Dungeon Crawler Carl book 3.',
                read('src', 'floor-4.html'), styles(), bundle())

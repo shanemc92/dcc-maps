@@ -22,6 +22,9 @@ body{display:block;overflow:auto;height:auto;min-height:100%}
 .menu .b6 strong{color:#ff8000}
 .menu .b7{--c1:#ff2a9d;--c2:#32ffcf}
 .menu .b7 strong{color:#32ffcf}
+.menu .b8{--c1:#ff3b3b;--c2:#b06bff}
+.menu .b8 strong{color:#f5ff00}
+.menu .b8 b{letter-spacing:-.06em;font-size:36px;flex-basis:1.3em}
 .menu .next{color:var(--mute);margin:0 0 24px}
 .menu .b1 strong{color:#efc443}
 .menu .b3 strong{color:#ec2a23}
