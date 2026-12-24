@@ -721,9 +721,10 @@ const box = (x, y, w, h, c = 'f') => `<rect class="${c}" x="${x}" y="${y}" width
 const txt = (x, y, t, a = 'middle') => t.split('|').map((s, i) => `<text x="${x}" y="${y + i * 12}" text-anchor="${a}">${s}</text>`).join('');
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
-let CH = 1, TAB = 'story', SEL = null, REGION = '', view = { k: 1, x: 0, y: 0 }, anim = 0;
+const MIN = MAP.first || 1; // floor 2 starts partway through its book
+let CH = MIN, TAB = 'story', SEL = null, REGION = '', view = { k: 1, x: 0, y: 0 }, anim = 0;
 const { max: MAX, U } = MAP;
-{ const s = +store.get(MAP.key); if (s >= 1 && s <= MAX) CH = Math.floor(s); }
+{ const s = +store.get(MAP.key); if (s >= MIN && s <= MAX) CH = Math.floor(s); }
 const svg = $('map'), world = $('world');
 const upto = a => a.filter(n => n[0] <= CH), last = a => { const u = upto(a); return u.length ? u[u.length - 1][1] : ''; };
 const kindOf = p => p.bossCh > CH ? p.pre || 'mob' : p.kind; // a boss room is not marked as one until the book says so
@@ -869,12 +870,12 @@ function panel() {
 }
 
 function setCh(n, fit) {
-  CH = Math.max(1, Math.min(MAX, n)); store.set(MAP.key, CH); $('ch').value = CH; $('cho').textContent = 'Ch ' + CH;
+  CH = Math.max(MIN, Math.min(MAX, n)); store.set(MAP.key, CH); $('ch').value = CH; $('cho').textContent = 'Ch ' + CH;
   PLACES.forEach(p => { if (p.move && p.ch <= CH) [, p.x, p.y] = upto(p.move).pop(); });
   if (SEL && byId[SEL].ch > CH) SEL = null;
   const r = region() + (MAP.early(CH) || ''); if (r !== REGION || fit) { REGION = r; draw(); panel(); go(region(), fit); } else { draw(); panel(); }
 }
-$('ch').max = MAX; if (MAP.note) document.querySelector('.note').textContent = MAP.note;
+$('ch').min = MIN; $('ch').max = MAX; if (MAP.note) document.querySelector('.note').textContent = MAP.note;
 document.querySelector('.tools').insertBefore(MAP.views.reduce((f, v) => { const b = document.createElement('button'); b.textContent = v.label; b.dataset.view = v.id; b.dataset.ch = v.ch; b.hidden = true; f.append(b); return f; }, document.createDocumentFragment()), $('bReset'));
 $('ch').oninput = e => setCh(+e.target.value); $('chm').onclick = () => setCh(CH - 1); $('chp').onclick = () => setCh(CH + 1);
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { TAB = b.id.slice(2); panel(); $('pane').scrollTop = 0; });

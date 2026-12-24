@@ -1,0 +1,11 @@
+/* The same book 1 cover as floor 1, so the same gold and pink, with the floor's orange lichen in place of floor 1's purple. base.css and flat-map.css read these tokens. */
+:root{--red:#d9066e;--yel:#efc443;--teal:#a8480c;--tealb:#ff9a4a;--bg2:#0e0a07;--line:#33261b}
+h1{color:var(--yel)}
+h1 .the{color:#ff8a3a}
+header::before{background:linear-gradient(90deg,#8d0348,#d9066e 60%);width:44%;right:-1%;opacity:.75;clip-path:polygon(0 52%,9% 34%,8% 8%,17% 28%,22% 0,29% 24%,38% 2%,42% 25%,52% 0,57% 26%,68% 4%,72% 24%,83% 0,87% 22%,100% 4%,100% 98%,90% 76%,82% 100%,76% 74%,64% 96%,60% 76%,48% 100%,44% 75%,33% 97%,29% 74%,17% 94%,14% 70%)}
+.ctrl{border-color:#5a3010;background:rgba(0,0,0,.82)}
+#stage{background:#0a0705;background-image:linear-gradient(#17100a 1px,transparent 1px),linear-gradient(90deg,#17100a 1px,transparent 1px);background-size:26px 13px,52px 26px}
+#world .hall2{stroke:#8a8069;stroke-width:2.2;stroke-linejoin:round}
+#world .burn{stroke:#3f7bff;stroke-opacity:.55;stroke-width:4.4;stroke-linejoin:round}
+.plan .oil{fill:#e8d08a;fill-opacity:.7}.plan .pupa{fill:#a8541c;stroke:#ffb35c}
+@media(max-width:820px){header::before{width:70%;opacity:.4}}

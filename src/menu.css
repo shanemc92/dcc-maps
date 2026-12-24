@@ -3,12 +3,9 @@ body{display:block;overflow:auto;height:auto;min-height:100%}
 .menu h1{color:var(--ink);font-size:clamp(38px,11vw,64px)}
 .menu h1 .the{font-size:.32em;margin-bottom:8px;color:var(--mute)}
 .menu ul{list-style:none;margin:26px 0;padding:0}
-.menu li a,.menu li div{display:flex;align-items:center;gap:18px;padding:16px 4px;border-top:3px solid var(--c1,var(--red));color:var(--ink);text-decoration:none;transition:background .15s}
-.menu li.off div{border-top:1px dashed #3a3530;color:var(--mute);padding-block:10px}
+.menu li a{display:flex;align-items:center;gap:18px;padding:16px 4px;border-top:3px solid var(--c1,var(--red));color:var(--ink);text-decoration:none;transition:background .15s}
 .menu li b{flex:0 0 .8em;font:400 52px/1 Bowlby,Impact,sans-serif;color:var(--c2,var(--yel));text-align:center}
-.menu li.off b{font-size:30px;flex-basis:2.6em;color:#6b6250}
 .menu strong{display:block;font:400 24px/1.1 Bowlby,Impact,sans-serif}
-.menu li.off strong{font:700 16px/1.2 Overpass,sans-serif}
 .menu em,.menu i{display:block;font-style:normal;color:var(--mute);font-size:15px}
 .menu i{color:var(--yel)}
 .menu a:hover{background:#17120a}
@@ -25,5 +22,4 @@ body{display:block;overflow:auto;height:auto;min-height:100%}
 .menu .b1 strong{color:#efc443}
 .menu .b3 strong{color:#ec2a23}
 .menu .cover{flex:none;width:92px;height:auto;border-radius:4px;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
-.menu li.off div{padding-left:92px}
-@media(max-width:480px){.menu li a{gap:12px}.menu .cover{width:76px}.menu li b{font-size:40px}.menu strong{font-size:20px}.menu li.off div{padding-left:60px}}
+@media(max-width:480px){.menu li a{gap:12px}.menu .cover{width:76px}.menu li b{font-size:40px}.menu strong{font-size:20px}}

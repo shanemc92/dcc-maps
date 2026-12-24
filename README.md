@@ -12,11 +12,12 @@ An unofficial fan project. See [Disclaimer](#disclaimer).
 |---|---|---|---|
 | `index.html` | Menu | | |
 | `floor-1.html` | 1, the maze | 1, *Dungeon Crawler Carl*, chapters 1 to 27 | Flat map |
+| `floor-2.html` | 2 | 1, *Dungeon Crawler Carl*, chapters 28 to 47 | Flat map |
 | `floor-3.html` | 3, the Over City | 2, *Carl's Doomsday Scenario* | Flat map |
 | `floor-4.html` | 4, the Iron Tangle | 3, *The Dungeon Anarchist's Cookbook* | 3D map ([details](docs/floor-4.md)) |
 | `floor-5.html` | 5, the Bubbles | 4, *The Gate of the Feral Gods* | Flat map, from above and from the side |
 
-> **Spoilers.** Every map opens at chapter 1 and never shows anything past the chapter you pick. The screenshots only go up to chapter 8.
+> **Spoilers.** Every map opens at the first chapter of its floor and never shows anything past the chapter you pick. The screenshots only go up to chapter 8.
 
 ## The flat maps
 
@@ -26,7 +27,7 @@ An unofficial fan project. See [Disclaimer](#disclaimer).
 - **Tabs.** Story lists what has happened and where. Info is the card for whatever you tapped. Places lists everything on the map. Rules explains how the floor works, and checks the book's own distances and timings against each other.
 - **How sure each position is.** Every card says whether the book states where a place is, whether it was worked out from directions and distances, or whether it is a guess. Guesses are marked with a **?**.
 - **Room plans.** Cards for the main rooms and buildings include a sketch plan, with anything guessed said in the caption.
-- **Parts, not a whole world.** These floors are huge, and the books show small parts of them. Floors 1 and 3 each draw two areas and shorten the road between them. Floor 5 draws one bubble to scale, and later the few around it.
+- **Parts, not a whole world.** These floors are huge, and the books show small parts of them. Floors 1 and 3 each draw two areas and shorten the road between them. Floor 2 is one small group of quadrants. Floor 5 draws one bubble to scale, and later the few around it.
 
 ![The floor 5 map at chapter 8, seen from the side](docs/floor-5.jpg)
 
@@ -36,7 +37,7 @@ The data comes from a close read of the books. Facts are paraphrased and tagged 
 
 ## Where the data goes
 
-Nowhere. Your chapters and settings stay in this browser's `localStorage`, under keys starting `tangle-` for floor 4 and `floor1-ch`, `floor3-ch` and `floor5-ch` for the others. There are no external scripts, fonts or analytics, and the Content Security Policy blocks every request except to the page's own site, which the service worker needs.
+Nowhere. Your chapters and settings stay in this browser's `localStorage`, under keys starting `tangle-` for floor 4 and `floor1-ch`, `floor2-ch`, `floor3-ch` and `floor5-ch` for the others. There are no external scripts, fonts or analytics, and the Content Security Policy blocks every request except to the page's own site, which the service worker needs.
 
 Served over HTTPS, the site installs as an app and opens offline.
 
@@ -51,9 +52,9 @@ python3 build.py
 
 | Path | What it is |
 |---|---|
-| `src/floor-1.js`, `src/floor-3.js`, `src/floor-5.js` | The data for each flat map. Every fact is a `[chapter, text]` pair, and the chapter is what gates it. |
-| `src/flat-map.js`, `.html`, `.css` | The app those three share. |
-| `src/floor-1.css`, `src/floor-3.css`, `src/floor-5.css` | Colours for each floor, taken from the book's cover. |
+| `src/floor-1.js`, `-2`, `-3`, `-5` | The data for each flat map. Every fact is a `[chapter, text]` pair, and the chapter is what gates it. |
+| `src/flat-map.js`, `.html`, `.css` | The app those four share. |
+| `src/floor-1.css`, `-2`, `-3`, `-5` | Colours for each floor, taken from the book's cover. |
 | `src/floor-4.js`, `src/floor-4.html` | The Iron Tangle: data, app and markup. |
 | `src/base.css`, `src/fonts/` | Styles and fonts every page uses. |
 | `src/menu.html`, `src/menu.css` | The menu. |
@@ -66,7 +67,7 @@ To add a flat map, write `src/floor-N.js` and `src/floor-N.css`, then add a line
 
 ```sh
 pip install playwright && playwright install chromium
-python3 tests/smoke_flat.py       # floors 1, 3 and 5, and the menu
+python3 tests/smoke_flat.py       # floors 1, 2, 3 and 5, and the menu
 python3 tests/smoke_floor_4.py    # floor 4
 ```
 
