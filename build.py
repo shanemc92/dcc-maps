@@ -52,7 +52,17 @@ def styles(*extra):
     return css + ''.join(read('src', name) for name in extra)
 
 
+def cover(book, title):
+    """Small cover thumbnail as an inline image, or nothing if the file has been removed."""
+    path = os.path.join('assets', 'covers', 'book-%d.webp' % book)
+    if not os.path.exists(os.path.join(ROOT, path)):
+        return ''
+    return f'<img class="cover" src="data:image/webp;base64,{b64(path)}" alt="Cover of {title}">'
+
+
 def write_page(name, title, description, body, css, js=''):
+    body = (body.replace('__COVER_1__', cover(1, 'Dungeon Crawler Carl'))
+            .replace('__COVER_3__', cover(3, "The Dungeon Anarchist's Cookbook")))
     if '</script' in js.lower():
         sys.exit(name + ': script contains "</script", which would break the inline script tag')
     script = f'<script>{js}</script>\n' if js else ''

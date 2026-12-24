@@ -16,7 +16,7 @@ An unofficial fan project. See [Disclaimer](#disclaimer).
 
 | Page | Floor | Book | Kind |
 |---|---|---|---|
-| `floor-1.html` | 1, the maze | *Dungeon Crawler Carl*, chapters 1 to 27 | Flat map, about 130 KB, no libraries |
+| `floor-1.html` | 1, the maze | *Dungeon Crawler Carl*, chapters 1 to 27 | Flat map, about 150 KB, no libraries |
 | `index.html` | 4, the Iron Tangle | *The Dungeon Anarchist's Cookbook* | 3D map, everything below |
 
 Floor 1 has the same chapter slider and tabs. The book only shows two small parts of that floor, about a hundred miles apart, so the map draws those two to one scale and shortens the drive between them. Every card says whether a position is stated in the book, worked out from its directions and distances, or a guess, and some cards include a sketch plan of the room. The Rules tab checks the book's own distances against each other.
@@ -117,10 +117,10 @@ Copy `index.html`, `floor-1.html`, `menu.html`, `manifest.webmanifest`, `sw.js` 
 
 ## Disclaimer
 
-This is an unofficial fan project. It is not affiliated with or endorsed by Matt Dinniman, his publishers, or anyone involved with Dungeon Crawler Carl. The world, names and story belong to their owners. The map paraphrases facts so readers can follow along, and reproduces no text from the books. If you hold rights and want something changed or removed, open an issue.
+This is an unofficial fan project. It is not affiliated with or endorsed by Matt Dinniman, his publishers, or anyone involved with Dungeon Crawler Carl. The world, names and story belong to their owners. The map paraphrases facts so readers can follow along, and reproduces no text from the books. Small cover pictures identify which book each map follows. If you hold rights and want something changed or removed, open an issue.
 
 ## Licence
 
-The code is MIT. See [LICENSE](LICENSE). The licence covers this project's code only, not the book's names or story.
+The code is MIT. See [LICENSE](LICENSE). The licence covers this project's code only, not the book's names, story or cover art. The small cover pictures in `assets/covers/` belong to the publisher and are there to show which book each map is from. Delete them and rebuild, and the pages work without them.
 
 `index.html` includes three.js (MIT) and the Bowlby One and Overpass fonts (SIL Open Font License 1.1). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

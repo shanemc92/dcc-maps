@@ -272,15 +272,15 @@ const MAZE = Object.fromEntries(HOODS.map((h, i) => [h.id, maze(4242 + i * 977)]
 const GL = {
   stairs: '<rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffb35c" stroke="#000" stroke-width="2"/><path d="M-5 5v-3h3v-3h3v-3h4" fill="none" stroke="#000" stroke-width="2"/>',
   down: '<rect x="-10" y="-10" width="20" height="20" fill="#fff" stroke="#000" stroke-width="2"/><path d="M0 -5V4M-4 1L0 5L4 1" fill="none" stroke="#000" stroke-width="2.4"/>',
-  guild: '<circle r="9" fill="#ffd400" stroke="#000" stroke-width="2"/><path d="M-4 4V-1L0 -5L4 -1V4z" fill="#000"/>',
+  guild: '<circle r="9" fill="#efc443" stroke="#000" stroke-width="2"/><path d="M-4 4V-1L0 -5L4 -1V4z" fill="#000"/>',
   safe: '<circle r="9" fill="#3fd06a" stroke="#000" stroke-width="2"/><path d="M-4 0L-1 3L4 -3" fill="none" stroke="#000" stroke-width="2.4"/>',
-  boss: '<path d="M0 -11L11 0L0 11L-11 0z" fill="#ec2a23" stroke="#000" stroke-width="2"/><path d="M0 -5V2M0 4.5V6" stroke="#fff" stroke-width="2.6"/>',
-  mob: '<circle r="6" fill="#ec2a23" stroke="#000" stroke-width="2"/>',
-  x: '<path d="M-6 -6L6 6M6 -6L-6 6" stroke="#000" stroke-width="6"/><path d="M-6 -6L6 6M6 -6L-6 6" stroke="#ff7b74" stroke-width="3"/>',
+  boss: '<path d="M0 -11L11 0L0 11L-11 0z" fill="#e0116f" stroke="#000" stroke-width="2"/><path d="M0 -5V2M0 4.5V6" stroke="#fff" stroke-width="2.6"/>',
+  mob: '<circle r="6" fill="#e0116f" stroke="#000" stroke-width="2"/>',
+  x: '<path d="M-6 -6L6 6M6 -6L-6 6" stroke="#000" stroke-width="6"/><path d="M-6 -6L6 6M6 -6L-6 6" stroke="#ff7dbb" stroke-width="3"/>',
   sign: '<rect x="-8" y="-6" width="16" height="12" rx="2" fill="#c9d3d8" stroke="#000" stroke-width="2"/><path d="M-4 0H4" stroke="#000" stroke-width="2"/>',
   gate: '<rect x="-7" y="-7" width="14" height="14" fill="#8a8f96" stroke="#000" stroke-width="2"/><path d="M-2.5 -6V6M2.5 -6V6" stroke="#000" stroke-width="1.6"/>',
   camp: '<circle r="9" fill="#4aa3ff" stroke="#000" stroke-width="2"/><path d="M-5 4L0 -5L5 4z" fill="#000"/>',
-  me: '<circle r="7" fill="#fff"/><circle r="5" fill="#ffd400" stroke="#000" stroke-width="1.5"/>',
+  me: '<circle r="7" fill="#fff"/><circle r="5" fill="#efc443" stroke="#000" stroke-width="1.5"/>',
 };
 
 function draw() {
@@ -404,7 +404,7 @@ function panel() {
     const l = HOODS.filter(p => p.ch <= CH); if (l.length) h += '<h3>Neighborhoods</h3>' + l.map(p => row('h:' + p.id, p, `<i style="background:${p.col}"></i>`)).join('');
   } else {
     h = '<h2>How the floor works</h2><ul class="facts">' + upto(RULES).map(r => li(r)).join('') + '</ul>';
-    const c = upto(CHECKS), nm = { fits: ['Adds up', '#1f6f6c'], odd: ['Does not add up', '#a3261f'], sum: ['The sums', '#7a5a00'] };
+    const c = upto(CHECKS), nm = { fits: ['Adds up', '#5b2a86'], odd: ['Does not add up', '#a8044f'], sum: ['The sums', '#7a5a00'] };
     if (c.length) h += '<h3>Do the book\'s numbers fit?</h3><ul class="facts">' + c.map(x => `<li><span class="badge" style="background:${nm[x[1]][1]}">${nm[x[1]][0]}</span><b>Ch ${x[0]}</b>${x[2]}</li>`).join('') + '</ul>';
     h += '<h3>How to read the map</h3><p>' + (CH >= 15 ? 'One grid square is drawn as two miles, since each neighborhood is about one. ' : '') + 'The maze lines and the route\'s twists inside a neighborhood are decoration. Corridors are drawn far wider than they are. A <b class="conf">?</b> marks a guessed spot, and every card says how its position was found.</p>';
   }
