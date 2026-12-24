@@ -71,6 +71,7 @@ python3 build.py
 | `src/floor-1.js`, `-2`, `-3`, `-5` to `-11` | The data for each flat map. Every fact is a `[chapter, text]` pair, and the chapter is what gates it. |
 | `src/flat-map.js`, `.html`, `.css` | The app those ten share. |
 | `src/floor-1.css`, `-2`, `-3`, `-5` to `-11` | Colours for each floor, taken from the book's cover. |
+| `src/kinds.js` | The markers and what they mean, for every map. |
 | `src/floor-4.js`, `src/floor-4.html` | The Iron Tangle: data, app and markup. |
 | `src/base.css`, `src/fonts/` | Styles and fonts every page uses. |
 | `src/menu.html`, `src/menu.css` | The menu. |

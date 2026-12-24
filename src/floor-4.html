@@ -1,6 +1,6 @@
 <header>
   __COVER_3__
-  <h1><span class="the">The</span>Iron Tangle<small><a href="index.html">All floors</a> - Floor 4 rail map - Dungeon Crawler Carl book 3 - <span id="scaleNote">schematic, not to scale</span></small></h1>
+  <h1><span class="the">Floor 4</span>The Iron Tangle<small><a href="index.html">All floors</a> - Dungeon Crawler Carl book 3 - <span id="scaleNote">schematic</span></small></h1>
   <div class="ctrl">
     <label for="ch">Read up to</label>
     <button id="chm" aria-label="Previous chapter">-</button>
@@ -20,19 +20,19 @@
       <button id="bSide" title="Look across the map from the side">Side</button>
       <button id="bReset" title="Reset view">Reset</button>
     </div>
-    <div class="mapbtns"><button id="bKey" aria-expanded="false" aria-controls="keyp">Key</button><button id="bLab" title="Cycle labels">Labels</button></div>
+    <div class="mapbtns"><button id="bOut" aria-label="Zoom out">-</button><button id="bIn" aria-label="Zoom in">+</button><button id="bKey" aria-expanded="false" aria-controls="keyp">Key</button><button id="bLab" title="Cycle labels">Labels</button></div>
     <div id="keyp" class="keyp" hidden><div class="kh"><b>Key</b><button id="keyx" aria-label="Close the key">&times;</button></div><ul></ul></div>
     <div class="note" id="hint">Drag to spin, pinch or scroll to zoom, tap a line or station.</div>
   </div>
   <div id="playbar" hidden><div class="pcapw"><b id="pch">Ch 1</b><span id="pcap"></span></div><div class="pctl"><select id="pcrew" aria-label="Whose route"></select><button id="pprev">Back</button><button id="pplay" class="pmain">Play</button><button id="pnext">Next</button><select id="pspeed" aria-label="Playback speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select><label><input type="checkbox" id="pfollow" checked> Follow</label><label><input type="checkbox" id="ptrail" checked> Trail</label><label><input type="checkbox" id="ppast"> Past my chapter</label><span id="pstep"></span><button id="pclose">Close</button></div></div>
   <aside>
-    <div class="tabs" role="tablist">
+    <div class="tabs six" role="tablist">
       <button role="tab" id="t-story" aria-selected="true">Story</button>
       <button role="tab" id="t-info" aria-selected="false">Info</button>
-      <button role="tab" id="t-key" aria-selected="false">Lines</button>
+      <button role="tab" id="t-places" aria-selected="false">Places</button>
+      <button role="tab" id="t-rules" aria-selected="false">Rules</button>
       <button role="tab" id="t-people" aria-selected="false">People</button>
       <button role="tab" id="t-view" aria-selected="false">View</button>
-      <button role="tab" id="t-rules" aria-selected="false">Rules</button>
     </div>
     <div class="pane" id="pane"></div>
   </aside>

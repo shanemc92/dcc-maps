@@ -13,6 +13,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
+IN_JS = os.path.join(ROOT, 'build', 'floor-4-in.js')
 OUT_JS = os.path.join(ROOT, 'build', 'bundle.js')
 
 # Mirrors _headers and .htaccess, minus frame-ancestors (ignored in a meta tag).
@@ -35,7 +36,10 @@ def bundle():
     if not os.path.exists(esbuild):
         sys.exit('esbuild not found: run "npm install" first')
     os.makedirs(os.path.dirname(OUT_JS), exist_ok=True)
-    subprocess.run([esbuild, os.path.join(SRC, 'floor-4.js'), '--bundle', '--format=iife', '--minify',
+    # the shared markers go in front, as they do on the flat maps (imports can stand anywhere at the top level)
+    with open(IN_JS, 'w', newline='\n') as fh:
+        fh.write(read('src', 'kinds.js') + read('src', 'floor-4.js'))
+    subprocess.run([esbuild, IN_JS, '--bundle', '--format=iife', '--minify',
                     '--legal-comments=eof', '--log-level=warning', '--outfile=' + OUT_JS], check=True)
     js = read('build', 'bundle.js')
     if '</script' in js.lower():
@@ -99,10 +103,10 @@ def write_page(name, title, description, body, css, js=''):
 
 
 def flat_page(floor, book, name, chapters, description):
-    """A flat map: src/floor-N.js (data) in front of src/flat-map.js (the app), with its cover's colours on top."""
+    """A flat map: src/kinds.js (markers) and src/floor-N.js (data) in front of src/flat-map.js (the app), with its cover's colours on top."""
     body = (read('src', 'flat-map.html').replace('__COVER__', f'__COVER_{book}__').replace('__THE__', f'Floor {floor}')
             .replace('__NAME__', name).replace('__SUB__', f'Dungeon Crawler Carl book {book}').replace('__MAX__', str(chapters)))
-    js = "(function(){'use strict';\n" + read('src', f'floor-{floor}.js') + read('src', 'flat-map.js') + '})();'
+    js = "(function(){'use strict';\n" + read('src', 'kinds.js') + read('src', f'floor-{floor}.js') + read('src', 'flat-map.js') + '})();'
     write_page(f'floor-{floor}.html', f'{name} - floor {floor} map', description, body,
                styles('flat-map.css', f'floor-{floor}.css'), js)
 
@@ -131,7 +135,7 @@ def main():
               'Spoiler-gated map of floor 10 of the World Dungeon, the seven races, from Dungeon Crawler Carl book 8.')
     flat_page(11, 8, 'A Parade of Horribles', 99,
               'Spoiler-gated map of floor 11 of the World Dungeon, the parade and the arena, from Dungeon Crawler Carl book 8.')
-    write_page('floor-4.html', 'Iron Tangle 3D Map',
+    write_page('floor-4.html', 'The Iron Tangle - floor 4 map',
                'Spoiler-gated 3D map of the Iron Tangle, floor 4 of Dungeon Crawler Carl book 3.',
                read('src', 'floor-4.html'), styles(), bundle())
 

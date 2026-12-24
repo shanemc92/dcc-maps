@@ -56,10 +56,20 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
 .lbl.crew{font:400 13px/1.1 Bowlby,Impact,sans-serif;border:2px solid #fff;color:#fff;padding:4px 8px 3px;box-shadow:0 0 0 2px #000,0 4px 10px rgba(0,0,0,.85);z-index:2147480000!important}
 .lbl.yard{background:var(--teal);border-color:var(--tealb);color:#fff}
 .lbl.yard.assumed{opacity:.6;font-style:italic}
-.lbl.under{opacity:.15!important;transition:opacity .15s}
+.lbl.under{opacity:0!important}
+/* the markers on the 3D map: --gs follows the zoom */
+.gly{pointer-events:none;line-height:0}
+.gly svg{width:calc(26px*var(--gs,1));height:calc(26px*var(--gs,1));filter:drop-shadow(0 1px 2px #000)}
+.gly.sm svg{width:calc(20px*var(--gs,1));height:calc(20px*var(--gs,1))}
+.gly.assumed svg{opacity:.45}
+.gly.under{opacity:0!important}
+.gly.nw svg{animation:gly .6s ease-in-out 5 alternate}
+@keyframes gly{from{transform:scale(1)}to{transform:scale(1.5)}}
+@media(prefers-reduced-motion:reduce){.gly.nw svg{animation:none}}
+#bOut,#bIn{min-width:44px;padding:0;font:400 20px/1 Bowlby,Impact,sans-serif}
 .mapbtns{position:absolute;left:12px;bottom:10px;z-index:2;display:flex;gap:6px}
 .mapbtns button{background:#0b0b0b}
-#stage .note{left:auto;right:12px;max-width:calc(100% - 250px)}
+#stage .note{left:auto;right:12px;max-width:calc(100% - 250px)}.lab0 .note,.lab1 .note,.lab2 .note,.lab3 .note,.lab4 .note{max-width:calc(100% - 350px)}
 .keyp{position:absolute;left:12px;bottom:62px;z-index:3;width:min(310px,calc(100% - 24px));max-height:calc(100% - 84px);overflow:auto;background:rgba(8,8,8,.95);border:1px solid #3a3530;border-radius:10px;padding:6px 12px 8px;box-shadow:0 6px 20px rgba(0,0,0,.6)}
 .kh{display:flex;align-items:center;justify-content:space-between;font:400 16px/1 Bowlby,Impact,sans-serif;color:var(--yel)}
 .kh button{min-height:36px;min-width:36px;padding:0;font-size:20px;border:0;background:none}
@@ -123,6 +133,13 @@ aside{background:var(--bg2);border-left:3px solid var(--red);display:grid;grid-t
 .conf{font-size:13px;color:var(--yel);font-weight:700}
 .keyrow .ty{flex-basis:100%;padding-left:54px;font-size:13px;font-weight:400;color:var(--mute);margin-top:-4px}
 .tyi{margin:0 0 10px;font-size:15px}.tyi b{display:inline-block;background:var(--teal);color:#fff;font:400 12px/1 Bowlby,Impact,sans-serif;padding:4px 6px 2px;border-radius:3px;margin-right:8px}
+/* cards and the Places list, the same on every map */
+.pos{font-size:15px;margin:0 0 6px;color:#d8d2c6}
+.pos b{display:table;font:400 12px/1 Bowlby,Impact,sans-serif;padding:5px 7px 3px;border-radius:3px;margin-bottom:5px;color:#fff;background:var(--teal)}
+.pos b.cw{background:#345a86}.pos b.cg{background:#7a5a00}
+.prow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px dashed #2e2a26;border-radius:0;padding:4px 0;line-height:1.2}
+.prow .ic{flex:0 0 24px;display:flex;justify-content:center}.prow .ic i{width:16px;height:16px;border-radius:3px}
+.prow .chp{margin-left:auto;font-weight:400;white-space:nowrap}
 [hidden]{display:none!important}
 #stage{grid-column:1;grid-row:1}aside{grid-column:2;grid-row:1}
 #playbar{grid-column:1;grid-row:1;align-self:end;margin:12px;position:relative;z-index:3;background:rgba(0,0,0,.9);border:2px solid var(--yel);border-radius:12px;padding:10px 12px;box-shadow:0 6px 30px rgba(0,0,0,.6)}
@@ -159,6 +176,7 @@ textarea#un:focus{outline:2px solid var(--yel)}
 .chp{font-size:13px;color:var(--mute)}
 button.sm{min-height:36px;padding:2px 12px;font-size:14px;margin:6px 0 2px}
 .person .facts li{padding:7px 0;font-size:15px}
+.tabs.six{gap:0;padding:8px 4px}.tabs.six button{padding:0 7px;font-size:13.5px;min-width:0}
 @media(max-width:820px){
   main{grid-template-columns:1fr;grid-template-rows:minmax(0,1.15fr) auto minmax(0,1fr)}
   aside{border-left:0;border-top:3px solid var(--red)}
@@ -169,6 +187,8 @@ button.sm{min-height:36px;padding:2px 12px;font-size:14px;margin:6px 0 2px}
   .note{display:none}
   .mapbtns{left:8px;bottom:8px;gap:4px}
   .mapbtns button{min-height:38px;padding:0 10px;font-size:14px;border-radius:9px}
+  #bOut,#bIn{min-width:38px;padding:0}
+  .tabs.six{padding:6px 2px}.tabs.six button{padding:0 4px;font-size:12.5px}
   #stage.playing .mapbtns{display:flex}
   .keyp{left:8px;bottom:52px;width:calc(100% - 16px);max-height:calc(100% - 112px)}
   .keyp li{font-size:13px;padding:3px 0}
@@ -230,12 +250,6 @@ button.sm{min-height:36px;padding:2px 12px;font-size:14px;margin:6px 0 2px}
 .plan .f{fill:#3a342b;stroke:#6b6250}.plan .warm{fill:#a8541c}.plan .door{fill:var(--yel)}.plan .door.x{fill:#ff2f92}
 .plan .dash{fill:none;stroke:#8a8069;stroke-dasharray:3 3}.plan .glass{fill:#8fb9cc}
 .plan .field{fill:rgba(255,47,146,.22);stroke:#ff2f92;stroke-width:2}.plan .down{fill:#fff}.plan .gt{fill:#9fc6ff}
-.pos{font-size:15px;margin:0 0 6px;color:#d8d2c6}
-.pos b{display:table;font:400 12px/1 Bowlby,Impact,sans-serif;padding:5px 7px 3px;border-radius:3px;margin-bottom:5px;color:#fff;background:var(--teal)}
-.pos b.cw{background:#345a86}.pos b.cg{background:#7a5a00}
-.prow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px dashed #2e2a26;border-radius:0;padding:4px 0;line-height:1.2}
-.prow .ic{flex:0 0 24px;display:flex;justify-content:center}.prow .ic i{width:16px;height:16px;border-radius:3px}
-.prow .chp{margin-left:auto;font-weight:400}
 .facts li.go:focus-visible{outline:2px solid var(--yel)}
 .plan .patch,.plan .patch2{fill:#1b1916;stroke:none}.plan .patch2{fill:#3a2148}.plan .ringo{stroke-width:2}
 .plan .vine{fill:#2f6b34;stroke:#8fd07a;stroke-width:1.5}.plan .vine2{stroke:#4f9a4a;stroke-width:3}
@@ -337,6 +351,40 @@ header::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 </main>
 
 <script>(function(){'use strict';
+/* What the markers mean and how they are drawn. Every map uses this file: build.py puts it in front of flat-map.js and floor-4.js.
+   Marker colours follow the crawlers' own minimap: safe rooms green, guilds yellow, bodies an X, stairwells a white square. */
+const KIND = { stairs: 'Way in', sign: 'Landmark', guild: 'Tutorial guild (safe zone)', mob: 'Encounter', safe: 'Safe room', boss: 'Boss room', x: 'Body', gate: 'Barrier', camp: 'Camp', elite: 'Elite\'s home', club: 'Club', down: 'Stairwell down', castle: 'Castle', bub: 'Another bubble', room: 'Glass room', world: 'The rest of the world', home: 'Garage', flag: 'Start or finish line', ring: 'Ring to drive through', shop: 'Bar, shop or guild', float: 'Parade float', god: 'God', yard: 'Trainyard', portal: 'Portal', pit: 'Burning pit' };
+const CONF = { b: 'The book says where', w: 'Worked out from the book', g: 'Right area, exact spot is a guess' };
+// the Places tab lists markers under these headings, in this order
+const GROUPS = [['Castles', ['castle']], ['Stairs', ['stairs', 'down']], ['Bosses', ['boss']], ['Safe rooms', ['safe']], ['Tutorial guilds', ['guild']], ['Garages', ['home']], ['Start and finish lines', ['flag']], ['Rings', ['ring']], ['Floats', ['float']], ['Gods', ['god']], ['Bars, shops and guilds', ['shop']], ['Trainyards', ['yard']], ['Everything else', ['elite', 'club', 'camp', 'sign', 'gate', 'mob', 'x', 'bub', 'room', 'world', 'portal']]];
+const GL = {
+  stairs: '<rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffb35c" stroke="#000" stroke-width="2"/><path d="M-5 5v-3h3v-3h3v-3h4" fill="none" stroke="#000" stroke-width="2"/>',
+  down: '<rect x="-10" y="-10" width="20" height="20" fill="#fff" stroke="#000" stroke-width="2"/><path d="M0 -5V4M-4 1L0 5L4 1" fill="none" stroke="#000" stroke-width="2.4"/>',
+  guild: '<circle r="9" fill="#efc443" stroke="#000" stroke-width="2"/><path d="M-4 4V-1L0 -5L4 -1V4z" fill="#000"/>',
+  safe: '<circle r="9" fill="#3fd06a" stroke="#000" stroke-width="2"/><path d="M-4 0L-1 3L4 -3" fill="none" stroke="#000" stroke-width="2.4"/>',
+  boss: '<path d="M0 -11L11 0L0 11L-11 0z" fill="#e0116f" stroke="#000" stroke-width="2"/><path d="M0 -5V2M0 4.5V6" stroke="#fff" stroke-width="2.6"/>',
+  mob: '<circle r="6" fill="#e0116f" stroke="#000" stroke-width="2"/>',
+  x: '<path d="M-6 -6L6 6M6 -6L-6 6" stroke="#000" stroke-width="6"/><path d="M-6 -6L6 6M6 -6L-6 6" stroke="#ff7dbb" stroke-width="3"/>',
+  sign: '<rect x="-8" y="-6" width="16" height="12" rx="2" fill="#c9d3d8" stroke="#000" stroke-width="2"/><path d="M-4 0H4" stroke="#000" stroke-width="2"/>',
+  gate: '<rect x="-7" y="-7" width="14" height="14" fill="#8a8f96" stroke="#000" stroke-width="2"/><path d="M-2.5 -6V6M2.5 -6V6" stroke="#000" stroke-width="1.6"/>',
+  camp: '<circle r="9" fill="#4aa3ff" stroke="#000" stroke-width="2"/><path d="M-5 4L0 -5L5 4z" fill="#000"/>',
+  elite: '<circle r="9" fill="#fff" stroke="#000" stroke-width="2"/><path d="M-5 0H5M0 -5V5" stroke="#000" stroke-width="2.6"/>',
+  club: '<circle r="10" fill="#8a4fff" stroke="#000" stroke-width="2"/><path d="M0 -6V6M-4 -2H4" stroke="#fff" stroke-width="2.2"/>',
+  castle: '<path d="M-10 9V-8H-5V-4H-2.5V-8H2.5V-4H5V-8H10V9z" fill="#ff2a9d" stroke="#000" stroke-width="2"/><path d="M0 9V3" stroke="#fff" stroke-width="4"/>',
+  bub: '<circle r="8" fill="#8fd6e0" stroke="#000" stroke-width="2"/><path d="M-4 -1A4.5 4.5 0 0 1 0 -5" fill="none" stroke="#fff" stroke-width="2"/>',
+  room: '<rect x="-8" y="-7" width="16" height="14" fill="#8fe3ff" fill-opacity=".55" stroke="#000" stroke-width="2"/><path d="M-5 3L1 -4M-1 4L4 -2" stroke="#fff" stroke-width="1.6"/>',
+  world: '<circle r="9" fill="#0b2a33" stroke="#000" stroke-width="2"/><path d="M-8 0H8M0 -8Q-6 0 0 8Q6 0 0 -8M-6 -4.6H6M-6 4.6H6" fill="none" stroke="#19dfe6" stroke-width="1.3"/>',
+  home: '<path d="M-10 9V-2L0 -10L10 -2V9z" fill="#ffd23a" stroke="#000" stroke-width="2"/><path d="M-5 9V1H5V9M-5 4H5" fill="none" stroke="#000" stroke-width="2"/>',
+  flag: '<path d="M-8 -8H8V5H-8z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M-8 -8h4v4h4v-4h4v4h4v4h-4v-4h-4v4h-4v-4h-4zM-8 1h4v4h-4zM0 1h4v4h-4z" fill="#000"/>',
+  ring: '<circle r="8" fill="#0008" stroke="#000" stroke-width="6"/><circle r="8" fill="none" stroke="#ff9dff" stroke-width="3"/>',
+  shop: '<circle r="9" fill="#ff00d4" stroke="#000" stroke-width="2"/><path d="M-5 -5H5L0 0.5zM0 0V5M-3 5H3" fill="#fff" stroke="#fff" stroke-width="1.4"/>',
+  float: '<g fill="#ff00d4" stroke="#000" stroke-width="1.4"><circle cy="-5.5" r="4.4"/><circle cx="5.2" cy="-1.7" r="4.4"/><circle cx="3.2" cy="4.5" r="4.4"/><circle cx="-3.2" cy="4.5" r="4.4"/><circle cx="-5.2" cy="-1.7" r="4.4"/></g><circle r="3.4" fill="#ffd23a" stroke="#000"/>',
+  god: '<circle r="10" fill="#fff" stroke="#000" stroke-width="2"/><path d="M2 -8L-5 1.5H-.5L-2 8L5 -1.5H.5z" fill="#6a12d8"/>',
+  yard: '<rect x="-10" y="-7" width="20" height="14" rx="2" fill="#1f6f6c" stroke="#000" stroke-width="2"/><path d="M-7 -2.5H7M-7 2.5H7" stroke="#35c9bd" stroke-width="2" stroke-dasharray="3 1.6"/>',
+  portal: '<ellipse rx="6.5" ry="10" fill="#0b2a33" stroke="#000" stroke-width="4"/><ellipse rx="6.5" ry="10" fill="none" stroke="#35c9bd" stroke-width="2.2"/><ellipse rx="2.6" ry="5" fill="#35c9bd"/>',
+  pit: '<circle r="9.5" fill="#3a0d04" stroke="#000" stroke-width="2"/><circle r="6.6" fill="#ff5a1f"/><circle r="3" fill="#ffd23a"/>',
+  me: '<circle r="7" fill="#fff"/><circle r="5" fill="#efc443" stroke="#000" stroke-width="1.5"/>',
+};
 /* Floor 10, Don't Come in Last: the data. src/flat-map.js is the app that draws it.
    The floor is a town and seven races, and the book never puts the races on one map. So this is a sheet, like a race program: the town
    in the middle, because every race starts and ends at the garages there, and one panel round it for each track. Every panel has its own scale.
@@ -1115,11 +1163,9 @@ const MAP = {
 function S1(t) { let d = ''; const q = rnd(77); for (let i = 0; i < 34; i++) { const [x, y] = t(-.04 + q() * .1, (q() < .5 ? -1 : 1) * (1.2 + q() * 3.8)); d += `M${P2(x, y)}h${(2 + q() * 4).toFixed(1)}`; } return d; }
 const CROWD = (() => { const q = rnd(505); let d = ''; for (let i = 0; i < 150; i++) d += disc(SQ[0] + (q() - .5) * 5, SQ[1] + (q() - .5) * 5.2, .1); return d; })();
 /* The app behind the flat maps. Each src/floor-N.js defines HOODS, PLACES, STORY, RULES, CHECKS, ROUTE, PLANS and
-   MAP (settings, views and any drawing of its own); build.py puts that file in front of this one. Plain SVG, no libraries.
+   MAP (settings, views and any drawing of its own); build.py puts that file and kinds.js (the markers) in front of this one. Plain SVG, no libraries.
    A place can have a second marker (also: [[x, y, big]]) for a second view, and a list of positions by chapter if it travels (move: [[ch, x, y]], where also can add [x, y, big, from, to]). A hood can have its own outline (shape) instead of a rectangle.
    Its marker comes off the map from chapter gone, and the card stays in the list. Every fact is a [chapter, text] pair. conf: b = the book says where, w = worked out, g = a guess in the right area. */
-const KIND = { stairs: 'Way in', sign: 'Landmark', guild: 'Tutorial guild (safe zone)', mob: 'Encounter', safe: 'Safe room', boss: 'Boss room', x: 'Body', gate: 'Barrier', camp: 'Camp', elite: 'Elite\'s home', club: 'Club', down: 'Stairwell down', castle: 'Castle', bub: 'Another bubble', room: 'Glass room', world: 'The rest of the world', home: 'Garage', flag: 'Start or finish line', ring: 'Ring to drive through', shop: 'Bar, shop or guild', float: 'Parade float', god: 'God' };
-const CONF = { b: 'The book says where', w: 'Worked out from the book', g: 'Right area, exact spot is a guess' };
 
 // helpers for the room plans in the data files
 const box = (x, y, w, h, c = 'f') => `<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="2"/>`;
@@ -1152,31 +1198,6 @@ function maze(seed, n = 9, U = 100) {
 }
 const MAZE = Object.fromEntries(HOODS.map((h, i) => [h.id, maze(4242 + i * 977)]));
 
-const GL = {
-  stairs: '<rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ffb35c" stroke="#000" stroke-width="2"/><path d="M-5 5v-3h3v-3h3v-3h4" fill="none" stroke="#000" stroke-width="2"/>',
-  down: '<rect x="-10" y="-10" width="20" height="20" fill="#fff" stroke="#000" stroke-width="2"/><path d="M0 -5V4M-4 1L0 5L4 1" fill="none" stroke="#000" stroke-width="2.4"/>',
-  guild: '<circle r="9" fill="#efc443" stroke="#000" stroke-width="2"/><path d="M-4 4V-1L0 -5L4 -1V4z" fill="#000"/>',
-  safe: '<circle r="9" fill="#3fd06a" stroke="#000" stroke-width="2"/><path d="M-4 0L-1 3L4 -3" fill="none" stroke="#000" stroke-width="2.4"/>',
-  boss: '<path d="M0 -11L11 0L0 11L-11 0z" fill="#e0116f" stroke="#000" stroke-width="2"/><path d="M0 -5V2M0 4.5V6" stroke="#fff" stroke-width="2.6"/>',
-  mob: '<circle r="6" fill="#e0116f" stroke="#000" stroke-width="2"/>',
-  x: '<path d="M-6 -6L6 6M6 -6L-6 6" stroke="#000" stroke-width="6"/><path d="M-6 -6L6 6M6 -6L-6 6" stroke="#ff7dbb" stroke-width="3"/>',
-  sign: '<rect x="-8" y="-6" width="16" height="12" rx="2" fill="#c9d3d8" stroke="#000" stroke-width="2"/><path d="M-4 0H4" stroke="#000" stroke-width="2"/>',
-  gate: '<rect x="-7" y="-7" width="14" height="14" fill="#8a8f96" stroke="#000" stroke-width="2"/><path d="M-2.5 -6V6M2.5 -6V6" stroke="#000" stroke-width="1.6"/>',
-  camp: '<circle r="9" fill="#4aa3ff" stroke="#000" stroke-width="2"/><path d="M-5 4L0 -5L5 4z" fill="#000"/>',
-  elite: '<circle r="9" fill="#fff" stroke="#000" stroke-width="2"/><path d="M-5 0H5M0 -5V5" stroke="#000" stroke-width="2.6"/>',
-  club: '<circle r="10" fill="#8a4fff" stroke="#000" stroke-width="2"/><path d="M0 -6V6M-4 -2H4" stroke="#fff" stroke-width="2.2"/>',
-  castle: '<path d="M-10 9V-8H-5V-4H-2.5V-8H2.5V-4H5V-8H10V9z" fill="#ff2a9d" stroke="#000" stroke-width="2"/><path d="M0 9V3" stroke="#fff" stroke-width="4"/>',
-  bub: '<circle r="8" fill="#8fd6e0" stroke="#000" stroke-width="2"/><path d="M-4 -1A4.5 4.5 0 0 1 0 -5" fill="none" stroke="#fff" stroke-width="2"/>',
-  room: '<rect x="-8" y="-7" width="16" height="14" fill="#8fe3ff" fill-opacity=".55" stroke="#000" stroke-width="2"/><path d="M-5 3L1 -4M-1 4L4 -2" stroke="#fff" stroke-width="1.6"/>',
-  world: '<circle r="9" fill="#0b2a33" stroke="#000" stroke-width="2"/><path d="M-8 0H8M0 -8Q-6 0 0 8Q6 0 0 -8M-6 -4.6H6M-6 4.6H6" fill="none" stroke="#19dfe6" stroke-width="1.3"/>',
-  home: '<path d="M-10 9V-2L0 -10L10 -2V9z" fill="#ffd23a" stroke="#000" stroke-width="2"/><path d="M-5 9V1H5V9M-5 4H5" fill="none" stroke="#000" stroke-width="2"/>',
-  flag: '<path d="M-8 -8H8V5H-8z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M-8 -8h4v4h4v-4h4v4h4v4h-4v-4h-4v4h-4v-4h-4zM-8 1h4v4h-4zM0 1h4v4h-4z" fill="#000"/>',
-  ring: '<circle r="8" fill="#0008" stroke="#000" stroke-width="6"/><circle r="8" fill="none" stroke="#ff9dff" stroke-width="3"/>',
-  shop: '<circle r="9" fill="#ff00d4" stroke="#000" stroke-width="2"/><path d="M-5 -5H5L0 0.5zM0 0V5M-3 5H3" fill="#fff" stroke="#fff" stroke-width="1.4"/>',
-  float: '<g fill="#ff00d4" stroke="#000" stroke-width="1.4"><circle cy="-5.5" r="4.4"/><circle cx="5.2" cy="-1.7" r="4.4"/><circle cx="3.2" cy="4.5" r="4.4"/><circle cx="-3.2" cy="4.5" r="4.4"/><circle cx="-5.2" cy="-1.7" r="4.4"/></g><circle r="3.4" fill="#ffd23a" stroke="#000"/>',
-  god: '<circle r="10" fill="#fff" stroke="#000" stroke-width="2"/><path d="M2 -8L-5 1.5H-.5L-2 8L5 -1.5H.5z" fill="#6a12d8"/>',
-  me: '<circle r="7" fill="#fff"/><circle r="5" fill="#efc443" stroke="#000" stroke-width="1.5"/>',
-};
 
 function draw() {
   const { line } = geo, over = MAP.over(CH, geo);
@@ -1270,7 +1291,7 @@ function panel() {
   } else if (TAB === 'places') {
     const row = (id, o, c) => `<button class="prow" data-id="${id}"><span class="ic">${c}</span><span>${nameOf(o)}</span><span class="chp" data-c="${o.ch}">${cn(o.ch)}</span></button>`;
     const ic = k => `<svg width="24" height="24" viewBox="-12 -12 24 24">${GL[k]}</svg>`;
-    for (const [t, ks] of [['Castles', ['castle']], ['Stairs', ['stairs', 'down']], ['Bosses', ['boss']], ['Safe rooms', ['safe']], ['Tutorial guilds', ['guild']], ['Garages', ['home']], ['Start and finish lines', ['flag']], ['Rings', ['ring']], ['Floats', ['float']], ['Gods', ['god']], ['Bars, shops and guilds', ['shop']], ['Everything else', ['elite', 'club', 'camp', 'sign', 'gate', 'mob', 'x', 'bub', 'room', 'world']]]) {
+    for (const [t, ks] of GROUPS) {
       const l = PLACES.filter(p => p.ch <= CH && ks.includes(kindOf(p))); if (l.length) h += `<h3>${t}</h3>` + l.map(p => row('p:' + p.id, p, ic(kindOf(p)))).join('');
     }
     const l = HOODS.filter(p => p.ch <= CH); if (l.length) h += '<h3>' + MAP.hoodHead + '</h3>' + l.map(p => row('h:' + p.id, p, `<i style="background:${p.col}"></i>`)).join('');

@@ -41,12 +41,6 @@
 .plan .f{fill:#3a342b;stroke:#6b6250}.plan .warm{fill:#a8541c}.plan .door{fill:var(--yel)}.plan .door.x{fill:#ff2f92}
 .plan .dash{fill:none;stroke:#8a8069;stroke-dasharray:3 3}.plan .glass{fill:#8fb9cc}
 .plan .field{fill:rgba(255,47,146,.22);stroke:#ff2f92;stroke-width:2}.plan .down{fill:#fff}.plan .gt{fill:#9fc6ff}
-.pos{font-size:15px;margin:0 0 6px;color:#d8d2c6}
-.pos b{display:table;font:400 12px/1 Bowlby,Impact,sans-serif;padding:5px 7px 3px;border-radius:3px;margin-bottom:5px;color:#fff;background:var(--teal)}
-.pos b.cw{background:#345a86}.pos b.cg{background:#7a5a00}
-.prow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px dashed #2e2a26;border-radius:0;padding:4px 0;line-height:1.2}
-.prow .ic{flex:0 0 24px;display:flex;justify-content:center}.prow .ic i{width:16px;height:16px;border-radius:3px}
-.prow .chp{margin-left:auto;font-weight:400}
 .facts li.go:focus-visible{outline:2px solid var(--yel)}
 .plan .patch,.plan .patch2{fill:#1b1916;stroke:none}.plan .patch2{fill:#3a2148}.plan .ringo{stroke-width:2}
 .plan .vine{fill:#2f6b34;stroke:#8fd07a;stroke-width:1.5}.plan .vine2{stroke:#4f9a4a;stroke-width:3}

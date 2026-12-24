@@ -31,7 +31,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const NODES={
  '83a':{n:83,d:0,y:0,ch:1,lab:[[1,'83'],[4,'83 Red/Yellow']],title:'Transfer 83 (Red, Yellow, Nightmare Express)',notes:[
   [1,'Announced as a Traveler Transfer station: change here for Yellow and the Nightmare Express.'],
-  [2,'Where Carl, Donut and Katia first get off. A long concrete platform, stairs up to a small round lobby: saferoom, a mace and bashing weapons guild, and Limp Richard\'s Sundries (a mole-man who loves books).'],
+  [2,'Where Carl, Donut and Katia first get off. A long concrete platform, stairs up to a small round lobby: a saferoom, a guild for maces and other bashing weapons, and Limp Richard\'s Sundries (a mole-man who loves books).'],
   [4,'Limp Richard has a Battery Fabricator for 75,000 gold. The Nightmare sign lists this stop as the Yellow and Red 83.'],
   [15,'Carl loops the Nightmare back through here to trade with Limp Richard.'],
   [26,'The trade: Carl\'s last Louis L\'Amour books and a jug of moonshine for the Battery Fabricator, which came with fifty dwarven batteries.']]},
@@ -50,8 +50,8 @@ const NODES={
   [6,'Planned stop: ends in 1, so it should have a Desperado Club (127 is the transfer before it).'],
   [7,'Bigger than 83: Ford\'s Fighting Supplies, longbow and druid guilds, an Arby\'s saferoom and an elf clothing shop. A second, grumpier conductor finishes the Yellow station list on the way.'],
   [8,'The Desperado Club chapters happen here.']]},
- '149':{n:149,d:80,y:3,ch:10,lab:[[10,'Ochre stop'],[12,'149 Ochre']],title:'Ochre transfer 149',notes:[
-  [10,'Small transit station: a pho restaurant, a general store and a church-like entrance to Club Vanquisher (transfers ending in 9).'],
+ '149':{n:149,d:80,y:3,ch:10,lab:[[10,'Ochre stop'],[12,'149 Ochre']],title:[[10,'Ochre transfer'],[12,'Ochre transfer 149']],notes:[
+  [10,'Small transit station: somewhere to eat pho, a shop, and an entrance like a church door for Club Vanquisher (transfers ending in 9).'],
   [11,'Carl\'s two landmines derail an Ochre train here; a second train ploughs into it. Engineer Gore-Gore dies on the third rail.'],
   [12,'Gore-Gore drops the Ochre engineer\'s key and the whole-line boss map. 151 is the next transfer; monsters at 152-154 start walking the track toward 155.'],
   [12,'Gore-Gore had warned that an "interdiction team" would come to clear a crash. None shows up.']]},
@@ -92,7 +92,7 @@ const NODES={
  'S41E':{n:41,d:-63,y:-3,ch:18,lab:[[18,'41']],title:'Transfer 41 (near Yard E)',notes:[[18,'Closest Desperado Club to the employee line.'],[19,'One restaurant, one store, the Desperado Club. The Nightmare idles on the employee line below.']]},
  'S48E':{n:48,d:-58,y:-3,ch:18,lab:[[18,'48']],title:'Stairwell station 48 (near Yard E)',notes:[[18,'Same layout as 24.'],[22,'Imani finds festering ghouls fusing into a province boss that fills the room.']]},
  'S59E':{n:59,d:-67,y:-3,ch:18,lab:[[18,'59']],title:'Transfer 59 (near Yard E)',notes:[[18,'Prime, so a real transfer: restaurant, store, Club Vanquisher. A whopping 27 platforms, where most have 3.']]},
- 'S60':{n:60,d:-53,y:-3,ch:17,lab:[[17,'60'],[21,'60 Employee hub']],title:'Station 60 (employee hub)',notes:[
+ 'S60':{n:60,d:-53,y:-3,ch:17,lab:[[17,'60'],[21,'60 Employee hub']],title:[[17,'Station 60'],[21,'Station 60 (employee hub)']],notes:[
   [17,'Widget: the employee line ends at 60 and loops back. Madison calls it the lower employees\' home.'],
   [18,'Madison: all colored trains were meant to stop here, along with the employee train, the Homeward Bound. The thin spokes on the map show that link to every line\'s station 60.'],
   [18,'It was meant to have a portal like the Desperado Club back door: whatever train or substation you came from, you\'d arrive in the same place.'],
@@ -103,12 +103,12 @@ const NODES={
   [29,'Tizquick the dwarf stands here helping crawlers change lines.'],
   [31,'The self-destruct notice tells all employees to gather here. Mantaur neighborhood bosses guard the platform, buffed by a looping heavy-metal alarm trap.']]},
  'S72E':{n:72,d:-49,y:-2,ch:21,lab:[[21,'72']],title:'Stairwell station 72 (Vermillion)',notes:[[21,'Ghoul generator; even Lucia Mar couldn\'t hold it.'],[22,'Source of the blister ghouls flooding toward 101.']]},
- 'S75':{n:75,d:-45,y:-1.5,ch:21,lab:[[21,'75']],title:'Station 75 (maintenance hub)',notes:[
+ 'S75':{n:75,d:-45,y:-1.5,ch:21,lab:[[21,'75']],title:[[21,'Station 75'],[25,'Station 75 (maintenance hub)']],notes:[
   [21,'Hekla: something odd is going on at 75; the ghoul horde paused here.'],
   [22,'Glimpsed in passing: side tracks with a line of tiny carts, portals and switches, and dead hobgoblins and gnolls. Carl guesses the crash interdiction teams were based here.'],
   [25,'Industrial cavern: a small yard of flatbed carts, warehouses and workshops, all overrun. A gnoll armory and a hobgoblin repair shop (both looted) and The Downward Dog bar. It looks like a saferoom but isn\'t a true one: no protection from mobs, no opening boxes.'],
   [26,'Growler Gary, the gnoll bartender, can\'t leave the bar. He says the company turned the system into a Krakaren nest instead of going bankrupt, and that 75 services over a hundred lines.'],
-  [26,'Six portals: one to Trainyard C, four that each dial 48 colored lines (from Orange to Amaranth to Pink to Zomp), and one walk-through to more platforms, like 60\'s. Rapid-response carts with portal blades that throw anything on the track to a yard or the abyss.'],
+  [26,'Six portals: one to Trainyard C, four that each dial 48 colored lines (Orange, Amaranth, Pink and Zomp among them), and one walk-through to more platforms, like 60\'s. Rapid-response carts with portal blades that throw anything on the track to a yard or the abyss.'],
   [27,'With the Vermillion tunnel sealed, ghouls from 72 head here instead. Carl corks the tunnel with a cart portal set to the abyss.']]},
  'S101':{n:101,d:-37,y:-1,ch:21,lab:[[21,'101 Vermillion']],title:'Transfer 101 (Vermillion and two others)',notes:[[21,'1,000+ crawlers, including Li Jun, are boxed in. Trains stopped on all three lines. Carl\'s idea of walking to 102 and riding its robot-room conveyor can\'t move a thousand people.'],[22,'The rescue train arrives just ahead of the ghoul horde.'],[24,'Stage-three monsters overrun the platform as Carl reverses the train out.']]},
  'S24H':{n:24,d:6,y:3,ch:29,lab:[[29,'24']],title:'Stairwell station 24 (Zomp side)',notes:[[29,'Thousands of dog-sized Krakaren babies cover the platform as the carts pass.']]},
@@ -118,9 +118,9 @@ const STOPS=[
  ['red',81,1,'81 Sirin','Packed with Drek babies.'],['red',82,1,'82 Mora','Home to the Psycho Stickers, hedgehog-like ogres.'],['red',84,1,'84 Rusalka','Next Red stop after 83.'],
  ['yellow',84,5,'84 Phantom Kangaroo',''],['yellow',85,5,'85 cavern stop','Exit-only cavern stop: monsters leave every fifth station.'],['yellow',88,5,'88 Mothman','Skinned Mollies board here.'],['yellow',127,6,'127','Transfer before 131.'],['yellow',212,5,'212','Home of the Goateo that stayed aboard past 435 and came back as a bare skeleton.'],
  ['ochre',151,12,'151','Next Ochre transfer after 149.'],
- ['camel',272,15,'272','The Krakaren den\'s portal drops Elle and Imani back here. A robot room hides a tunnel down (ch16); the book doesn\'t say exactly which station.'],['camel',277,15,'277','Transfer they can\'t reach without a train.'],
- ['azure',433,16,'433 Terminus','Bautista arrives here (the book doesn\'t say which line; Azure is my assumption). The whole station is a mimic city boss.'],
- ['azure',435,18,'435 Kravyad','The employee portal, guarded by a Kravyad. Hers dies in ch20 and the portal closes.'],
+ ['camel',272,15,'272',[[15,'The Krakaren den\'s portal drops Elle and Imani back here.'],[16,'A robot room hides a tunnel down. The book doesn\'t say exactly which station it is in.']]],['camel',277,15,'277','Transfer they can\'t reach without a train.'],
+ ['azure',433,16,'433 Terminus',[[16,'Bautista arrives here. The book doesn\'t say on which line, so Azure is my assumption.'],[18,'The whole station is a mimic, and a city boss.']]],
+ ['azure',435,18,'435 Kravyad',[[18,'The employee portal, guarded by a Kravyad.'],[20,'She dies and the portal closes.']]],
  ['mindaro',433,28,'433 (Mindaro)','A station mimic sits here; Carl\'s cart accidentally teleports it to Trainyard E.']
 ];
 const EMP=[[11,'11','Transit station; ladder to a trapdoor.'],[13,'13','Transit station.'],[17,'17','Transit station.'],[18,'18 Barren','Barren Station.'],[50,'50','Tiny empty room, one ramp down to nine platforms.'],[58,'58','Empty and small.']];
@@ -143,7 +143,7 @@ const LINES=[
  {id:'camel',name:'Camel',col:'#c9a477',ch:15,cps:[[11,170,2],[150,176,3],'271','275',[435,186,2]],ye:0,notes:[[15,'Elle and Imani\'s line: Krakaren den at 275, druggie portal back to 272, transfer 277 too far to walk.']]},
  {id:'cobalt',name:'Cobalt',col:'#3f6fe0',ch:15,cps:[[11,225,-1],'271',[435,176,-1]],ye:-6,notes:[[15,'Meets Camel at 271.']]},
  {id:'puce',name:'Puce',col:'#cc8899',ch:18,cps:[[11,-76,0],'S24E',[200,-12,2],[435,-6,1]],ye:1,notes:[[18,'One of the landings off station 24 near Yard E; the first ghouls show up here.']]},
- {id:'vermillion',name:'Vermillion',col:'#ff4b2b',ch:21,cps:[[11,-68,-2],'S36E','S60','S72E','S75','S101',[250,-18,0],[435,-30,-1]],ye:-3,notes:[[21,'A "Terminus Direct": runs the whole line in about a day, built to haul caged ghouls to the abyss, never used. Found sitting near Substation H; one of the few lines with the power still on and no wrecks.'],[22,'Rescue run to 101 with Katia shaped as a snowplough on the front engine and a second engine on the back. It only stops at transit stations, and past 75 they\'re much further apart.'],[27,'Imani and Li Jun disable a Vermillion train in front of 36 as a barricade. Carl sends the rescue train off down the line as a bomb; the tunnel ends up sealed and the power cut.']]},
+ {id:'vermillion',name:'Vermillion',col:'#ff4b2b',ch:21,cps:[[11,-68,-2],'S36E','S60','S72E','S75','S101',[250,-18,0],[435,-30,-1]],ye:-3,notes:[[21,'A "Terminus Direct": covers the full line in about a day, built to haul caged ghouls to the abyss, never used. Found sitting near Substation H; one of the few lines with the power still on and no wrecks.'],[22,'Rescue run to 101 with Katia shaped as a snowplough on the front engine and a second engine on the back. It only stops at transit stations, and past 75 they\'re much further apart.'],[27,'Imani and Li Jun disable a Vermillion train in front of 36 as a barricade. Carl sends the rescue train off down the line as a bomb; the tunnel ends up sealed and the power cut.']]},
  {id:'sinopia',name:'Sinopia',col:'#cb410b',ch:26,cps:[[11,265,-6],[435,258,-8]],ye:-12,notes:[[26,'Hits the abyss about five levels below most lines. A stranded group waits at its end.'],[28,'Both its carts arrive; the group is saved.']]},
  {id:'mindaro',name:'Mindaro',col:'#d8f27a',ch:26,cps:[[11,250,2],[435,240,-2]],ye:-4,notes:[[26,'Bautista\'s group climbs a gangway up one level to reach its end at the abyss.'],[28,'Its second cart never arrives, so Carl rides a cart up it to fetch them.']]},
  {id:'grullo',name:'Grullo',col:'#a99a86',ch:26,cps:[[11,305,-2],[435,296,-4]],ye:-6,notes:[[26,'Third stranded group at its abyss end.'],[28,'Rescued.']]},
@@ -172,7 +172,7 @@ const RINGS=[
  [435,5,'435 end of line',[[5,'End of every line. Crews black out here and wake at station 10, the yard.'],[11,'Staff get off and the engine drives through a giant gate; only the engine reappears at the depot. The Kravyad handle employee return with dark magic, and the portal affects memory.'],[15,'Carl\'s solution list: the staff portal might lead to headquarters, past a boss called the Kravyad.'],[18,'The Kravyad hypnotises staff for 8-12 hours, depending on the lines at her station, then sends them through. The portal is tied to her life.'],[19,'Bautista\'s group corners their Kravyad; she threatens to kill herself.']]]
 ];
 const SPECIAL={
- switch:{pos:pol(10.6,150,-4),ch:14,title:'Switching station',lab:'Switching station',notes:[[14,'Fire Brandy: hit the switch on the track just before the next stop. "Station Repair" takes the train to the yard and fixes it.'],[15,'A big, well-lit cavern with other tracks and dozens of entrances. Three switch targets, hit with a lance: Auxiliary Tracks (to another switching area with dozens of lines to choose from), Station Repair (a huge portal) and Recycle (into the abyss). Another named steam train passes, ten cars, heads on spikes on the caboose.'],[16,'Station Repair is a two-way pass-through portal; the abyss portals are one-way. Beyond it the track branches like roots, with switches thrown from the far side. A red steam engine almost identical to the Nightmare rolls out with six cars and a caboose.']]},
+ switch:{pos:pol(10.6,150,-4),ch:14,title:'Switching station',lab:'Switching station',notes:[[14,'Fire Brandy: hit the switch on the track just before the next stop. "Station Repair" takes the train to the yard and fixes it.'],[15,'A big, well-lit cavern with other tracks and dozens of entrances. Three switch targets, hit with a lance: Auxiliary Tracks (on to a second switching area, with dozens of lines to choose from), Station Repair (a huge portal) and Recycle (into the abyss). Another named steam train passes, ten cars, heads on spikes on the caboose.'],[16,'Station Repair is a two-way pass-through portal; the abyss portals are one-way. Beyond it the track branches like roots, with switches thrown from the far side. A red steam engine that could be the Nightmare\'s twin rolls out with six cars and a caboose.']]},
  '436':{pos:pol(8.8,165,-12),ch:4,title:'Station 436',lab:'436',lab2:[[15,'436 Abyss Station']],notes:[[4,'One past the end of the line, at the top of the Nightmare\'s figure-8.'],[5,'Vernon: a monster that stayed aboard past 435 came back as a bare skeleton.'],[15,'Abyss Station: bare platform, a single steep stair to a hatch. An hour\'s climb, trains roaring above and below, ends on a catwalk inside the abyss.'],[15,'Carl\'s chat round-up: take control of a named train that stops here, and the switching station might get you back to base.'],[20,'Carl tells Bautista this is where the named lines go: climb down from the catwalk through a trapdoor, take over a named train like the Nightmare and drive it into the yard.'],[25,'Crawlers search the pit walkways for the hidden exits down to 436, to reach the named-train switching stations, but the lizard monsters keep respawning.']]},
  catwalk:{pos:pol(PIT+0.2,165,-1),ch:15,title:'Abyss catwalk',lab:'Catwalk',notes:[[15,'Iron catwalk circling the inside of the pit, reached from 436.'],[25,'Lizard monsters keep spawning; the walkways start collapsing.']]}
 };
@@ -200,7 +200,7 @@ const EVENTS=[
  [9,'Elle spots it: every transfer station number is prime.','131'],
  [10,'Grinding on an Ochre platform at a Club Vanquisher transfer. Carl lays two landmines on the track.','149'],
  [10,'Elle and Imani explore a fifth-stop den: three neighborhood bosses and a borough boss, a Krakaren.',''],
- [11,'The Ochre train derails at 149 and another hits it. Gore-Gore: 433 is the last safe stop, 434 barren, staff leave at 435, the engine alone goes through the abyss gate to the depot.','149'],
+ [11,'The Ochre train derails and another hits it. Gore-Gore: 433 is the last safe stop, 434 barren, staff leave at 435, the engine alone goes through the abyss gate to the depot.','149'],
  [12,'The Ochre boss map shows the whole line. Early stations are a block apart; in the 300s they\'re 40-50 miles apart. Every fifth stop hides a Pooka drug den. Then the Dismemberment Limited.','L:dl'],
  [13,'Safe at Mauve 281, two stops short of the Nightmare\'s 283.','281'],
  [14,'Colored lines only go up; named trains loop and are the only way back down. Carl boards the Nightmare\'s engine at 283.','283mp'],
@@ -227,7 +227,7 @@ const EVENTS=[
 ];
 const RULES=[
  [1,'Monsters can\'t leave a train except at their own stops, so get off at transfers.'],
- [1,'Service plates between cars need that line\'s engineer\'s key (Red in ch1, Yellow in ch4).'],
+ [1,'Service plates between cars need that line\'s engineer\'s key.'],
  [2,'Every colored line runs 11 to 435, one direction only: up.'],
  [2,'Saferooms at every transfer station. Stairwells at 12, 24, 36, 48 and 72 on any colored line.'],
  [2,'9,375 stairwells across the whole floor.'],
@@ -259,11 +259,11 @@ const RULES=[
  [12,'Stations 11-72 are a block or two apart, walkable in a few hours; in the 300s they are 40-50 miles apart (300 to 301).'],
  [12,'There are miles between each station further up the line, and the gaps keep growing.'],
  [15,'275 to 276 is 20-30 miles, and 277 is about 30 more (Imani).'],
- [15,'The Abyss is almost perfectly round, at least a mile across and thousands of feet deep.'],
+ [15,'The Abyss is as good as round, a mile or more across and thousands of feet deep.'],
  [20,'From 435 to the abyss portal is about 50 km on foot (Bautista).'],
  [21,'From 101 down to 72 is at least 150 km (Hekla). The Vermillion runs its whole line in about a day.'],
  [26,'The cart portals drop things about half a mile above the floor of the Abyss.'],
- [26,'Interdiction carts run up a line at up to five times passenger-train speed, on battery or third-rail power.'],
+ [26,'Interdiction carts are up to five times as fast as a passenger train, on battery or third-rail power.'],
  [13,'Carl suspects every named train carries a war mage.'],
  [14,'Colored lines are subways that only go up. Named trains (steam, diesel, monorail) run loops and are the only way back down; none seen so far go lower than 83.'],
  [15,'The junk souvenir hat from ch1 ("I rode the Iron Tangle") lets you through the portal past 435, but your train car doesn\'t come with you. With an engineer\'s key you arrive in a yard inside your car.'],
@@ -272,7 +272,7 @@ const RULES=[
  [20,'Carl: station 436 is where the named lines go.'],
  [17,'Each yard has an employee line with a service ladder at every station.'],
  [17,'Widget: ghouls were meant to ride a conveyor back to the yards and then be wheeled onto Terminus Direct trains to the abyss. The system was built cheaply and broke down.'],
- [18,'Only ghouls can enter robot rooms. They climb into cages, and the robots lock them in and roll them down to the conveyor (Imani).'],
+ [18,'Only ghouls can enter robot rooms. They climb into cages, which the robots shut and wheel away to the conveyor (Imani).'],
  [19,'Most colored trains have now stopped running.'],
  [17,'Another named train is mentioned, the Raven Blade Unlimited; its route is never given.'],
  [21,'Station 60 switches between 12 Homeward Bound platforms, linking yards and tracks.'],
@@ -292,19 +292,20 @@ const CONT=[
  [22,'pay','Hekla\'s 150 km from 101 down to 72 (ch21) fits the rescue run: the Vermillion train spends about an hour and a half racing up the tunnel to 101 (ch22).'],
  [33,'odd','Carl\'s plan puts the Abyss "hundreds of miles away" from Trainyard E (ch33). The book\'s own figures say more: from 275 on, the gaps are at least 20 miles each (ch15), and there are 160 of them to 435. That alone is over 3,000 miles.'],
  [15,'pay','The junk souvenir hat everyone got in ch1, reading "I rode the Iron Tangle", is a pass through the portal at the end of the line (ch15).'],
- [15,'gap','Carl hears rumours of a hidden train that runs backward down the line, behind a wall. It never turns up.'],
+ [35,'gap','Carl hears rumours (ch15) of a hidden train that runs backward down the line, behind a wall. It never turns up.'],
  [17,'pay','Gore-Gore said staff leave at 435 through a portal back to the depot (ch11). At Substation E, dwarves and porters pop straight out of the brick wall (ch17).'],
  [21,'pay','Widget\'s Terminus Direct trains for caged ghouls (ch17) turn out to be the Vermillion line: a never-used train with cargo containers for ghouls (ch21).'],
- [22,'pay','Gore-Gore warned an "interdiction team" would come after a crash (ch11-12). None came, and in ch22 Carl sees why: the hobgoblin teams based at 75 were wiped out by ghouls. Their carts become the rescue tool (ch26).'],
+ [22,'pay','Gore-Gore warned an "interdiction team" would come after a crash (ch11-12). None came, and now Carl sees why: the hobgoblin teams based at 75 were wiped out by ghouls.'],
+ [26,'pay','The interdiction carts nobody saw after the Ochre crash (ch12) become the rescue tool.'],
  [26,'pay','Madison\'s "transit security" (ch18), never seen, were the gnolls who crewed the interdiction carts at 75, all killed (ch22, ch26).'],
  [26,'pay','The Battery Fabricator at Limp Richard\'s (75,000 gold, ch4), traded for on the ch15 detour, came with fifty dwarven batteries. The same batteries run the interdiction carts (ch26).'],
- [28,'pay','The mimic teleported to Yard E is a block-sized blob, far too big for one station (ch28). That fits Katia\'s answer that each mimic fills two (ch30).'],
+ [30,'pay','The mimic teleported to Yard E is a block-sized blob, far too big for one station (ch28). That fits Katia\'s answer that each mimic fills two (ch30).'],
  [29,'odd','About 275,000 crawlers are still alive, yet Carl\'s contacts in more than a dozen station 36s report groups of 50-100, none over 1,000. They realise they don\'t understand the floor\'s layout yet.'],
  [17,'pay','The staff advice is the trap. Vernon (ch5) and Gore-Gore (ch11) both tell passengers to get off at 433. Madison says staff are told to send customers there, and that 433 is where the station mimics are (ch17).'],
  [17,'pay','Vernon mentions janitor ghouls boarding at station 12 (ch5). Station 12 turns out to be Jikininki Peak, a ghoul hive (ch17).'],
  [26,'pay','The line count adds up. Station 75\'s four colored-line portals each list 48 different lines, 192 in all, and Carl\'s team sorts through "almost 200 colored lines" to find three that work (ch26).'],
- [20,'gap','Which named lines stop at 436 is never spelled out. Carl says it\'s where the named lines go (ch20), and another named steam train passes through the switching cavern beside it (ch15), but the Nightmare\'s is the only route ever listed with 436 in it (ch4).'],
- [17,'gap','Yard A is only ever talked about. Widget says the staff are moving there (ch17), Madison calls it the headquarters (ch17), and Donut says Rod the CFO works there (ch18). Carl doubts it exists, and the book never shows it.'],
+ [35,'gap','Which named lines stop at 436 is never spelled out. Carl says it\'s where the named lines go (ch20), and another named steam train passes through the switching cavern beside it (ch15), but the Nightmare\'s is the only route ever listed with 436 in it (ch4).'],
+ [35,'gap','Yard A is only ever talked about. Widget says the staff are moving there (ch17), Madison calls it the headquarters (ch17), and Donut says Rod the CFO works there (ch18). Carl doubts it exists, and the book never shows it.'],
  [18,'pay','No families: Vernon\'s wife and Madison\'s staff town at station 60 were never real. Station 60 is an empty, cobwebbed platform and the families were false memories (ch18).'],
  [18,'odd','Lines meet at stations that aren\'t prime. Station 50 has nine platforms (ch18). The stairwell rooms at 24, 36 and 48 each have ten platform exits (ch18). Carl only calls 59 "a real transfer" because it\'s prime.'],
  [18,'odd','The 9,375 stairwell count (ch1). The sign says stairwells are at 12, 24, 36, 48 and 72 on every line (ch2). But each of those stations has five stairwells in a ring, and one room serves ten platforms (ch18). So the count can\'t be split evenly by line.'],
@@ -325,7 +326,7 @@ const TYPES={
  ev:[[17,'Not described in the book']],
  misery:[[3,'Not described, only called "the big one"']],
  evisc:[[15,'Not described in the book']],
- homeward:[[17,'Wide staff track (Carl runs the Nightmare on it); the Homeward Bound train itself is never seen running'],[32,'Wide-gauge staff track, too wide for the interdiction carts; the Homeward Bound train itself is never seen running']]
+ homeward:[[17,'Wide staff track. Its own train, the Homeward Bound, is locked up, and Carl runs the Nightmare on it'],[32,'Wide-gauge staff track, too wide for the interdiction carts. Its own train, the Homeward Bound, is locked up']]
 };
 const COLORED=new Set(LINES.map(L=>L.id));
 function typeAt(id){const t=(TYPES[id]||[]).filter(x=>x[0]<=CH);if(t.length)return t[t.length-1][1];
@@ -342,6 +343,17 @@ const GUESS={
  'emp-loop':'The book only says the employee line ends at 60 and loops back; the size and shape of the loop are my guess.',
  'C:baut':'His exact line to 433 isn\'t given; I\'ve put him on Azure.'
 };
+/* The marker each place gets, the same set as on the flat maps (kinds.js). Every transfer station has a safe room (ch2), so that is its marker
+   unless the book shows something bigger there: a club, a boss or a stairwell. */
+const MARK={'83a':[[1,'sign'],[2,'safe']],'83b':'safe','83c':'safe','89y':'safe','89t':'safe','116':'mob','131':[[6,'safe'],[8,'club']],'149':'club','dlx':'sign','281':'club','283mp':'safe','283gy':'safe',
+ '317':'safe','354':'mob','199':'safe','271':'safe','275':'boss',S12E:'down',S24E:'down',S36E:'down',S48E:'down',S72E:'down',S24H:'down',S41E:'club',S59E:'club',S60:'sign',S75:[[21,'sign'],[25,'shop']],S101:'safe',S59H:'safe',
+ 'stop:red:81':'mob','stop:red:82':'mob','stop:red:84':'mob','stop:yellow:84':'mob','stop:yellow:85':'mob','stop:yellow:88':'mob','stop:yellow:127':'safe','stop:yellow:212':'mob','stop:ochre:151':'safe','stop:camel:272':'mob','stop:camel:277':'safe',
+ 'stop:azure:433':[[16,'safe'],[18,'boss']],'stop:azure:435':'portal','stop:mindaro:433':'boss',switch:'sign','436':'sign',catwalk:'sign',abyss:'pit',
+ 'R:12':'down','R:24':'down','R:36':'down','R:48':'down','R:72':'down','R:433':[[5,'safe'],[18,'boss']],'R:435':[[5,'sign'],[11,'portal']]};
+const pickCh=v=>{if(!Array.isArray(v))return v;let t=v[0][1];for(const[c,x]of v)if(c<=CH)t=x;return t;}; // a value, or [chapter, value] pairs
+const hasMark=id=>id in MARK||/^(Y:|emp:)/.test(id);
+const markOf=id=>id.startsWith('Y:')?'yard':id.startsWith('emp:')?'sign':pickCh(MARK[id]);
+const glyphSvg=(k,w=22)=>'<svg width="'+w+'" height="'+w+'" viewBox="-12 -12 24 24" aria-hidden="true">'+GL[k]+'</svg>';
 const PEOPLE=[
  {name:'Mordecai',ch:1,role:'Carl\'s game guide',at:'317',notes:[[1,'Wakes in a station settlement where three routes meet.'],[2,'Grulke Infantry, level 50.'],[3,'His station is 317: Yellow, Emerald and the Misery.'],[9,'Had already circled "Prime" on his chart before Elle spotted the pattern.'],[30,'Rejoins the party and explains the Syndicate logo and the abyss.']]},
  {name:'Limp Richard',ch:2,role:'Mole Man shopkeeper at 83, level 36',at:'83a',notes:[[2,'Runs Limp Richard\'s Sundries at the party\'s first 83. Loves books.'],[4,'Has a Battery Fabricator for 75,000 gold.'],[15,'Carl swings the Nightmare back past 83 to trade with him.'],[26,'He took Carl\'s last Louis L\'Amour books and a jug of moonshine for the fabricator, and practically begged for the deal.']]},
@@ -350,7 +362,7 @@ const PEOPLE=[
  {name:'Bautista',ch:4,role:'Crawler leading a big group',at:'C:baut',notes:[[4,'Starts at 199 and heads down Azure. Tells Carl about the club rule.'],[16,'Reaches Terminus 433.'],[18,'Loses 20 people to the station mimic.'],[20,'Their Kravyad dies and the portal shuts; they walk toward the abyss.'],[26,'Stranded at the abyss end of the line, then climbs up to Mindaro\'s end.'],[28,'Rescued through the abyss portal to Yard H.']]},
  {name:'Vernon',ch:5,role:'Dwarf conductor on the Yellow line, level 32',at:'L:yellow',notes:[[5,'Explains the three-day run, blacking out at 435 and waking at station 10, the fifth-stop exits, and hundreds of trains per line.'],[5,'Killed as the party jumps off at Banshee 116.'],[18,'His wife never existed: every staff family turns out to be a false memory.']]},
  {name:'Imani and Elle',ch:9,role:'Crawlers, team Meadow Lark',at:'C:mead',notes:[[9,'Elle notices that every transfer station number is prime.'],[10,'They explore a fifth-stop den with a Krakaren borough boss.'],[15,'Stranded on the Camel line after clearing a den at 275.'],[19,'Ride the ghoul conveyor to Trainyard D.'],[22,'Use station 60 to reach Carl\'s line, scout 48, then hold 36.']]},
- {name:'Gore-Gore',ch:11,role:'ManTauR engineer on the Ochre line, level 40',at:'149',notes:[[11,'Explains 433, 434 and 435, the staff portal and the Kravyad.'],[11,'Dies on the third rail after Carl\'s landmines derail his train at 149.'],[12,'Drops the Ochre engineer\'s key and the whole-line map.']]},
+ {name:'Gore-Gore',ch:11,role:'ManTauR engineer on the Ochre line, level 40',at:'149',notes:[[11,'Explains 433, 434 and 435, the staff portal and the Kravyad.'],[11,'Dies on the third rail after Carl\'s landmines derail his train.'],[12,'Drops the Ochre engineer\'s key and the whole-line map.']]},
  {name:'Levi the Seventh',ch:12,role:'Driver of the Dismemberment Limited, level 7',at:'L:dl',notes:[[12,'A Troll Flesher and Hobgoblin Skellie Symbiote. Begs the party to get off.']]},
  {name:'War Mage Dismember',ch:12,role:'War mage riding the Dismemberment Limited',at:'L:dl',notes:[[12,'Travels with Flesher minions.'],[13,'Killed by Carl.']]},
  {name:'Donita Grace',ch:14,role:'Crawler in Carl\'s chat',at:'L:fulvous',notes:[[14,'The only source for the Fulvous line: a subway that just goes up.'],[27,'Warns everyone away from station 24: millions of Krakaren babies.']]},
@@ -358,9 +370,9 @@ const PEOPLE=[
  {name:'Widget',ch:17,role:'Grease gremlin mechanic at Trainyard E, level 19',at:'Y:E',notes:[[17,'Runs the yard from a tower by the turntable. Points Carl to the Escape Velocity and the employee line, and explains the broken ghoul system.'],[17,'Says the staff are leaving for Yard A.']]},
  {name:'Madison',ch:17,role:'Human staff manager, level 10',at:'S60',notes:[[17,'Tells staff overtime is mandatory, and is benefits manager for the Kravyad and the six station mimics. Admits staff steer customers to 433.'],[18,'Stays at 60 waiting for transit security, or for Rod.'],[21,'Berated by angry dwarves and gremlins at 60.']]},
  {name:'The Kravyad',ch:11,role:'They run the staff portal at 435',at:'R:435',notes:[[11,'Handle employee return with dark magic; the portal affects memory.'],[18,'Madison: not bosses but part of HR, blue six-armed naga types paid by eating a dwarf or two a shift. They hypnotize arriving staff and hold them 8-12 hours, depending on the lines at their station, so staff forget their breaks and don\'t ask for time off.'],[18,'The portal is tied to the Kravyad\'s life.'],[19,'Bautista\'s Kravyad threatens to kill herself.'],[20,'She dies and the portal shuts.']]},
- {name:'Station mimics',ch:17,role:'Six city-boss stations at 433',at:'R:433',notes:[[17,'Madison: six of them, ravenous, which is why staff tell customers to get off at 433.'],[18,'Bautista\'s swallows 20 of his group.'],[28,'One is teleported into Trainyard E by accident.'],[30,'Katia: each one fills two stations at once.']]},
- {name:'Rod',ch:18,role:'CFO of the Iron Tangle, never seen',at:'Y:A',notes:[[18,'Madison\'s ex-husband, who she says Doris stole. Works at Station A.'],[21,'Nowhere to be found; Carl wonders if he\'s real.']]},
- {name:'Doris',ch:18,role:'Runs Substation B, never seen',at:'Y:B',notes:[[18,'In charge of getting rid of the ghouls; saved money by using an extra train instead of a conveyor.']]},
+ {name:'Station mimics',ch:17,role:'Six monsters posing as stations, at 433',at:'R:433',notes:[[17,'Madison: six of them, ravenous, which is why staff tell customers to get off at 433.'],[18,'City bosses. Bautista\'s swallows 20 of his group.'],[28,'One is teleported into Trainyard E by accident.'],[30,'Katia: each one fills two stations at once.']]},
+ {name:'Rod',ch:18,role:'CFO of the Iron Tangle, Madison\'s ex-husband',at:'Y:A',notes:[[18,'Madison says Doris stole him. Works at Station A.'],[21,'Nowhere to be found; Carl wonders if he\'s real.']]},
+ {name:'Doris',ch:18,role:'Runs Substation B',at:'Y:B',notes:[[18,'In charge of getting rid of the ghouls; saved money by using an extra train instead of a conveyor.']]},
  {name:'Li Jun',ch:3,role:'Human street monk, crawler',at:'C:lijun',notes:[[3,'Ninth on the leaderboard, level 25.'],[21,'Trapped at Vermillion 101 with 1,000+ crawlers.'],[25,'Leads the survivors to station 36.']]},
  {name:'Tizquick',ch:21,role:'Dwarf conductor for the Mango line',at:'S60',notes:[[21,'Found crying at 60. His daughter never existed.'],[27,'Sits at the entrance to the colored-line portals at 60, helping crawlers.'],[28,'Guides Elle\'s team to the exploded 72.'],[33,'Drives the Nightmare down to Trainyard E.'],[34,'Stays aboard to make sure it blows in the abyss.']]},
  {name:'Growler Gary',ch:26,role:'Gnoll bartender at station 75, level 25',at:'S75',notes:[[26,'Can\'t leave the bar. Says the company turned the system into a Krakaren nest. His hands turn out to be the keys that start the interdiction carts.']]}
@@ -376,7 +388,7 @@ const PARTY=new Set(['carl','dk']);
 const partyName=apart=>apart?'Carl':'Carl, Donut & Katia';
 /* station numbers that mean the same thing on every colored line (Rules tab cheat sheet) */
 const NUMS=[
- {k:'10',lab:'10',ch:5,notes:[[5,'The trainyard. Crews black out at 435 and wake at station 10 to start the next run (Vernon).']]},
+ {k:'10',lab:'10',ch:5,notes:[[5,'The yard. Crews black out at 435 and wake at station 10 to start the next run (Vernon).']]},
  {k:'11',lab:'11',ch:2,notes:[[2,'The first stop. Every colored line runs from 11 up to 435, one way only.']]},
  {k:'stair',lab:'12 24 36 48 72',ch:2,notes:[[2,'Stairwell stations, on every colored line.'],[18,'Each is a warehouse-size cave with five stairwells in a ring and ten exits down to the platforms.']]},
  {k:'xfer',lab:'Primes',ch:9,notes:[[9,'Every transfer station number is a prime (Elle), and every transfer has a saferoom. Lights up the transfers known so far.']]},
@@ -543,23 +555,27 @@ for(const L of LINES){
  root.add(gate(new THREE.Mesh(TG(new THREE.CatmullRomCurve3(pts.map(p=>V(p.x,p.y-1.3,p.z))),200,1.1,8),new THREE.MeshBasicMaterial({color:L.col,transparent:true,opacity:.045,depthWrite:false,side:THREE.DoubleSide})),30));
  root.add(gate(new THREE.Mesh(TG(new THREE.CatmullRomCurve3(mir),300,.1,5),mat(inv,.5,.75)),30));
  LAY='base';OWN=null;
- sel['L:'+L.id]={title:L.name+' line',kind:'Colored line (subway, runs up only)',ch:L.ch,notes:L.notes,col:L.col,pos:()=>pts[200]};
+ sel['L:'+L.id]={title:L.name+' line',kind:'Colored line',ch:L.ch,notes:L.notes,col:L.col,pos:()=>pts[200]};
 }
 const linePt=(id,n)=>n==='end'?LMAP[id].end:LMAP[id].pts[Math.max(0,Math.min(424,n-11))];
 
 const sphere=new THREE.SphereGeometry(1,20,14);
+const glyphs=[]; // [object, id, marker now shown]
+function glyph(id,pos,ch,small){if(!hasMark(id))return;const d=document.createElement('div');d.className='gly'+(small?' sm':'');const o=new CSS2DObject(d);o.position.copy(pos);root.add(o);gate(o,ch);glyphs.push([o,id,'']);}
+// a title can change as the book explains the place
+function titled(id,t){if(Array.isArray(t))Object.defineProperty(sel[id],'title',{get:()=>pickCh(t)});}
 function addPoint(id,pos,r,col,ch,info,labText,cls){
  GID=GUESS[id]?id:null;
- const m=new THREE.Mesh(sphere,mat(col,.6));m.scale.setScalar(r);m.position.copy(pos);root.add(gate(m,ch));
- const ring=new THREE.Mesh(new THREE.TorusGeometry(r*1.5,.07,6,24),mat(0xffffff,.8));ring.position.copy(pos);ring.rotation.x=Math.PI/2;if(cls!=='minor')root.add(gate(ring,ch));
+ const m=new THREE.Mesh(sphere,mat(col,.6));m.scale.setScalar(hasMark(id)?r*.6:r);m.position.copy(pos);root.add(gate(m,ch));
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(r*1.5,.07,6,24),mat(0xffffff,.8));ring.position.copy(pos);ring.rotation.x=Math.PI/2;if(cls!=='minor'&&!hasMark(id))root.add(gate(ring,ch));
  const h=new THREE.Mesh(sphere,hitMat);h.scale.setScalar(Math.max(1.4,r*2.2));h.position.copy(pos);h.userData.sel=id;root.add(gate(h,ch));pick.push(h);
- sel[id]=Object.assign({pos:()=>pos,col},info);
+ sel[id]=Object.assign({pos:()=>pos,col},info);titled(id,info.title);glyph(id,pos,ch,cls==='minor');
  let o;if(labText){o=label(labText+(GID?' ?':''),(cls||'')+(GID?' gs':''),pos,ch);LBL[id]=o;}
  GID=null;return o;
 }
 const nodeLabels=[];LAY='stations';
 for(const[id,n]of Object.entries(NODES)){const o=addPoint(id,nodePos(id),.55,'#ffffff',n.ch,{title:n.title,kind:'Station',ch:n.ch,notes:n.notes,n:n.n},n.lab[0][1],'');nodeLabels.push([o,n.lab,id]);}
-for(const[line,n,ch,name,note]of STOPS){OWN=line;const id='stop:'+line+':'+n;addPoint(id,linePt(line,n),.32,LMAP[line].col,ch,{title:name+' ('+LMAP[line].name+')',kind:'Station',ch,notes:note?[[ch,note]]:[],n},name,'minor');}OWN=null;
+for(const[line,n,ch,name,note]of STOPS){OWN=line;const id='stop:'+line+':'+n;addPoint(id,linePt(line,n),.32,LMAP[line].col,ch,{title:name+' ('+LMAP[line].name+')',kind:'Station',ch,notes:Array.isArray(note)?note:note?[[ch,note]]:[],n},name,'minor');}OWN=null;
 for(const[id,s]of Object.entries(SPECIAL)){const o=addPoint(id,s.pos,.6,'#ffb000',s.ch,{title:s.title,kind:'Place',ch:s.ch,notes:s.notes},s.lab,'');if(s.lab2)nodeLabels.push([o,[[s.ch,s.lab],...s.lab2],id]);}
 
 /* employee line from Yard E */
@@ -615,7 +631,7 @@ for(const N of NAMED){
   {const gq=GUESS['L:'+N.id];const lp=c.getPointAt(.12);const ll=label(N.name+(gq?' ?':''),'line'+(gq?' gs':''),lp.add(V(0,1.4,0)),ch,until);ll.element.style.color=N.col;LBL['L:'+N.id]=ll;if(gq){m.material.transparent=true;m.material.opacity=.45;}}
  }
  Object.defineProperty(N,'curve',{get:()=>cs.length>1&&CH>=30?cs[1]:cs[0]});
- sel['L:'+N.id]={title:N.name,kind:'Named train (loops)',ch:N.ch,notes:N.notes,col:N.col,pos:()=>N.curve.getPointAt(.25)};
+ sel['L:'+N.id]={title:N.name,kind:'Named train',ch:N.ch,notes:N.notes,col:N.col,pos:()=>N.curve.getPointAt(.25)};
 }
 LAY='rings';OWN=null;
 /* stairwell + terminus rings */
@@ -639,6 +655,7 @@ for(const L of'ABCDEFGHIJKLMNOPQ'){
  const m=new THREE.Mesh(new THREE.BoxGeometry(5,1.2,3.5),asm?mat('#59616e',.12,.4):mat('#59616e',.25));m.position.copy(p);m.rotation.y=yardAng(L)*Math.PI/180;root.add(gate(m,ch));
  const h=new THREE.Mesh(sphere,hitMat);h.scale.setScalar(3.2);h.position.copy(p);h.userData.sel='Y:'+L;root.add(gate(h,ch));pick.push(h);
  sel['Y:'+L]={title:L==='A'?'Yard A (headquarters?)':asm?'Trainyard '+L+' (assumed)':'Trainyard '+L,kind:asm?'Trainyard (assumed, not in the book)':'Trainyard / substation',ch,notes:[[ch,note],...(YARDX[L]||[])],col:'#59616e',pos:()=>p};
+ glyph('Y:'+L,p.clone().add(V(0,.7,0)),ch);if(asm)glyphs[glyphs.length-1][0].element.classList.add('assumed');
  label(asm?'Yard '+L+'?':'Yard '+L,asm?'yard assumed':'yard',p.clone().add(V(0,1.5,0)),ch);
 }
 
@@ -755,8 +772,9 @@ function apply(){
  for(const g of gated){const isG=g.gid||(g.own&&GUESS['L:'+g.own]);const v=CH>=g.ch&&CH<=g.until&&VIEW[g.lay]!==0&&(g.lay!=='km'||!!VIEW.scaled)&&!(g.own&&hiddenLines.has(g.own))&&!(isG&&!VIEW.guess);
   if(g.vis!==v){g.obj.visible=v;g.vis=v;}}
  refocus();
- setWarp(!!VIEW.scaled);{const sn=document.getElementById('scaleNote');if(sn)sn.textContent=VIEW.scaled?'stations spaced by the book\'s distances, compressed':'schematic, not to scale';}root.scale.y=VIEW.flat?.04:1;controls.autoRotate=!!VIEW.spin;
+ setWarp(!!VIEW.scaled);{const sn=document.getElementById('scaleNote');if(sn)sn.textContent=VIEW.scaled?'stations spaced by the book\'s distances':'schematic';}root.scale.y=VIEW.flat?.04:1;controls.autoRotate=!!VIEW.spin;
  for(const[o,lab,id]of nodeLabels){let t=lab[0][1];for(const[c,x]of lab)if(c<=CH)t=x;if(GUESS[id])t+=' ?';o.element.dataset.full=t;o.element.textContent=t;}
+ for(const g of glyphs){const k=markOf(g[1]);if(g[2]!==k){g[2]=k;g[0].element.innerHTML=glyphSvg(k);}}
  relabel();
  document.getElementById('ptrail').checked=!!VIEW.trails;
  for(const o of crewObjs){if(PL&&PL.on&&ctrlObjs().includes(o)){o.trail.visible=!!VIEW.trails&&o.g.visible;continue;}if(o.C.id==='carl'){o.lo.element.textContent=sel['C:carl'].title=partyName(apartAt(CH));}const w=crewAt(o.C);const on=w.length>0&&!!VIEW.crew&&!hiddenCrew.has(o.C.id);o.g.visible=on;o.lo.visible=on;o.trail.visible=on&&!!VIEW.trails;o.h.userData.off=!on;
@@ -803,47 +821,70 @@ function startPulse(){endPulse();pulseStart=performance.now();
 function pulseStep(t){const u=(t-pulseStart)/3200;if(u>=1){if(pulseMats.length){for(const p of pulseMats)p.m.emissiveIntensity=p.b;pulseMats=[];}return false;}
  const k=(1-u)*(.5+.5*Math.sin((t-pulseStart)/120));for(const p of pulseMats)p.m.emissiveIntensity=p.b*(1+2.2*k);return pulseMats.length>0;}
 const vis=id=>{const s=sel[id];return s&&s.ch<=CH;};
+const factLi=(c,t,attr='',pre='')=>'<li'+attr+'>'+pre+(isNew(c)?'<i class="nwb">New</i>':'')+'<b>'+chName(c)+'</b>'+esc(t)+'</li>'; // same order as the flat maps
 function factsHTML(notes){const shown=notes.filter(n=>n[0]<=CH).sort((a,b)=>a[0]-b[0]),hid=notes.length-shown.length;
- return '<ul class="facts">'+shown.map(n=>'<li><b>'+chName(n[0])+'</b>'+(isNew(n[0])?'<i class="nwb">New</i>':'')+esc(n[1])+'</li>').join('')+'</ul>'+(hid?'<p class="hid">'+hid+' more note'+(hid>1?'s unlock':' unlocks')+' in later chapters.</p>':'');}
+ return '<ul class="facts">'+shown.map(n=>factLi(n[0],n[1])).join('')+'</ul>'+(hid?'<p class="hid">'+hid+' more note'+(hid>1?'s unlock':' unlocks')+' in later chapters</p>':'');}
+// how a place's position was found: the pill on every card, as on the flat maps
+const GUESSCH={'C:baut':16}; // a guess that says too much before this chapter
+const guessOf=id=>GUESS[id]&&CH>=(GUESSCH[id]||1)?GUESS[id]:'';
+const STAIR=[12,24,36,48,72];
+function whyOf(id){const g=guessOf(id),k=id[0];if(g)return['g',g,/^(L:|C:|stop:)/.test(id)?'A guess':''];
+ if(id.startsWith('L:')){if(id==='L:homeward')return['b','Its stations are listed from the train. The curve is schematic.'];return NAMED.some(n=>'L:'+n.id===id)?[id==='L:nightmare'?'b':'w',id==='L:nightmare'?'Its stops are listed on a sign, in this order.':'It runs through the stops the book gives. The rest of the loop is a guess.']:['w','It crosses other lines at the stations the book names. The curve between them is schematic.'];}
+ if(id.startsWith('C:'))return['b','Their last known station.'];
+ if(id.startsWith('D:'))return['w','Every colored line has this number.'];
+ if(id.startsWith('R:'))return['b','The same on every colored line.'];
+ if(id.startsWith('Y:')){const L=id[2];return YARDS_ASSUMED.includes(L)?['g','Between the yards the book names.']:CH>=25?['w','On the rim. Carl works out that the yards are evenly spaced, and they are lettered in order.']:['g','Somewhere outside station 11. The side is a guess.'];}
+ if(id==='abyss')return CH>=25?['b','Where every line ends, in the middle of the Tangle.']:['b','Past 435, where the lines end.'];
+ if(id==='switch')return['b','The last switch before 436 on the Nightmare\'s loop.'];
+ if(id==='436')return['b','One past the end of the line, at the top of the Nightmare\'s loop.'];
+ if(id==='catwalk')return['b','An hour\'s climb above 436.'];
+ if(id.startsWith('emp:')||/^S\d+E$/.test(id)&&id!=='S72E')return['b','Counted off along the employee line.'];
+ return['b','Its number and its lines are from the book. Where that falls on the map is schematic.'];}
+function kindText(id){const x=sel[id],m=markOf(id);if(!m||m==='pit')return x.kind;const t=x.title;return KIND[m]+(/^Transfer/.test(t)&&m!=='sign'?', transfer station':/^R:/.test(id)?', on every colored line':x.n&&m!=='down'?', station '+x.n:'');}
 function render(){
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.id==='t-'+tab));
  if(tab==='info'){
-  if(!current||!vis(current)){pane.innerHTML='<h2>Nothing selected</h2><p class="kind">Tap a line, station dot, yard or crew pin on the map, or search in the Lines tab.</p>';return;}
-  const s=sel[current];pane.innerHTML='<h2><span class="sw" style="background:'+s.col+'"></span>'+esc(s.title)+'</h2><div class="kind">'+esc(s.kind)+' - first seen '+chName(s.ch)+'</div>'+(s.n&&s.n>=11&&s.n<=435&&CH>=12?'<p class="tyi"><b>Distance</b> about '+fmtKm(kmAt(s.n))+' along the line from station 11 (my estimate from the book\'s figures)</p>':'')+(current.startsWith('L:')?'<p class="tyi"><b>Train type</b> '+esc(typeAt(current.slice(2)))+'</p>':'')+(GUESS[current]?'<p class="tyi gsi"><b>My guess</b> '+esc(GUESS[current])+'</p>':'')+factsHTML(s.notes||[])+'<h3>Your note</h3><textarea id="un" rows="3" placeholder="Theories, questions, page numbers..."></textarea><p class="kind">Saved in this browser only. Notes show as a yellow tag on the map.</p><p><button data-clear>Clear selection</button></p>';{const ta=document.getElementById('un');if(ta)ta.value=UNOTES[current]||'';}
+  if(!current||!vis(current)){pane.innerHTML='<h2>Tap the map</h2><p>Pick a line, a station, a yard or a crew to see what the book says about it.</p>';return;}
+  const x=sel[current],w=whyOf(current),sw=/^(L:|C:|D:)/.test(current)?'<span class="sw" style="background:'+x.col+'"></span>':'';
+  pane.innerHTML='<h2>'+sw+esc(x.title)+'</h2><div class="kind">'+esc(kindText(current))+' - first seen '+chName(x.ch)+'</div><p class="pos"><b class="c'+w[0]+'">'+(w[2]||CONF[w[0]])+'</b>'+esc(w[1])+'</p>'+
+   (x.n&&x.n>=11&&x.n<=435&&CH>=12?'<p class="tyi"><b>Distance</b> about '+fmtKm(kmAt(x.n))+' along the line from station 11, estimated from the book\'s figures</p>':'')+(current.startsWith('L:')?'<p class="tyi"><b>Train type</b> '+esc(typeAt(current.slice(2)))+'</p>':'')+
+   factsHTML(x.notes||[])+'<h3>Your note</h3><textarea id="un" rows="3" placeholder="Theories, questions, page numbers..."></textarea><p class="kind">Saved in this browser only. Notes show as a yellow tag on the map.</p><p><button data-clear>Clear selection</button></p>';{const ta=document.getElementById('un');if(ta)ta.value=UNOTES[current]||'';}
  }else if(tab==='story'){
   const who=crewObjs.filter(o=>crewAt(o.C).length).map(o=>{const w=crewAt(o.C);return '<div class="dot" style="background:'+o.C.col+'"></div><div><b>'+esc(o.C.id==='carl'?partyName(apartAt(CH)):o.C.name)+'</b>: '+esc(w[w.length-1][2])+'</div>';}).join('');
   const ev=EVENTS.filter(e=>e[0]<=CH).reverse();
-  pane.innerHTML=newBox()+'<p style="margin:12px 0 6px"><button data-play class="playbtn">Play the routes on the map</button></p><h3>Where everyone is at '+chName(CH)+'</h3><div class="who">'+who+'</div><h3>What the map has revealed so far</h3><ul class="facts">'+ev.map((e,i)=>'<li'+(e[2]?' class="go" data-f="'+esc(e[2])+'"':'')+'><b>'+chName(e[0])+'</b>'+(isNew(e[0])?'<i class="nwb">New</i>':'')+esc(e[1])+'</li>').join('')+'</ul>'+notesList()+'<p class="src">Built from The Dungeon Anarchist\'s Cookbook by Matt Dinniman. Facts are paraphrased and tagged by the chapter they first appear. Positions are my schematic layout, not the book\'s geography.</p>';
+  pane.innerHTML=newBox()+'<p style="margin:12px 0 6px"><button data-play class="playbtn">Play the routes on the map</button></p><h3>Where everyone is at '+chName(CH)+'</h3><div class="who">'+who+'</div><h3>The story so far</h3><ul class="facts">'+ev.map(e=>factLi(e[0],e[1],e[2]?' class="go" data-f="'+esc(e[2])+'"':'')).join('')+'</ul>'+notesList()+'<p class="src">Paraphrased from The Dungeon Anarchist\'s Cookbook, book 3. An unofficial fan project.</p>';
  }else if(tab==='rules'){
-  const BAD={pay:['Pays off','#1f6f6c'],odd:['Doesn\'t add up?','#ec2a23'],gap:['Never explained','#5a544c']};
+  const BAD={pay:['Adds up','#5b2a86'],odd:['Does not add up','#a8044f'],gap:['Never explained','#5a544c']};
   const cs=CONT.filter(c=>c[0]<=CH).sort((a,b)=>a[0]-b[0]),ch=CONT.length-cs.length;
   const ns=NUMS.filter(x=>x.ch<=CH),nh=NUMS.length-ns.length;
-  pane.innerHTML='<h3 style="margin-top:0">Station numbers</h3><p class="kind">The same on every colored line. Tap one to light it up on the map.</p><ul class="facts nums">'+
+  pane.innerHTML='<h2>How the floor works</h2>'+factsHTML(RULES)+
+   '<h3>Station numbers</h3><p class="kind">The same on every colored line. Tap one to light it up on the map.</p><ul class="facts nums">'+
    ns.map(x=>{const t=x.notes.filter(n=>n[0]<=CH).map(n=>n[1]).join(' ');return '<li class="go'+(HLNUM===x.k?' on':'')+'" data-num="'+x.k+'"><span class="nb">'+esc(x.lab)+'</span><span>'+(x.notes.some(n=>isNew(n[0]))?'<i class="nwb">New</i>':'')+esc(t)+'</span></li>';}).join('')+'</ul>'+
-   (HLNUM?'<p><button data-numclear>Clear highlight</button></p>':'')+(nh?'<p class="hid">'+nh+' more unlock in later chapters.</p>':'')+
-   '<h3>How the Tangle works, as learned by '+chName(CH)+'</h3>'+factsHTML(RULES)+
-   '<h3>Continuity check</h3><p class="kind">Callbacks that line up, and things that don\'t quite fit, as far as '+chName(CH)+'.</p><ul class="facts">'+
-   cs.map(c=>'<li><span class="badge" style="background:'+BAD[c[1]][1]+'">'+BAD[c[1]][0]+'</span><b>'+chName(c[0])+'</b>'+(isNew(c[0])?'<i class="nwb">New</i>':'')+esc(c[2])+'</li>').join('')+'</ul>'+
-   (cs.length?'':'<p class="hid">Nothing to flag yet.</p>')+(ch?'<p class="hid">'+ch+' more continuity note'+(ch>1?'s':'')+' unlock later.</p>':'');
- }else if(tab==='key'){
+   (HLNUM?'<p><button data-numclear>Clear highlight</button></p>':'')+(nh?'<p class="hid">'+nh+' more unlock in later chapters</p>':'')+
+   '<h3>Does it all fit?</h3><ul class="facts">'+cs.map(c=>factLi(c[0],c[2],'','<span class="badge" style="background:'+BAD[c[1]][1]+'">'+BAD[c[1]][0]+'</span>')).join('')+'</ul>'+
+   (cs.length?'':'<p class="hid">Nothing to flag yet.</p>')+(ch?'<p class="hid">'+ch+' more unlock in later chapters</p>':'')+
+   '<h3>How to read the map</h3><p>The book gives station numbers, the lines that meet there and some distances, but no map, so every position is schematic. A <b class="conf">?</b> marks a guessed spot or route, and every card says how its position was found. The Key button on the map explains the markers.</p>';
+ }else if(tab==='places'){
   const rows=[...LINES.map(L=>[L.id,L.col,L.name,'colored',L.ch]),...NAMED.map(N=>[N.id,N.col,N.name,'named train',N.ch]),['homeward','#77808f','Employee line (Yard E)','staff',17]].filter(r=>r[4]<=CH);
-  pane.innerHTML='<input id="q" class="q" type="search" autocomplete="off" placeholder="Find a station: 83, Banshee, Yard E..." value="'+esc(Q)+'"><ul class="facts" id="qr"></ul><h3>'+rows.length+' lines known at '+chName(CH)+'</h3><div class="row2"><button data-all="1">Show all</button><button data-all="0">Hide all</button></div>'+rows.map(r=>'<div class="keyrow"><input type="checkbox" data-hl="'+r[0]+'"'+(hiddenLines.has(r[0])?'':' checked')+' aria-label="Show '+esc(r[2])+'"><span class="sw" style="background:'+r[1]+'"></span><span class="nm" data-f="L:'+r[0]+'">'+esc(r[2])+'</span><span class="chp">'+chName(r[4])+'</span><small class="ty">'+esc(typeAt(r[0]))+'</small></div>').join('')+'<p class="src">Tick boxes hide or show a line. Tap a name to select it and fade the rest.</p>';
+  const row=id=>'<button class="prow" data-f="'+id+'"><span class="ic">'+glyphSvg(markOf(id),24)+'</span><span>'+esc(sel[id].title)+'</span><span class="chp">'+chName(sel[id].ch)+'</span></button>';
+  const ids=Object.keys(sel).filter(id=>!/^(L:|C:|D:)/.test(id)&&hasMark(id)&&vis(id)).sort((a,b)=>sel[a].ch-sel[b].ch);
+  pane.innerHTML='<input id="q" class="q" type="search" autocomplete="off" placeholder="Find a station: 83" value="'+esc(Q)+'"><ul class="facts" id="qr"></ul><div class="seg" style="margin-top:12px"><button data-pl="0" aria-pressed="'+!PLINES+'">Stations</button><button data-pl="1" aria-pressed="'+PLINES+'">Lines</button></div>'+(PLINES?
+   '<h3>'+rows.length+' lines known at '+chName(CH)+'</h3><div class="row2"><button data-all="1">Show all</button><button data-all="0">Hide all</button></div>'+rows.map(r=>'<div class="keyrow"><input type="checkbox" data-hl="'+r[0]+'"'+(hiddenLines.has(r[0])?'':' checked')+' aria-label="Show '+esc(r[2])+'"><span class="sw" style="background:'+r[1]+'"></span><span class="nm" data-f="L:'+r[0]+'">'+esc(r[2])+'</span><span class="chp">'+chName(r[4])+'</span><small class="ty">'+esc(typeAt(r[0]))+'</small></div>').join('')+'<p class="src">Tick boxes hide or show a line. Tap a name to select it and fade the rest.</p>'
+   :[...GROUPS,['The pit',['pit']]].map(([t,ks])=>{const l=ids.filter(id=>ks.includes(markOf(id)));return l.length?'<h3>'+t+'</h3>'+l.map(row).join(''):'';}).join(''));
   renderQ();
  }else if(tab==='people'){
   const ps=PEOPLE.filter(p=>p.ch<=CH).sort((a,b)=>a.ch-b.ch),hid=PEOPLE.length-ps.length;
   pane.innerHTML='<h3 style="margin-top:0">'+ps.length+' people and creatures known at '+chName(CH)+'</h3>'+ps.map(p=>'<div class="person"><div class="ph"><span class="pn">'+esc(p.name)+'</span>'+(isNew(p.ch)?'<i class="nwb">New</i>':'')+'<span class="chp">'+chName(p.ch)+'</span></div><div class="kind">'+esc(p.role)+'</div>'+(p.at&&vis(p.at)?'<button class="sm" data-f="'+p.at+'">Show on map</button>':'')+factsHTML(p.notes)+'</div>').join('')+(hid?'<p class="hid">'+hid+' more appear in later chapters.</p>':'');
  }else if(tab==='view'){
   const T=(k,l)=>'<label class="tg"><input type="checkbox" data-v="'+k+'"'+(VIEW[k]?' checked':'')+'><span>'+l+'</span></label>';
-  const lay=[['lines','Colored lines'],['named','Named trains'],['emp','Employee line'],['stations','Named stations'],['dots','Station dots (every 5th, stairwells, 433/435)'],['rings','Stairwell and terminus circles'],['yards','Trainyards'],['abyss','The Abyss'],['links','Portals and conveyor'],['hub','Station 60 links to every line (ch18)'],['guess','Things whose position is my guess (marked ?)']];
-  pane.innerHTML='<h3 style="margin-top:0">Map style</h3><div class="seg"><button data-layout="swirl" aria-pressed="'+(LAYOUT==='swirl')+'">Swirl</button><button data-layout="hand" aria-pressed="'+(LAYOUT==='hand')+'">Hand-drawn</button></div><p class="kind">'+(LAYOUT==='swirl'?'Every line winds in from the yards at the rim to the pit, half one way and half the other, crossing where the book puts its transfers. Yellow keeps its fishhook, Ochre its squiggle and the Nightmare its figure-8 with 436 at the top'+(CH>=30?'; the five named loops form a chain of overlapping rings of different sizes, like Mordecai\'s logo (their order is a guess)':'')+'. Positions are schematic.':'Each line drawn on its own, keeping shapes the book gives some lines. Positions are schematic.')+'</p><div class="seg"><button data-flat="0" aria-pressed="'+!VIEW.flat+'">3D</button><button data-flat="1" aria-pressed="'+!!VIEW.flat+'">Flat map</button></div><div class="seg"><button data-scale="0" aria-pressed="'+!VIEW.scaled+'">Schematic</button><button data-scale="1" aria-pressed="'+!!VIEW.scaled+'">Scaled distance</button></div><p class="kind">'+(VIEW.scaled?'Stations are spaced by the book\'s distances on a log scale (teal circles mark 10, 100, 1,000 and 10,000 km from station 11), so stations 11-72 squeeze together and 72-101 becomes a long haul. A true linear scale would shrink 11-101 to under 1% of each line. Named trains and yards are not to scale. See the Rules tab for where the book\'s numbers clash.':'Even spacing for readability. Switch to Scaled distance to see how far apart stations really are.')+'</p>'+(CH>=30?T('under','Undersides of the lines (Katia, ch30)'):'')+T('dim','Fade other lines when one is selected or a route is playing')+T('spin','Slow auto-spin')+
-   '<h3>Show on the map</h3>'+lay.map(x=>T(...x)).join('')+(CH>=30?T('reveal','Ch 30 reveal: tubes and mirror tracks'):'')+
+  const lay=[['lines','Colored lines',1],['named','Named trains',3],['emp','Employee line',17],['stations','Named stations',1],['dots',CH>=5?'Station dots (every 5th, stairwells, 433/435)':'Station dots (every 5th, stairwells)',2],['rings',CH>=5?'Stairwell and terminus circles':'Stairwell circles',2],['yards','Trainyards',17],['abyss','The Abyss',15],['links','Portals and conveyor',17],['hub','Station 60 links to every line',18],['guess','Things whose position is my guess (marked ?)',3]].filter(x=>CH>=x[2]);
+  pane.innerHTML='<h3 style="margin-top:0">Map style</h3><div class="seg"><button data-layout="swirl" aria-pressed="'+(LAYOUT==='swirl')+'">Swirl</button><button data-layout="hand" aria-pressed="'+(LAYOUT==='hand')+'">Hand-drawn</button></div><p class="kind">'+(LAYOUT==='swirl'?(CH>=25?'Every line winds in from the yards at the rim to the pit':'Every line winds in from station 11 to 435')+', half one way and half the other, crossing where the book puts its transfers.'+(CH>=4?' Yellow keeps its fishhook'+(CH>=12?', Ochre its squiggle':'')+' and the Nightmare its figure-8 with 436 at the top':'')+(CH>=30?'; the five named loops form a chain of overlapping rings of different sizes, like Mordecai\'s logo (their order is a guess)':'')+(CH>=4?'.':'')+' Positions are schematic.':'Each line drawn on its own, keeping shapes the book gives some lines. Positions are schematic.')+'</p><div class="seg"><button data-flat="0" aria-pressed="'+!VIEW.flat+'">3D</button><button data-flat="1" aria-pressed="'+!!VIEW.flat+'">Flat map</button></div><div class="seg"><button data-scale="0" aria-pressed="'+!VIEW.scaled+'">Schematic</button><button data-scale="1" aria-pressed="'+!!VIEW.scaled+'">Scaled distance</button></div><p class="kind">'+(VIEW.scaled?'Stations are spaced by the book\'s distances on a log scale (teal circles mark 10, 100, 1,000 and 10,000 km from station 11), so stations 11-72 squeeze together and 72-101 becomes a long haul. A true linear scale would shrink 11-101 to under 1% of each line. Named trains and yards are not to scale. See the Rules tab for where the book\'s numbers clash.':'Even spacing for readability. Switch to Scaled distance to see how far apart stations really are.')+'</p>'+(CH>=30?T('under','Undersides of the lines (Katia, ch30)'):'')+T('dim','Fade other lines when one is selected or a route is playing')+T('spin','Slow auto-spin')+
+   '<h3>Show on the map</h3>'+lay.map(x=>T(x[0],x[1])).join('')+(CH>=30?T('reveal','Ch 30 reveal: tubes and mirror tracks'):'')+
    '<h3>Crews</h3>'+T('crew','Crew pins')+T('trails','Crew trails')+CREW.filter(C=>(C.from||C.wps[0][0])<=CH).map(C=>'<label class="tg"><input type="checkbox" data-crew="'+C.id+'"'+(hiddenCrew.has(C.id)?'':' checked')+'><span><i class="dot" style="background:'+C.col+'"></i>'+esc(C.name)+'</span></label>').join('')+
-   '<p class="src">The Labels button on the map cycles between all labels, key labels only, and none.</p>';
- }else{
-  pane.innerHTML='<h3 style="margin-top:0">How the Tangle works, as learned by '+chName(CH)+'</h3>'+factsHTML(RULES);
+   '<p class="src">The Labels button on the map cycles through all labels, main places, numbers, crews and none.</p>';
  }
 }
-let Q='';
+let Q='',PLINES=false;
 function newBox(){const lo=NEWFROM+1;if(lo>CH)return '';const lab=lo===CH?chName(CH):'Ch '+lo+'-'+(CH>=35?'Epilogue':CH);
  const items=Object.entries(sel).filter(([id,x])=>!/^(D:|C:)/.test(id)&&isNew(x.ch));
  let nn=0;for(const[id,x]of Object.entries(sel))if(!id.startsWith('D:')&&x.ch<=CH)for(const n of x.notes||[])if(isNew(n[0]))nn++;
@@ -867,6 +908,7 @@ pane.addEventListener('click',e=>{const t=e.target;
  if(t.dataset.layout!==undefined){if(t.dataset.layout!==LAYOUT)setLayout(t.dataset.layout);return;}
  if(t.dataset.flat!==undefined){VIEW.flat=+t.dataset.flat;saveView();apply();return;}
  if(t.dataset.scale!==undefined){VIEW.scaled=+t.dataset.scale;saveView();apply();return;}
+ if(t.dataset.pl!==undefined){PLINES=t.dataset.pl==='1';render();return;}
  if(t.dataset.all!==undefined){for(const c of pane.querySelectorAll('[data-hl]'))t.dataset.all==='1'?hiddenLines.delete(c.dataset.hl):hiddenLines.add(c.dataset.hl);saveView();apply();return;}
  if(t.dataset.clear!==undefined){current='';apply();return;}
  if(t.dataset.numclear!==undefined){HLNUM=null;refreshHL();render();return;}
@@ -891,19 +933,27 @@ document.getElementById('bSide').onclick=()=>{if(VIEW.flat){VIEW.flat=0;saveView
  const dist=stage.clientWidth/Math.max(1,stage.clientHeight)<.9?135:98;anim={t0:performance.now(),a:controls.target.clone(),b:tg,ca:camera.position.clone(),cb:tg.clone().add(d.multiplyScalar(dist)).add(V(0,13,0))};};
 /* on-map key: symbols, each shown once the book has introduced it */
 const sv=(w,inner)=>'<svg width="'+w+'" height="18" viewBox="0 0 '+w+' 18" aria-hidden="true">'+inner+'</svg>';
+const gk=k=>glyphSvg(k,24);
 var KEY=[
- [1,sv(36,'<path d="M3 9h30" stroke="#e8483a" stroke-width="3.5" stroke-linecap="round"/>'),'Colored line, running up from 11 towards the Abyss'],
+ [1,sv(36,'<path d="M3 9h30" stroke="#e8483a" stroke-width="3.5" stroke-linecap="round"/>'),'Colored line, running up from 11'],
  [2,sv(36,'<path d="M3 9h30" stroke="#5aa1e6" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="9" r="3.4" fill="#d8d8d8"/>'),'Every fifth station, boxed on the line map'],
- [2,sv(36,'<circle cx="18" cy="9" r="7.5" fill="none" stroke="#8fa0ab" stroke-width="1.4" stroke-dasharray="3 2.4"/><circle cx="18" cy="9" r="4.2" fill="#e9eef2"/>'),'Stairwell station: 12, 24, 36, 48, 72'],
- [1,sv(36,'<circle cx="18" cy="9" r="6.5" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="18" cy="9" r="3.6" fill="#fff"/>'),'Named or transfer station'],
- [5,sv(36,'<circle cx="18" cy="9" r="4.4" fill="#ec2a23"/>'),'433 terminus and 435, the end of the line'],
+ [2,sv(36,'<circle cx="18" cy="9" r="7.5" fill="none" stroke="#8fa0ab" stroke-width="1.4" stroke-dasharray="3 2.4"/><circle cx="18" cy="9" r="4.2" fill="#e9eef2"/>'),'A line\'s 12, 24, 36, 48 or 72, where the stairwells are'],
+ [1,gk('sign'),'Landmark'],
+ [1,gk('mob'),'Station with monsters'],
+ [2,gk('safe'),'Safe room. Every transfer station has one'],
+ [8,gk('club'),'Desperado Club or Club Vanquisher'],
+ [15,gk('boss'),'Boss'],
+ [17,gk('down'),'Stairwell station the book goes to'],
+ [25,gk('shop'),'Bar'],
+ [5,sv(36,'<circle cx="18" cy="9" r="4.4" fill="#ec2a23"/>'),'433 and 435, the end of the line'],
  [4,sv(36,'<path d="M3 9h30" stroke="#9a6bd6" stroke-width="5" stroke-linecap="round"/><rect x="9" y="7.3" width="3.4" height="3.4" fill="#fff"/><rect x="17" y="7.3" width="3.4" height="3.4" fill="#fff"/><rect x="25" y="7.3" width="3.4" height="3.4" fill="#fff"/>'),'Named train loop'],
  [17,sv(36,'<path d="M3 9h30" stroke="#77808f" stroke-width="3" stroke-linecap="round"/>'),'Employee line (staff only)'],
- [17,sv(36,'<rect x="10" y="3" width="16" height="12" rx="2" fill="#1f6f6c" stroke="#35c9bd"/>'),'Trainyard'],
- [15,sv(36,'<defs><radialGradient id="kab"><stop offset="0" stop-color="#ff8a3a"/><stop offset="1" stop-color="#ff3a1a" stop-opacity="0"/></radialGradient></defs><circle cx="18" cy="9" r="8.5" fill="url(#kab)"/>'),'The Abyss, at the centre'],
+ [17,gk('yard'),'Trainyard'],
+ [18,gk('portal'),'Staff portal'],
+ [15,gk('pit'),'The Abyss'],
  [1,sv(36,'<circle cx="18" cy="9" r="8.5" fill="#000" opacity=".8"/><circle cx="18" cy="9" r="5.6" fill="#fff"/><circle cx="18" cy="9" r="4.4" fill="#ffd400"/>'),'A crew. Tap for their route'],
  [1,sv(36,'<rect x="5" y="3" width="26" height="12" rx="3" fill="#060606" stroke="#bbb" stroke-dasharray="2.5 2"/><text x="18" y="12.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff" font-family="Overpass,sans-serif">?</text>'),'Placed by guesswork; its card says why'],
- [30,sv(36,'<path d="M3 6h30" stroke="#e8483a" stroke-width="3" stroke-linecap="round"/><path d="M3 13h30" stroke="#17b7c5" stroke-width="1.4" stroke-dasharray="3 2" opacity=".8"/>'),'Underside of a line, in the opposite colour (Katia)'],
+ [30,sv(36,'<path d="M3 6h30" stroke="#e8483a" stroke-width="3" stroke-linecap="round"/><path d="M3 13h30" stroke="#17b7c5" stroke-width="1.4" stroke-dasharray="3 2" opacity=".8"/>'),'Underside of a line, in the opposite color (Katia)'],
  [1,sv(36,'<rect x="6" y="4" width="24" height="10" rx="2" fill="#ffd400"/>'),'Your note']
 ];
 var keyp=document.getElementById('keyp');const bKey=document.getElementById('bKey');
@@ -911,6 +961,8 @@ function keyHTML(){return KEY.filter(k=>k[0]<=CH).map(k=>'<li><i class="ki">'+k[
 function setKey(open){keyp.hidden=!open;bKey.setAttribute('aria-expanded',String(open));if(open)keyp.querySelector('ul').innerHTML=keyHTML();try{localStorage.setItem('tangle-key',open?'1':'0');}catch(e){}}
 bKey.onclick=()=>setKey(keyp.hidden);document.getElementById('keyx').onclick=()=>setKey(false);
 try{if(localStorage.getItem('tangle-key')==='1')setKey(true);}catch(e){}
+const dolly=f=>{const o=camera.position.clone().sub(controls.target),d=Math.max(controls.minDistance,Math.min(controls.maxDistance,o.length()*f));anim={t0:performance.now()-350,a:controls.target.clone(),b:controls.target.clone(),ca:camera.position.clone(),cb:controls.target.clone().add(o.setLength(d))};};
+document.getElementById('bIn').onclick=()=>dolly(1/1.5);document.getElementById('bOut').onclick=()=>dolly(1.5);
 document.getElementById('bTop').onclick=()=>{anim={t0:performance.now(),a:controls.target.clone(),b:V(0,-3,0),ca:camera.position.clone(),cb:V(0,120,.1)};};
 document.getElementById('bCarl').onclick=()=>{const o=crewObjs[0];if(o.g.visible)select('C:carl');};
 const bLab=document.getElementById('bLab');
@@ -936,7 +988,7 @@ renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clie
 function dotSel(line,n){const id='D:'+line+':'+n,L=LMAP[line];
  const ring=RINGS.find(r=>r[0]===n);
  const notes=ring?[[ring[1],n>400?'Same number on every colored line.':'Stairwell station: every colored line has stairwells at 12, 24, 36, 48 and 72.'],...ring[3]]:[[2,'Every fifth station is boxed in red on the line map.'],[5,'Monsters get off at every fifth stop; Vernon calls 85 an exit-only cavern stop.'],[12,'Stops ending in 0 or 5 have Pooka drug tunnels; monsters collect a vial and portal back to their station.']];
- sel[id]={n,title:'Station '+n+' on '+L.name,kind:'Rule-based station: the book gives no specifics for this one',ch:Math.max(L.ch,ring?ring[1]:2),notes,col:L.col,pos:()=>L.pts[n-11]};return id;}
+ sel[id]={n,title:'Station '+n+' on '+L.name,kind:'Station the book never visits',ch:Math.max(L.ch,ring?ring[1]:2),notes,col:L.col,pos:()=>L.pts[n-11]};return id;}
 
 /* loop */
 function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);css.setSize(w,h);for(const o of crewObjs)o.trail.material.resolution.set(w,h);camera.aspect=w/h;if(w<600)camera.setViewOffset(w,h,0,-10,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix();inval();}
@@ -953,7 +1005,7 @@ const CAP=['Floor 4 begins on a moving train: Red line, car 20, just past statio
 'Riding Yellow with conductor Vernon. Monsters get off every fifth stop.',
 'Vernon is killed, and the party jumps off at Banshee Station 116.',
 'Transfer 131: a Desperado Club and the full Yellow station list.',
-'An Ochre transfer with a Club Vanquisher. Carl\'s landmines derail a train here (ch11).',
+'An Ochre transfer with a Club Vanquisher. Carl puts two landmines on the track.',
 'Two line changes to the Dismemberment Limited, a white maglev with a war mage aboard.',
 'Off at Mauve 281 to rest, two stops short of the Nightmare.',
 'At 283 Carl runs up the track and takes over the Nightmare\'s engine.',
@@ -1089,7 +1141,8 @@ function playTick(t){const dt=Math.min(.1,(t-lastT)/1000);lastT=t;if(!PL.on||!PL
 // crew pins keep a readable size when zoomed out, and stay upright on the flat map
 const _wp=new THREE.Vector3();
 const _rt=new THREE.Vector3();
-function scalePins(){const fy=1/root.scale.y,vis=crewObjs.filter(o=>o.g.visible&&o.base);
+function scalePins(){stage.style.setProperty('--gs',Math.max(.7,Math.min(1,80/camera.position.distanceTo(controls.target))).toFixed(3));
+const fy=1/root.scale.y,vis=crewObjs.filter(o=>o.g.visible&&o.base);
  // crews standing at the same spot are spread side by side across the screen, in crew order
  _rt.setFromMatrixColumn(camera.matrixWorld,0);_rt.y=0;if(_rt.lengthSq()<1e-6)_rt.set(1,0,0);_rt.normalize();
  const done=new Set();
@@ -1112,6 +1165,7 @@ const _sp=new THREE.Vector3();
 function declutter(){const box=stage.getBoundingClientRect(),pins=[],kept=[...document.querySelectorAll('.tools button,.mapbtns button')].map(b=>b.getBoundingClientRect()).filter(r=>r.width); // map buttons count as taken space
  for(const o of crewObjs){if(!o.g.visible)continue;o.head.getWorldPosition(_sp).project(camera);if(_sp.z>1)continue;
   pins.push([box.left+(_sp.x+1)/2*box.width,box.top+(1-_sp.y)/2*box.height]);}
+ for(const el of document.querySelectorAll('#labels .gly')){if(el.style.display==='none')continue;const b=el.getBoundingClientRect(),x=(b.left+b.right)/2,y=(b.top+b.bottom)/2,hit=pins.some(q=>Math.hypot(q[0]-x,q[1]-y)<24);if(el.classList.contains('under')!==hit)el.classList.toggle('under',hit);}
  // station labels: fade any that cover a crew pin or a map button, or that overlap a label already shown (new ones first, then main places)
  const els=[...document.querySelectorAll('#labels .lbl:not(.crew):not(.unote):not(.line):not(.ring)')].filter(el=>el.style.display!=='none'&&el.offsetParent!==null);
  const pr=el=>(el.classList.contains('nw')?0:2)+(el.classList.contains('minor')?1:0);

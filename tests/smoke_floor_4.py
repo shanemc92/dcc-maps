@@ -2,7 +2,7 @@
 
 Loads the page in headless Chromium and checks that:
   - it loads without script errors,
-  - no tab ever shows a chapter tag later than the chapter slider (spoiler gate),
+  - no tab, card, label or key entry ever cites a later chapter, or uses a name before the chapter that introduces it (spoiler gate),
   - every walkthrough route plays to the end without errors,
   - while a route plays, the lines it is not riding fade out, and they come back when it closes.
 
@@ -18,11 +18,21 @@ import sys
 from playwright.async_api import async_playwright
 
 PAGE = (pathlib.Path(__file__).resolve().parent.parent / 'floor-4.html').as_uri()
-TABS = ['story', 'info', 'key', 'people', 'view', 'rules']
+TABS = ['story', 'info', 'places', 'rules', 'people', 'view']
+# names the book holds back, with the chapter they first appear in
+NAMES = {'Krakaren': 10, 'Kravyad': 11, 'Abyss': 11, 'Dismember': 12, 'Trainyard': 14, 'Widget': 17, 'mimic': 17, 'Employee line': 17, 'Tizquick': 21, 'Vermillion': 21, 'Mindaro': 26, 'Zomp': 26}
 TAGS = "()=>[...document.querySelectorAll('#pane b,#pane .chp,#pane h3')].map(e=>e.textContent)"
 # Faded lines show up in the DOM as an inline opacity on their label (a clear label has none)
 _OP = "const op=n=>{const e=[...document.querySelectorAll('#labels .lbl.line')].find(x=>x.dataset.full===n);return e?e.style.opacity:null;};"
 RIDING = "()=>{" + _OP + "return op('Yellow')===''&&op('Red')!==null&&op('Red')!==''&&parseFloat(op('Red'))<.3;}"
+# at one chapter: open every card from the Places tab (both lists), and collect the text of all of it, the key and the map labels
+SWEEP = """()=>{const out=[],pane=document.getElementById('pane'),tab=t=>document.getElementById('t-'+t).click(),text=()=>pane.innerHTML.replace(/<[^>]+>/g,' ');let n=0;
+ document.getElementById('keyp').hidden&&document.getElementById('bKey').click();out.push(['key',document.getElementById('keyp').innerText]);document.getElementById('bKey').click();
+ out.push(['labels',[...document.querySelectorAll('#labels .lbl')].filter(e=>e.style.display!=='none').map(e=>e.dataset.full||e.textContent).join(' | ')]);
+ for(const t of ['story','places','rules','people','view']){tab(t);out.push([t,text()]);}
+ for(const l of ['0','1']){tab('places');pane.querySelector('[data-pl="'+l+'"]').click();const ids=[...pane.querySelectorAll(l==='0'?'.prow':'.nm')].map(b=>b.dataset.f);
+  for(const id of ids){tab('places');pane.querySelector('[data-f="'+id+'"]').click();out.push([id,text()]);n++;}}
+ pane.querySelector('[data-clear]').click();tab('places');pane.querySelector('[data-pl="0"]').click();return [n,out];}"""
 ALL_CLEAR = "()=>[...document.querySelectorAll('#labels .lbl.line')].every(e=>e.style.opacity==='')"
 
 
@@ -45,8 +55,23 @@ async def main():
                 await page.click('#t-' + tab)
                 for text in await page.evaluate(TAGS):
                     for n in re.findall(r'\bCh (\d+)\b', text):
-                        if int(n) > ch and tab != 'key':
+                        if int(n) > ch:
                             problems.append('ch%d %s tab shows Ch %s' % (ch, tab, n))
+
+        # every card and list at every chapter
+        cards = 0
+        for ch in range(1, 36):
+            await page.fill('#ch', str(ch))
+            await page.dispatch_event('#ch', 'input')
+            n, texts = await page.evaluate(SWEEP)
+            cards += n
+            for where, text in texts:
+                for a, b in re.findall(r'\b[Cc]h ?(\d+)(?:-(\d+))?\b', text):
+                    if max(int(a), int(b or 0)) > ch:
+                        problems.append('ch%d %s cites ch %s' % (ch, where, b or a))
+                for name, first in NAMES.items():
+                    if ch < first and name.lower() in text.lower():
+                        problems.append('ch%d %s says "%s" too early' % (ch, where, name))
 
         await page.click('#bPlay')
         await page.click('#ppast')
@@ -108,6 +133,7 @@ async def main():
             problems.append('Reset did not bring back the swirl layout')
         await browser.close()
 
+    print('cards opened: %d' % cards)
     print('walkthrough routes checked: %s' % ', '.join(modes))
     for line in problems:
         print('FAIL ' + line)
