@@ -313,6 +313,7 @@ const HOODS = [
   { id: 'vil', name: 'Small village', x: -4, y: -1.5, w: 4, h: 3, ch: 2, col: '#7a5a34', conf: 'b', why: [[2, 'Right outside Mordecai\'s door.']],
     tex: `<g transform="translate(0 ${3 * UU})">${roofs(4, 3, UU, 77, 'roof')}</g>`, notes: [
     [2, 'Dozens of medieval-style shops on streets of wooden slats, with smoke rising through the gaps and a red sun on a painted ceiling.'],
+    [2, 'Mostly dwarves live here, with some humans, orcs and elves.'],
     [3, 'One of hundreds of small villages scattered through the ruins. None of them have names: the system only grades them by size, and this one is small.'],
     [3, 'Level 75 swordsman guards at the gate, on duty only while the sun is up.'],
     [13, 'Three bars. Mordecai has been thrown out of two.']] },
@@ -320,8 +321,10 @@ const HOODS = [
     tex: ring(1.5, 1.3, .5, 'top') + ring(.85, 1.75, .42, 'top') + ring(2.15, 1.75, .42, 'top') + [[.4, .7], [.8, .5], [2.2, .5], [2.6, .8], [.4, 2.4], [2.6, 2.4], [1.5, 2.55], [1.1, 2.5], [2, 2.5]].map(p => ring(p[0], p[1], .14, 'tent')).join(''), notes: [
     [5, 'Big tents in a park. Donut sees them from the rooftops, with giraffes walking about.'],
     [6, 'Three huge tents, a dozen or so smaller ones, wagons and cages, behind a five-foot wall of rock, wood and bone with wire beyond it.'],
+    [6, 'Ten-foot posters line the freak show. The one of Tsarina Signet is crossed out, with "traitor" painted over it.'],
     [6, 'About a thousand lemurs and clowns pull back inside it at sunset. Mortar crews fire at anyone near.'],
     [7, 'Tsarina Signet attacks it every night. It can no longer move from this spot.'],
+    [9, 'Slow organ music comes from a steam calliope the size of a coach, right outside the big top.'],
     [12, 'Gone by morning. The tents and bodies have vanished, and there is a stairwell in the middle of the park.']] },
   { id: 'twn', name: 'Medium skyfowl settlement', x: 24, y: 13, w: 8, h: 6, ch: 12, col: '#c08a2e', conf: 'b', why: [[12, '34 kilometres from the small village by the sign at its gate (ch3).']],
     tex: `<g transform="translate(0 ${6 * UU})">${roofs(8, 6, UU, 4321, 'roof')}</g>`, notes: [
@@ -330,7 +333,9 @@ const HOODS = [
     [14, 'Dozens of shops, several potion stores, no spell store.'],
     [14, 'Dead women turn up in its alleys every morning, and nobody knows where they come from.'],
     [18, 'Governed by a magistrate, Featherfall.'],
+    [20, 'Punching a guard makes Carl a wanted man here. From now on he can only move about at night.'],
     [22, 'Killing the acting magistrate makes Carl the new one, though nobody takes any notice.'],
+    [23, 'Miss Quill had an apartment of her own in town. Daniel Bautista has cleared out her thousand stuffed toys.'],
     [24, 'The centre of a magical explosion that Carl and Donut manage to bottle.']] },
   { id: 'slu', name: 'Cleared neighborhood', x: 18.5, y: 14.3, w: 3, h: 2.6, ch: 18, col: '#4a6f6a', conf: 'w', why: [[18, 'West of the settlement. How far is not given.']], tex: '', notes: [
     [18, 'Especially run-down, perhaps slums before the cataclysm. Daniel Bautista has already killed its boss, a two-headed whale called the Divider.'],
@@ -351,6 +356,7 @@ const PLACES = [
   { id: 'pug', kind: 'safe', x: 8.2, y: 3, ch: 4, big: 1, lab: [[4, 'The Belly-Rubbed Pug']], conf: 'w', why: [[4, 'About three blocks from the ambush, some fifty metres down a dead-end alley.'], [6, 'Four blocks from the circus.']], notes: [
     [4, 'A pub and safe room run by Gordo the Bopca, at the end of a small tangle of alleys. A stilt clown waits in the last street.'],
     [4, 'Mordecai arrives here drunk, twenty minutes after they left him.'],
+    [7, 'A spider with an eyeball for a body has webbed off a street nearby, so they take the long way in.'],
     [8, 'Its newsletter warns of a big battle nearby.']] },
   { id: 'bas', kind: 'sign', x: 7.7, y: 5.6, ch: 6, lab: [[6, 'Collapsed basement']], conf: 'w', why: [[6, 'About a block and a half from the circus, on the way back to the pub.']], notes: [
     [6, 'A mortar brings the house down on them and drops them twelve feet through the street into an old cellar, below the level of the city.'],
@@ -366,6 +372,7 @@ const PLACES = [
   { id: 'tent', kind: 'boss', x: 8.3, y: 8.75, ch: 6, big: 1, bossCh: 10, pre: 'sign', lab: [[6, 'The big tents'], [9, 'The big top']], conf: 'b', why: [[6, 'In the middle of the circus.']], plan: 'top', planCh: 10, notes: [
     [9, 'Protected by old magic: Signet and her creatures cannot get in. A Big Top Ticket lets Carl through, safe as long as he stays out of the rings.'],
     [10, 'You enter through the mouth of a giant clown face. Inside, everyone goes on performing.'],
+    [10, 'Roots thick as pythons run into the bleachers. By the seats Apollon the strongman sells cones of live worms.'],
     [10, 'Ringmaster Grimaldi, level 85 city boss, is a vine that fills the center ring up to the roof.'],
     [11, 'Carl gets Grimaldi and Signet talking instead of pulling the tent down. She goes in, and the quest ends.']] },
   { id: 'st1', kind: 'down', x: 8.3, y: 8.1, ch: 12, big: 1, lab: [[12, 'Stairwell under the circus']], conf: 'b', why: [[12, 'Right in the middle of the park where the circus stood.']], notes: [
@@ -394,7 +401,9 @@ const PLACES = [
   { id: 'mag', kind: 'boss', x: 30, y: 16.2, ch: 18, bossCh: 22, pre: 'sign', big: 1, lab: [[18, 'Magistrate\'s building'], [23, 'Ruins of the magistrate\'s building']], conf: 'w', why: [[18, 'No spot given, only that it is one of the biggest in town.'], [20, 'Two blocks from the elves\' temple.'], [22, 'Across the street from the guards\' depot.']], plan: 'mall', notes: [
     [18, 'Nothing on the ground or second floor, so there is no way up without wings. A skyfowl shopping mall on the third, the magistrate\'s offices and home above.'],
     [18, 'Miss Quill guards the office. She says the magistrate only comes out at night.'],
-    [22, 'Three sticks of hobgoblin dynamite take out half of it, along with Miss Quill, who was really in charge.'],
+    [18, 'They teleport to the landing from the roof of a knife shop across the way, and leave by rope.'],
+    [21, 'By night the alley beside it is full of Shadow Leaks, level 14 ghosts. The house next to it has trellises to climb.'],
+    [22, 'Three sticks of hobgoblin dynamite take out the south end, half of the building, along with Miss Quill, who was really in charge.'],
     [22, 'Behind the offices is a room of hanging bodies: the krasue\'s nest. Featherfall has been dead all along.'],
     [23, 'The whole building falls down.']] },
   { id: 'poo', kind: 'x', x: 19.4, y: 15.5, ch: 18, lab: [[18, 'The Divider\'s pool']], conf: 'w', why: [[18, 'In the cleared neighborhood west of town.']], notes: [
@@ -409,11 +418,13 @@ const PLACES = [
     [23, 'A plain, square, two-storey warehouse. Hundreds of empty suits of armour stand in rows, recharging.'],
     [24, 'Upstairs is Remex, Miss Quill\'s dead husband, wired to a soul crystal.'],
     [24, 'The crystal is the center of the explosion. Carl traps it in a glass case.'],
-    [25, 'Remex starts to go off as well. The upper floor gives way.']] },
+    [25, 'Remex starts to go off as well. The upper floor gives way.'],
+    [26, 'Carl\'s last charge does go off after they leave. It breaks hundreds of guards open, and their stored power soaks up most of the blast.']] },
   { id: 'eas', kind: 'gate', x: 32, y: 15.4, ch: 25, lab: [[25, 'Way out east']], conf: 'w', why: [[25, 'They run due east from the depot and out of town.']], notes: [[25, 'The first magical pulse after they set off hits as they leave. It sets off a crawler\'s enchanted arrows and kills him.']] },
   { id: 'st2', kind: 'down', x: DEPOT[0] + 3 * KM, y: 15.4, ch: 23, big: 1, lab: [[23, 'Eastern stairwell']], conf: 'b', why: [[23, 'Three kilometres due east of town, says Daniel Bautista. Crawlers leave notes about stairwells in the bars.']], notes: [
     [25, 'Inside a small, run-down building. Katia goes through its wall.'],
-    [25, 'Everyone goes down with less than three minutes left, two days and eighteen hours before the floor collapses.']] },
+    [25, 'Everyone goes down with less than three minutes left, two days and eighteen hours before the floor collapses.'],
+    [26, 'They need not have gone. The blast was far weaker than it should have been.']] },
 ];
 
 const STORY = [
@@ -435,13 +446,14 @@ const STORY = [
   [16, 'The Silk Road market. Then GumGum is found dead in an alley.', 'all'],
   [17, 'Clues at the inn, and a body on the roof.', 'nar'],
   [18, 'No luck at the magistrate\'s office. An ambush at the pool.', 'mag'],
-  [19, 'An interview goes badly wrong.', 'sa2'],
+  [19, 'An interview goes badly wrong when a royal yacht in orbit fires on the wrong trailer.', 'sa2'],
   [20, 'The elves\' temple burns.', 'tem'],
   [21, 'Katia arrives. By night, the roof of the magistrate\'s building.', 'mag'],
   [22, 'The krasue\'s nest.', 'mag'],
   [23, 'The building falls. Explosives go up round the guards\' depot.', 'dep'],
   [24, 'Remex tells his story, and a clock starts.', 'dep'],
   [25, 'Twenty minutes to run east.', 'st2'],
+  [26, 'On Odette\'s show they learn what the explosion really did.', 'dep'],
 ];
 
 const RULES = [
@@ -450,17 +462,23 @@ const RULES = [
   [3, 'The Over City is about the size of Arizona, some 300,000 square kilometres, and all connected. Most of it is ruins, with hundreds of small villages between.'],
   [3, 'In the story it is the top layer of a city built inside a volcano. The next layer down, the Hunting Grounds, is floor 6.'],
   [3, 'Where you left floor 2 has nothing to do with where you arrive. Crawlers from all over the world are mixed together.'],
-  [3, 'Villages come in five sizes: tiny, small, medium, large and extra-large. Every medium one has a tutorial guild. There are none in the ruins.'],
+  [3, 'Villages come in five sizes: tiny, small, medium, large and extra-large. Every medium one has a tutorial guild. There are none in the ruins. A village has no name unless someone kills the mayor and picks one.'],
   [3, 'Safe rooms and bathrooms are scattered through the ruins as before. In villages, the inns are the safe rooms.'],
   [3, 'Guards protect villages by day. At night only the main streets are safe, and the ruins get worse.'],
+  [3, 'Village guards know one penalty, death. They are slow, and they will not follow you into the ruins.'],
   [3, 'Buried signposts at the big crossings show the way to settlements, safe rooms and stairs.'],
   [4, 'The sky is a painted ceiling, high enough for four-storey buildings and more.'],
   [6, 'The streets are wood, and there are rooms below them.'],
+  [7, 'Elites belong to stories of their own and can walk between the city floors. The important ones move on to floor 6 when this floor ends.'],
   [12, 'Street urchins come out at night to clear away the dead and any rubbish left lying about.'],
   [12, 'Some stairwells stay hidden until a quest is finished.'],
+  [13, 'Guides have a town of their own that crawlers cannot reach.'],
   [15, 'There are two members\' clubs, the Desperado Club and Club Vanquisher. Joining one shuts you out of the other.'],
-  [18, 'Skyfowl ruled the whole Over City before the cataclysm. Now each of their towns looks after itself.'],
+  [15, 'The Desperado Club is on floors 4 and 5 as well, but harder to find.'],
+  [17, 'A druid spell has been making the supposedly indestructible floorboards vanish. Anyone who drops through falls off the map.'],
+  [18, 'Skyfowl ruled the whole Over City before the cataclysm. Now each of their towns looks after itself. The old capital is down on floor 9.'],
   [23, 'Crawlers share stairwell locations on notes left in the bars.'],
+  [24, 'When the blast is announced, crawlers inside its radius have a minute to reach a safe room. After that every safe room in the area is shut.'],
 ];
 
 const CHECKS = [
@@ -516,7 +534,7 @@ const PLANS = {
 
 const inHood = (x, y, CH) => HOODS.some(h => h.id !== 'slu' && x > h.x - .4 && x < h.x + h.w + .1 && y > h.y - .4 && y < h.y + h.h + .1);
 const MAP = {
-  key: 'floor3-ch', max: 25, U: UU, focus: 3.2, minor: 1.25, hoodHead: 'Districts', source: 'Paraphrased from Carl\'s Doomsday Scenario, book 2. An unofficial fan project.',
+  key: 'floor3-ch', max: 26, epilogue: true, U: UU, focus: 3.2, minor: 1.25, hoodHead: 'Districts', source: 'Paraphrased from Carl\'s Doomsday Scenario, book 2. An unofficial fan project.',
   views: [{ id: 'ruins', label: 'Circus', ch: 12, box: [-4.3, -2, 13, 10.8] }, { id: 'town', label: 'Town', ch: 12, box: [18, 12, 33.2, 20] }, { id: 'all', label: 'All', ch: 12, box: [-4.5, -2, 39.8, 25] }],
   region: CH => CH < 12 ? 'ruins' : CH === 12 || CH >= 23 ? 'all' : 'town',
   early: CH => CH < 4 ? [-4.5, -2, 3, 2.6] : null,
@@ -556,7 +574,7 @@ const { max: MAX, U } = MAP;
 { const s = +store.get(MAP.key); if (s >= MIN && s <= MAX) CH = Math.floor(s); }
 const svg = $('map'), world = $('world');
 const upto = a => a.filter(n => n[0] <= CH), last = a => { const u = upto(a); return u.length ? u[u.length - 1][1] : ''; };
-const cn = c => MAP.names ? MAP.names[c - 1] : 'Ch ' + c; // a floor with no chapters of its own names its steps
+const cn = c => MAP.names ? MAP.names[c - 1] : MAP.epilogue && c === MAP.max ? 'Epilogue' : 'Ch ' + c; // a floor with no chapters of its own names its steps
 const kindOf = p => p.bossCh > CH ? p.pre || 'mob' : p.kind; // a boss room is not marked as one until the book says so
 const alsoOf = p => (p.also || []).filter(a => CH >= (a[3] || 1) && CH <= (a[4] || MAX));
 const nameOf = p => p.name || last(p.lab), byId = {};

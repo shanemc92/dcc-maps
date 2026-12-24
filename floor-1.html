@@ -297,6 +297,7 @@ const HOODS = [
     [18, 'With the chieftain dead and the workshop wrecked, Carl leaves by the north before the rest of the clan gets back.']] },
   { id: 'hoa', name: 'Scatterers', x: 1, y: 0, ch: 12, col: '#9a6b35', conf: 'b', why: [[12, 'The map the boss dropped covers about a square mile.'], [15, 'The south-east corner of its square.']], notes: [
     [8, 'Rats and giant cockroaches, more of them the closer you get to the nest.'],
+    [8, 'Otherwise empty. Once they hear a man screaming far off, then gunfire.'],
     [12, 'The Neighborhood Map fills in about a square mile at once, with several tutorial guilds and hardly any monsters left.'],
     [15, 'Monsters do not come back once a neighborhood boss is dead, though the ones next door start to wander in.']] },
   { id: 'sli', name: 'Slimes', x: 1, y: 1, ch: 15, col: '#3f9a7a', conf: 'w', why: [[15, 'They start near the northern edge of the Hoarder\'s neighborhood, so this is the next one north.']], notes: [
@@ -324,7 +325,8 @@ const PLACES = [
   { id: 'ent', kind: 'stairs', x: 0, y: 0, ch: 1, big: 1, lab: [[1, 'The way in']], conf: 'b', why: [[1, 'Less than a hundred feet from Carl\'s building in Seattle.'], [15, 'On the very western edge of the map. His apartment was a little over half a mile from Puget Sound.']], plan: 'hall', planCh: 2, notes: [
     [1, 'A spotlight bursts out of the ground where a thrift store stood, warm air pouring out. Carl sees another beam about a mile off and a few more across the city.'],
     [2, 'An ornate iron staircase wide enough for twenty people side by side, down to a marble floor and carved double doors about thirty feet tall and as wide.'],
-    [2, 'The doors open on the main corridor and slam shut behind him.']] },
+    [2, 'The doors open on the main corridor and slam shut behind him.'],
+    [2, 'The doors and stairs are carved with a hulking fish creature: a kua-tin, the people behind the company running the dungeon.']] },
   { id: 'sig', kind: 'sign', x: .1, y: .035, ch: 2, lab: [[2, 'Neon sign and alley']], conf: 'w', why: [[2, 'About a hundred metres down the main corridor, by the first side alley.'], [15, 'It is the way into the goblins, who lie north of the corridor.']], plan: 'hall', notes: [
     [2, 'A blinking neon arrow reads "Da Tutorial Guild". It is a trap: a goblin Murder Dozer roars out of the dark alley.'],
     [15, 'Still blinking when Carl comes back on purpose, this time with a Goblin Pass.']] },
@@ -383,6 +385,7 @@ const PLACES = [
     [22, 'Three more like it on the way to the camp. They look like doors but are shielded: arrows bounce off, and a finger meets something like thick clay.']] },
   { id: 'cam', kind: 'camp', x: at(90)[0], y: at(90)[1], ch: 22, big: 1, lab: [[22, 'Meadow Lark camp']], conf: 'b', why: [[22, 'A full quarter turn round the circle from the T-junction, at the end of another main corridor.']], plan: 'arena', planCh: 26, notes: [
     [22, 'About forty people, most of them elderly residents of an eldercare home in Wenatchee, camped by a drawbridge.'],
+    [22, 'All 250 residents were out in the street when it happened. Here there are 38 people, counting the four staff and Agatha, and another thirty in the Waffle House.'],
     [22, 'The only real way in: a short bridge and a gate about three times the size of the others, then a round courtyard with three exits.'],
     [22, 'Most of the firefighters, police and others who came down with them went in first. The gates shut, and about five minutes later they were gone.']] },
   { id: 'ram', kind: 'stairs', x: CX + 1.3, y: CY, ch: 22, lab: [[22, 'Meadow Lark\'s way in']], conf: 'w', why: [[22, 'Just round the corner from the camp, off the corridor that meets the circle there.']], notes: [
@@ -444,8 +447,10 @@ const RULES = [
   [1, 'There are 150,000 ways in worldwide, open for one hour, and 75,000 ways down to floor 2. The count halves on each floor.'],
   [1, 'Crawlers get five days before the floor is destroyed with everything left on it.'],
   [2, 'Main corridors are as wide and tall as the thirty-foot entrance doors, like a two-lane road tunnel, and lit by torches. Side halls range from road width with a fifteen-foot ceiling to tight alleys, and glow with green lichen.'],
+  [2, 'A guild will not open its door while monsters are right outside. Safe rooms turn out to be the same (ch10).'],
   [4, 'Your map only shows where you have been, about twenty metres either side.'],
   [4, 'Mordecai says the floor is almost the size of the planet\'s surface but is not all connected, so nobody walks to China.'],
+  [4, 'A little under 13 million people got in. By the time the doors shut an hour later, fewer than 10 million were alive.'],
   [5, 'Safe rooms show on the map as soon as you are close enough, explored or not.'],
   [8, 'There is a bathroom door about every quarter of a mile. Each is a different real-world door that opens on the same tiny room.'],
   [8, 'Tutorial guilds are scattered about, but always lead you back to your own guide.'],
@@ -453,10 +458,15 @@ const RULES = [
   [12, 'Bosses run Neighborhood, Borough, City, Province, Country, Floor. The last three do not appear on the first three floors.'],
   [14, 'Zoomed right out, the map covers a little over a square mile. In normal view, a quarter of that.'],
   [14, 'The stairs down only appear after the first episode, about thirty hours after the doors close.'],
+  [14, 'The show draws the first three floors as an upside-down stepped pyramid. Donut takes it to mean the stairs are inland, away from the edge of the map.'],
   [15, 'The floor is a grid of equal squares with main corridors as the borders. Each square holds four neighborhoods, twisty and maze-like inside.'],
   [15, 'It is a squeezed, tidier copy of the city overhead.'],
+  [15, 'Level 2 rats turn up in every neighborhood, but never in the main corridors.'],
+  [15, 'Monsters cannot follow you down. Rory has seen it: halfway down the stairs they dissolve.'],
+  [20, 'Frank says sleeping crawlers do not show on the map.'],
   [21, 'The emptier the land above, the emptier the floor: fewer guilds, no people, though bathrooms and rest areas carry on.'],
   [22, 'Borough and city bosses have a stairwell on the early floors. Others are scattered at random.'],
+  [22, 'An entrance takes hold of anyone who stands on it too long and will only let them go down. The stairs turn into a ramp for wheels.'],
   [25, 'Most stairs are not guarded, according to Mordecai.'],
 ];
 
@@ -580,7 +590,7 @@ const { max: MAX, U } = MAP;
 { const s = +store.get(MAP.key); if (s >= MIN && s <= MAX) CH = Math.floor(s); }
 const svg = $('map'), world = $('world');
 const upto = a => a.filter(n => n[0] <= CH), last = a => { const u = upto(a); return u.length ? u[u.length - 1][1] : ''; };
-const cn = c => MAP.names ? MAP.names[c - 1] : 'Ch ' + c; // a floor with no chapters of its own names its steps
+const cn = c => MAP.names ? MAP.names[c - 1] : MAP.epilogue && c === MAP.max ? 'Epilogue' : 'Ch ' + c; // a floor with no chapters of its own names its steps
 const kindOf = p => p.bossCh > CH ? p.pre || 'mob' : p.kind; // a boss room is not marked as one until the book says so
 const alsoOf = p => (p.also || []).filter(a => CH >= (a[3] || 1) && CH <= (a[4] || MAX));
 const nameOf = p => p.name || last(p.lab), byId = {};

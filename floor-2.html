@@ -299,9 +299,10 @@ const HOODS = [
     [46, 'The boss\'s map fills it in. The freed dingoes run for the main hallway and are never seen again.']] },
   { id: 'min', name: 'Mind Horrors', x: 0, y: 1, ch: 30, col: '#6a5a9a', conf: 'g', why: [[30, 'Just off the main hallway from the first quadrant, in the wrong direction for the stairs. Across the hallway is a guess.'], [37, 'The storm shelter in it is about three quarters of a mile from Mordecai\'s guild, which fits here.']], notes: [
     [30, 'Level 4 floating brains trailing tentacles. They hurt Carl\'s head before he can see them, and do nothing to Donut. A punch bursts them.'],
-    [37, 'Brandon, Chris and Yolanda clear it. The boss was a giant blimp in an abandoned warehouse, and it stayed in its room.']] },
+    [37, 'Brandon, Chris and Yolanda clear it. The boss was a giant blimp in an abandoned warehouse, and it stayed in its room. The wood for the Meadow Lark train comes from there.']] },
   { id: 'clu', name: 'Clurichauns', x: -1, y: 0, ch: 32, col: '#4f8f3a', conf: 'w', why: [[32, 'The quadrant with the stairwell.'], [37, 'It touches the kobolds\' quadrant to the north. The hallway along that edge leads in from the main hallway, and the way to the stairs is a left turn off it. That only works if the main hallway is on the east side.']], notes: [
     [32, 'Small, sick, green-overalled bottlers with slingshots, all working for a moonshine pyramid scheme. Level 3.'],
+    [32, 'Touch one and you catch the Taint: for five minutes nothing can heal you.'],
     [32, 'They clear the outer ring of halls first. Donut raises the dead ones so Carl can practise with a slingshot.'],
     [35, 'The boss\'s map shows at least fifty grubs already moving in.'],
     [37, 'Five thousand grubs, the most a quadrant can hold.'],
@@ -319,7 +320,7 @@ const PLACES = [
     [30, 'A level 2 brindle grub, flattened by a shopping cart. Agatha is a few hours ahead of them.'],
     [30, 'Grubs eat the dead and grow. Carl starts stamping on bodies until their X goes off the map.']] },
   { id: 'she', kind: 'safe', x: .08, y: 1.2, ch: 30, big: 1, lab: [[30, 'Storm shelter']], conf: 'w', why: [[30, 'Right off the main hallway, just inside the next quadrant.'], [37, 'About three quarters of a mile from Mordecai\'s guild.']], notes: [
-    [30, 'A cavernous unstaffed safe room with French signs, about fifty dusty cots, showers and no food. There is a mailbox that will not open.'],
+    [30, 'A cavernous unstaffed safe room with French signs, about fifty dusty cots, showers and no food. There is a mailbox that will not open for Carl. Donut\'s book club posts her a spellbook there, one a floor.'],
     [31, 'The Meadow Lark group move in here. Only six more people come down from the Waffle House. The other 24 stay behind.'],
     [37, 'Its doors are too narrow for the train they have built, so they put it together in the hallway.']] },
   { id: 'stw', kind: 'down', x: -.32, y: .74, ch: 30, big: 1, lab: [[30, 'Stairwell to floor 3']], conf: 'w', why: [[30, 'Shows up at once in the fog on the zoomed-out map, to the north-east. Later directions put it south of here instead, and the map follows those.'], [32, 'With a guild and a safe room just beyond it.'], [37, 'Left off the northern edge hallway, two junctions in.'], [39, 'A quarter of a mile from the chicken restaurant.']], plan: 'stair', planCh: 40, notes: [
@@ -340,6 +341,7 @@ const PLACES = [
   { id: 'fil', kind: 'mob', x: -.57, y: .33, ch: 32, lab: [[32, 'Filling room'], [34, 'Krakaren\'s filling room']], conf: 'w', why: [[32, 'Just outside the boss room, and separate from the stairwell.']], plan: 'krak', planCh: 34, notes: [
     [32, 'Dozens of clurichauns bottling moonshine from a bathtub fed by a pipe in the ceiling. Two laminak fairies guard the door at the far end.'],
     [33, 'Donut talks the whole room into following her two rooms away, into Carl\'s ambush.'],
+    [33, 'Two pedal-powered blenders in a corner are the clue. The recipe with them, moonshine and one laminak, protects against everything the boss spreads.'],
     [33, 'Bars drop across the way out while they are looting.']] },
   { id: 'kra', kind: 'boss', x: -.7, y: .26, ch: 32, bossCh: 32, big: 1, lab: [[32, 'Boss room'], [34, 'Krakaren\'s lair']], conf: 'g', why: [[32, 'Next door to the filling room.'], [35, 'A few hundred metres from the guild.']], plan: 'krak', planCh: 34, notes: [
     [33, 'The door looks like a community center\'s, with a cheerful slogan and a poster for a chickenpox party.'],
@@ -371,7 +373,7 @@ const PLACES = [
   { id: 'ken', kind: 'boss', x: -.62, y: 1.78, ch: 45, big: 1, lab: [[45, 'Kobold fighting pits']], conf: 'g', why: [[45, 'Somewhere in the quadrant. They simply follow the noise.']], plan: 'kenn', notes: [
     [45, 'A dog pound with Portuguese signs, turned into a kennel and a pit.'],
     [45, 'Ralph, neighborhood boss, level 11, is a furious gerbil. Feeding the caged dingoes wins them over, which is the trick to this room.'],
-    [46, 'The far cages are a reward room, with one key and one pet. Donut picks a chick-sized dinosaur and names him Mongo.']] },
+    [46, 'The far cages are a reward room, ten of them, with a key that works once. Donut picks a chick-sized dinosaur and names him Mongo.']] },
   { id: 'mon', kind: 'sign', x: 0, y: .55, ch: 47, lab: [[47, 'Mongo, lost']], conf: 'g', why: [[47, 'Huddled in the main hallway, after running out of the guild.']], notes: [[47, 'He cries when he is lost, is delighted to be found, and bites Donut on the nose.']] },
 ];
 
@@ -391,6 +393,8 @@ const STORY = [
   [40, 'Carl races the elemental to the stairwell and drops it down the hole.', 'stw'],
   [41, 'Meadow Lark go down to floor 3. Carl and Donut head for the kobolds.', 'toa'],
   [42, 'They are pulled out again, for Prince Maestro\'s show.'],
+  [43, 'Frank and Maggie are on it too. They leave with a potion that can find any crawler, however far off.'],
+  [44, 'Halfway through the floor. The stairs rule Carl used is changed the same night.', 'toa'],
   [45, 'They win over the kobolds\' dingoes and beat a gerbil.', 'ken'],
   [46, 'Donut chooses Mongo.', 'ken'],
   [47, 'Days of training end with Mongo bonded. They go down with six hours left.', 'stw'],
@@ -409,8 +413,10 @@ const RULES = [
   [37, 'Every body can create between one and fifteen grubs, up to 5,000 in a quadrant. It stops people camping in one spot.'],
   [39, 'Safe rooms still have free bedrooms here.'],
   [39, 'New rule: all safe rooms close an hour before the floor collapses.'],
+  [39, 'The rage elemental penalty lasts for this floor only.'],
   [40, 'A monster that hits someone in a safe room is teleported away, not killed.'],
   [44, 'Halfway through, half the hornets are removed, and each new grub has only an even chance of reaching the pupa stage.'],
+  [44, 'Zev says floors 3, 6, 9, 12, 15 and 18 are linked. They come into being at the same time and carry on with or without crawlers.'],
   [46, 'Reward rooms hold things you cannot get from loot boxes. Usually you may take one.'],
   [47, 'A pet that has not bonded by the end of the floor is left behind.'],
 ];
@@ -490,7 +496,7 @@ const { max: MAX, U } = MAP;
 { const s = +store.get(MAP.key); if (s >= MIN && s <= MAX) CH = Math.floor(s); }
 const svg = $('map'), world = $('world');
 const upto = a => a.filter(n => n[0] <= CH), last = a => { const u = upto(a); return u.length ? u[u.length - 1][1] : ''; };
-const cn = c => MAP.names ? MAP.names[c - 1] : 'Ch ' + c; // a floor with no chapters of its own names its steps
+const cn = c => MAP.names ? MAP.names[c - 1] : MAP.epilogue && c === MAP.max ? 'Epilogue' : 'Ch ' + c; // a floor with no chapters of its own names its steps
 const kindOf = p => p.bossCh > CH ? p.pre || 'mob' : p.kind; // a boss room is not marked as one until the book says so
 const alsoOf = p => (p.also || []).filter(a => CH >= (a[3] || 1) && CH <= (a[4] || MAX));
 const nameOf = p => p.name || last(p.lab), byId = {};

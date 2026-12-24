@@ -34,7 +34,7 @@ async def main():
         page = await browser.new_page(viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
         page.on('pageerror', lambda e: problems.append('script error: %s' % e))
         cards = 0
-        for name, first, chapters in (('floor-1.html', 1, 27), ('floor-2.html', 28, 47), ('floor-3.html', 1, 25), ('floor-5.html', 1, 34), ('floor-6.html', 1, 75), ('floor-7.html', 1, 8)):
+        for name, first, chapters in (('floor-1.html', 1, 27), ('floor-2.html', 28, 47), ('floor-3.html', 1, 26), ('floor-5.html', 1, 34), ('floor-6.html', 1, 75), ('floor-7.html', 1, 8)):
             await page.goto((ROOT / name).as_uri())
             for ch in range(first, chapters + 1):
                 await page.fill('#ch', str(ch))
