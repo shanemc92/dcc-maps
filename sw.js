@@ -1,8 +1,8 @@
-/* Iron Tangle service worker. It keeps a copy of the page so the installed app opens offline.
+/* Iron Tangle service worker. It keeps a copy of the pages so the installed app opens offline.
    Network first: a visit while online always shows the newest version and refreshes the saved copy,
    and the saved copy is used only when the network fails. Nothing leaves the site. */
-const CACHE = 'dcc-iron-tangle-v1';
-const FILES = ['./', 'manifest.webmanifest', 'assets/icon-192.png', 'assets/icon-512.png'];
+const CACHE = 'dcc-iron-tangle-v2';
+const FILES = ['./', 'menu.html', 'floor-1.html', 'manifest.webmanifest', 'assets/icon-192.png', 'assets/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

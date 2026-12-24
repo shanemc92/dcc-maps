@@ -10,7 +10,18 @@ An unofficial fan project. See [Disclaimer](#disclaimer).
 
 > **Spoilers.** The map opens at chapter 1 and never shows anything past the chapter you pick. This README stays spoiler-free, and the screenshots only go up to chapter 8.
 
-## What it does
+## The other floors
+
+[`menu.html`](https://shanemc92.github.io/dcc-iron-tangle/menu.html) lists every floor mapped so far, and each map links back to it.
+
+| Page | Floor | Book | Kind |
+|---|---|---|---|
+| `floor-1.html` | 1, the maze | *Dungeon Crawler Carl*, chapters 1 to 27 | Flat map, about 130 KB, no libraries |
+| `index.html` | 4, the Iron Tangle | *The Dungeon Anarchist's Cookbook* | 3D map, everything below |
+
+Floor 1 has the same chapter slider and tabs. The book only shows two small parts of that floor, about a hundred miles apart, so the map draws those two to one scale and shortens the drive between them. Every card says whether a position is stated in the book, worked out from its directions and distances, or a guess, and some cards include a sketch plan of the room. The Rules tab checks the book's own distances against each other.
+
+## What it does (floor 4)
 
 - **Chapter slider.** Every line, station, note and crew position is tagged with the chapter that first reveals it, from chapter 1 to the epilogue. Move the slider, or use - and +, and the map and every tab update together. Notes from later chapters show only as a count ("3 more notes unlock in later chapters"). Your chapter is remembered.
 - **A 3D map you can read.** Lines spiral in towards the Abyss at the centre, starting at station 11 on the outside and counting inwards, with dots for every fifth station, rings for the stairwell stations and labels for the named ones. Every line has a soft neon glow, thinned out towards the centre where they crowd together. Drag to spin, pinch or scroll to zoom, and tap a line, station, yard or crew pin to open its card. **Top** looks straight down, **Side** looks across the map from low down so you can see the lines drop towards the pit, **Carl** centres on the party and **Reset** puts everything back to the defaults.
@@ -57,7 +68,7 @@ If you spot a mistake, open an issue with the chapter.
 
 ## Where the data goes
 
-Nowhere. Your chapter, view settings, hidden lines and crews, and notes are kept in this browser's `localStorage` under keys starting `tangle-`. There are no external scripts, fonts or analytics, and the Content Security Policy blocks every request except to the page's own site, which the service worker needs. Notes are only in the browser you wrote them in, and clearing site data deletes them, so use **Copy all notes** to keep a copy.
+Nowhere. Your chapter, view settings, hidden lines and crews, and notes are kept in this browser's `localStorage` under keys starting `tangle-` (floor 1 keeps its chapter in `floor1-ch`). There are no external scripts, fonts or analytics, and the Content Security Policy blocks every request except to the page's own site, which the service worker needs. Notes are only in the browser you wrote them in, and clearing site data deletes them, so use **Copy all notes** to keep a copy.
 
 ## Run it locally
 
@@ -67,7 +78,7 @@ The map only redraws when something changes, so an idle tab costs almost nothing
 
 ## Build from source
 
-`index.html` is a build output, so edit `src/` and rebuild:
+`index.html`, `floor-1.html` and `menu.html` are build outputs, so edit `src/` and rebuild:
 
 ```sh
 npm install        # esbuild and three.js
@@ -79,18 +90,21 @@ python3 build.py   # bundles src/main.js and inlines everything into index.html
 | `src/main.js` | The data (lines, stations, named trains, yards, crews, people, rules, continuity notes) and all of the app. Every fact is a `[chapter, text]` pair, and the chapter is what gates it. |
 | `src/body.html` | The page markup. |
 | `src/style.css` | The styles. Fonts are inlined at build time. |
+| `src/floor-1.js`, `.html`, `.css` | Floor 1: data, app, markup and extra styles. |
+| `src/menu.html`, `src/menu.css` | The menu page. |
 | `src/fonts/` | Bowlby One and Overpass, with their licences. |
 | `assets/` | The favicon and app icons. |
 | `manifest.webmanifest`, `sw.js` | Install and offline support. |
 | `build.py` | Runs esbuild, then writes `index.html` with the script, styles, fonts and favicon inlined. |
-| `tests/smoke.py` | A headless browser check (below). |
+| `tests/smoke.py`, `tests/smoke_floors.py` | Headless browser checks (below). |
 | `docs/` | README screenshots. |
 
 ### Test
 
 ```sh
 pip install playwright && playwright install chromium
-python3 tests/smoke.py
+python3 tests/smoke.py          # floor 4
+python3 tests/smoke_floors.py   # floor 1 and the menu
 ```
 
 The test opens the page in headless Chromium and steps through every chapter on every tab. It fails if any tab shows a chapter tag later than the slider, then plays every walkthrough route to the end and fails on any script error. It also checks that playing a route fades the lines it is not riding and that closing the walkthrough brings them back. Last, it lights up every station number in the cheat sheet and opens the key and the side view.
@@ -99,7 +113,7 @@ The CI workflow runs the shared static checks: a gitleaks scan, no off-origin sc
 
 ## Deployment
 
-Copy `index.html`, `manifest.webmanifest`, `sw.js` and `assets/` to any static host. `_headers` (Netlify, Cloudflare Pages) and `.htaccess` (Apache) send the same CSP as the meta tag in `index.html`, plus `frame-ancestors` and the usual hardening headers. If you change the policy, change it in `build.py` and both files, or the stricter one wins. For GitHub Pages, serve the `main` branch from the root (`.nojekyll` is included).
+Copy `index.html`, `floor-1.html`, `menu.html`, `manifest.webmanifest`, `sw.js` and `assets/` to any static host. `_headers` (Netlify, Cloudflare Pages) and `.htaccess` (Apache) send the same CSP as the meta tag in `index.html`, plus `frame-ancestors` and the usual hardening headers. If you change the policy, change it in `build.py` and both files, or the stricter one wins. For GitHub Pages, serve the `main` branch from the root (`.nojekyll` is included).
 
 ## Disclaimer
 

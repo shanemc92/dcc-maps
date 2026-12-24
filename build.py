@@ -1,7 +1,8 @@
-"""Build index.html from src/.
+"""Build index.html (floor 4), floor-1.html and menu.html from src/.
 
-Bundles src/main.js (with three.js) using esbuild, then inlines the script,
-the stylesheet, the fonts and the favicon into one self-contained page.
+Bundles src/main.js (with three.js) using esbuild for index.html. The other two
+pages are plain scripts. Each page gets its script, styles, fonts and favicon
+inlined, so every one is self-contained.
 
     npm install
     python3 build.py
@@ -43,14 +44,18 @@ def bundle():
     return js
 
 
-def main():
-    js = bundle()
+def styles(*extra):
     css = (read('src', 'style.css')
            .replace('__FONT_BOWLBY__', b64('src', 'fonts', 'bowlby-one-latin-400-normal.woff2'))
            .replace('__FONT_OVERPASS_400__', b64('src', 'fonts', 'overpass-latin-400-normal.woff2'))
            .replace('__FONT_OVERPASS_700__', b64('src', 'fonts', 'overpass-latin-700-normal.woff2')))
-    body = read('src', 'body.html')
-    fav = b64('assets', 'favicon-64.png')
+    return css + ''.join(read('src', name) for name in extra)
+
+
+def write_page(name, title, description, body, css, js=''):
+    if '</script' in js.lower():
+        sys.exit(name + ': script contains "</script", which would break the inline script tag')
+    script = f'<script>{js}</script>\n' if js else ''
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,23 +64,34 @@ def main():
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Spoiler-gated 3D map of the Iron Tangle, floor 4 of Dungeon Crawler Carl book 3.">
-<title>Iron Tangle 3D Map</title>
-<link rel="icon" href="data:image/png;base64,{fav}">
+<meta name="description" content="{description}">
+<title>{title}</title>
+<link rel="icon" href="data:image/png;base64,{b64('assets', 'favicon-64.png')}">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <style>{css}</style>
 </head>
 <body>
 {body}
-<script>{js}</script>
-<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{{}});</script>
+{script}<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{{}});</script>
 </body>
 </html>
 """
-    with open(os.path.join(ROOT, 'index.html'), 'w', newline='\n') as fh:
+    with open(os.path.join(ROOT, name), 'w', newline='\n') as fh:
         fh.write(html)
-    print('index.html: %d bytes' % len(html.encode()))
+    print('%s: %d bytes' % (name, len(html.encode())))
+
+
+def main():
+    write_page('index.html', 'Iron Tangle 3D Map',
+               'Spoiler-gated 3D map of the Iron Tangle, floor 4 of Dungeon Crawler Carl book 3.',
+               read('src', 'body.html'), styles(), bundle())
+    write_page('floor-1.html', 'Floor 1 Map - Dungeon Crawler Carl',
+               'Spoiler-gated map of floor 1 of the World Dungeon, from Dungeon Crawler Carl book 1.',
+               read('src', 'floor-1.html'), styles('floor-1.css'), read('src', 'floor-1.js'))
+    write_page('menu.html', 'Dungeon Crawler Carl floor maps',
+               'Menu of spoiler-gated maps for the floors of the World Dungeon in Dungeon Crawler Carl.',
+               read('src', 'menu.html'), styles('menu.css'))
 
 
 if __name__ == '__main__':
