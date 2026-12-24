@@ -6,3 +6,8 @@ Thumbs.db
 *.swp
 .vscode/
 .idea/
+
+# Source books and full-size covers stay local: never publish them
+/books/
+/covers/
+*.epub
